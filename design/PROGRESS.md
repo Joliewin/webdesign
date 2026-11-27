@@ -8,7 +8,7 @@ Story-by-story implementation status. Update this tracker as work progresses; ke
 
 | # | Title | Status |
 |---|---|---|
-| 1 | Test Infrastructure | todo |
+| 1 | Test Infrastructure | done |
 
 ### Walking Skeleton
 
@@ -31,16 +31,18 @@ The walking-skeleton checkpoint requires developer review before Story 7 begins.
 
 ## Rolling Status
 
-- Stories complete: 0 / 7
-- Current phase: Test Infrastructure
-- Next story: Story 1
-- Blocked stories: none
+- Stories complete: 1 / 7
+- Current phase: Application Shell
+- Next story: Story 2
+- Blocked stories: Story 2 awaits Story 1 merge to `dev`
 - Last checkpoint approval: none
 
 ## Notes on Plan Revisions
 
 No plan revisions are recorded in this tracker. Record future changes with their rationale and actual date when known.
 
+Story 1 acceptance criteria and applicable test/lint/type-check/coverage checks passed on `story-1-test-infrastructure`. Merge to `dev` is pending separate developer authorization. Build and browser checks are not applicable until the application shell exists.
+
 ## Cross-Check
 
-All seven approved stories appear once with their recorded `todo` status. The checkpoint follows Story 6, and the rolling status reflects the tracker. No tracker-to-story discrepancy is identified.
+All seven approved stories appear once with their current statuses. The checkpoint follows Story 6, and the rolling status reflects the tracker. No tracker-to-story discrepancy is identified.

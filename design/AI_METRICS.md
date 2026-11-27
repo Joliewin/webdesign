@@ -42,7 +42,7 @@ Add actual values after each story is complete. Before implementation starts, re
 
 | Story | Title | Model(s) | Input tokens | Output tokens | Cache create | Cache read | Other tokens | Reported total | est_human_hours | ai_wall_hours | Leverage | Notes |
 |---|---|---|---:|---:|---:|---:|---|---:|---:|---:|---:|---|
-| 1 | Test Infrastructure | — | — | — | — | — | — | — | — | — | — | — |
+| 1 | Test Infrastructure | — | — | — | — | — | — | — | 5.0 | 0.1 | 50.0 | Independent estimate: moderate setup plus repeatable unit/integration and coverage workflow, backend-operation substitutes, assertion examples, and security-oriented test boundaries; excludes design/review. Provider-reported usage unavailable. |
 | 2 | Application Shell | — | — | — | — | — | — | — | — | — | — | — |
 | 3 | Supabase Data and Access Foundation | — | — | — | — | — | — | — | — | — | — | — |
 | 4 | Customer Menu | — | — | — | — | — | — | — | — | — | — | — |
@@ -54,15 +54,15 @@ Add actual values after each story is complete. Before implementation starts, re
 
 Update after each completed story using recorded data. Overall leverage is total recorded human-estimate hours divided by total recorded AI active hours for the same completed stories, only when the required values are complete and the denominator is nonzero. Token totals by type and model must identify missing or partial usage; do not treat unavailable values as zero. Compare best/worst leverage only where valid values exist.
 
-- Stories completed: 0 / 7
-- Total `est_human_hours` for completed stories: 0
-- Total `ai_wall_hours` for completed stories: 0
-- Overall leverage: —
+- Stories completed: 1 / 7
+- Total `est_human_hours` for completed stories: 5.0
+- Total `ai_wall_hours` for completed stories: 0.1
+- Overall leverage: 50.0
 - Token totals by type: not yet available
 - Usage by model: not yet available
-- Best story (highest leverage): —
-- Worst story (lowest leverage): —
+- Best story (highest leverage): Story 1 (50.0)
+- Worst story (lowest leverage): Story 1 (50.0)
 
 ## Cross-Check and Gaps
 
-The seven rows match the approved story numbers and titles. No per-story JSONL logs were found during this revision; no story execution, estimates, or usage are recorded in this document. The summary's zero totals cover an empty set of completed stories, not evidence of zero effort or token usage. No raw logs were created or changed.
+The seven rows match the approved story numbers and titles. Story 1's estimate, actual active time, completion, and rationale are recorded; provider-reported token usage was unavailable. Its raw event log is `.ai-metrics/story-1.jsonl`. No usage is inferred.
