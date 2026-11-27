@@ -1,0 +1,4 @@
+{"event":"start","ts":"2026-11-27T22:10:54Z","story":2}
+{"event":"complete","ts":"2026-11-27T22:17:47Z","story":2}
+{"event":"gap","ts":"2026-11-27T22:19:33Z","story":2,"reason":"Work resumed after the prior completion event for final acceptance-criteria refinements and verification; the actual resume timestamp was not captured. Active time for the resumed interval cannot be reconstructed."}
+{"event":"complete","ts":"2026-11-27T22:19:33Z","story":2}

@@ -43,7 +43,7 @@ Add actual values after each story is complete. Before implementation starts, re
 | Story | Title | Model(s) | Input tokens | Output tokens | Cache create | Cache read | Other tokens | Reported total | est_human_hours | ai_wall_hours | Leverage | Notes |
 |---|---|---|---:|---:|---:|---:|---|---:|---:|---:|---:|---|
 | 1 | Test Infrastructure | — | — | — | — | — | — | — | 5.0 | 0.1 | 50.0 | Independent estimate: moderate setup plus repeatable unit/integration and coverage workflow, backend-operation substitutes, assertion examples, and security-oriented test boundaries; excludes design/review. Provider-reported usage unavailable. |
-| 2 | Application Shell | — | — | — | — | — | — | — | — | — | — | — |
+| 2 | Application Shell | — | — | — | — | — | — | — | 6.0 | — | — | Independent estimate: shell layout/navigation, responsive behavior and visual-system foundations, interaction/accessibility details, and component/integration tests; excludes design/review. A resumed interval's start timestamp was missed; see `.ai-metrics/story-2.jsonl`; total active time and leverage are unavailable. Provider-reported usage unavailable. |
 | 3 | Supabase Data and Access Foundation | — | — | — | — | — | — | — | — | — | — | — |
 | 4 | Customer Menu | — | — | — | — | — | — | — | — | — | — | — |
 | 5 | Cart and Pickup Order Submission | — | — | — | — | — | — | — | — | — | — | — |
@@ -54,15 +54,15 @@ Add actual values after each story is complete. Before implementation starts, re
 
 Update after each completed story using recorded data. Overall leverage is total recorded human-estimate hours divided by total recorded AI active hours for the same completed stories, only when the required values are complete and the denominator is nonzero. Token totals by type and model must identify missing or partial usage; do not treat unavailable values as zero. Compare best/worst leverage only where valid values exist.
 
-- Stories completed: 1 / 7
-- Total `est_human_hours` for completed stories: 5.0
-- Total `ai_wall_hours` for completed stories: 0.1
-- Overall leverage: 50.0
+- Stories completed: 2 / 7
+- Total `est_human_hours` for completed stories: 11.0
+- Total `ai_wall_hours` for completed stories: 0.1 known; Story 2 interval incomplete
+- Overall leverage: 50.0 (Story 1 only; Story 2 unavailable)
 - Token totals by type: not yet available
 - Usage by model: not yet available
-- Best story (highest leverage): Story 1 (50.0)
-- Worst story (lowest leverage): Story 1 (50.0)
+- Best story (highest available leverage): Story 1 (50.0)
+- Worst story (lowest available leverage): Story 1 (50.0)
 
 ## Cross-Check and Gaps
 
-The seven rows match the approved story numbers and titles. Story 1's estimate, actual active time, completion, and rationale are recorded; provider-reported token usage was unavailable. Its raw event log is `.ai-metrics/story-1.jsonl`. No usage is inferred.
+The seven rows match the approved story numbers and titles. Stories 1–2 estimates, completion, and rationales are recorded; Story 2's resumed interval start was not captured, so its full active time and leverage remain unavailable. Provider-reported token usage was unavailable. Raw event logs are `.ai-metrics/story-1.jsonl` and `.ai-metrics/story-2.jsonl`. No usage is inferred.
