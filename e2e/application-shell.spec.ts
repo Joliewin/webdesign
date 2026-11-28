@@ -6,7 +6,7 @@ test('renders and navigates the shell without horizontal overflow on mobile', as
   await page.goto('/');
 
   await expect(
-    page.getByRole('heading', { name: 'A place at our table, coming soon.' }),
+    page.getByRole('heading', { name: 'A place at our table.' }),
   ).toBeVisible();
 
   for (const viewport of [

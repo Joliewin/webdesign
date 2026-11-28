@@ -1,0 +1,116 @@
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import App from './App';
+import type { MenuEntry } from './integrations/supabase/menu';
+
+const { readMenu, submitOrder } = vi.hoisted(() => ({
+  readMenu: vi.fn(),
+  submitOrder: vi.fn(),
+}));
+vi.mock('./integrations/supabase/menu', () => ({ readActiveMenu: readMenu }));
+vi.mock('./integrations/supabase/orders', () => ({
+  lineUnitPrice: (line: { item: MenuEntry; optionIds: string[] }) =>
+    line.item.price_cents + line.item.options
+      .filter((option) => line.optionIds.includes(option.id) && option.option_kind === 'add_on')
+      .reduce((sum, option) => sum + option.price_delta_cents, 0),
+  submitPickupOrder: submitOrder,
+}));
+
+const item: MenuEntry = {
+  id: 'noodle-1',
+  category_name: 'Noodles',
+  name: 'Test Noodle Bowl',
+  description: 'A test dish',
+  price_cents: 1200,
+  is_active: true,
+  created_at: '',
+  updated_at: '',
+  options: [
+    {
+      id: 'spice-mild',
+      menu_item_id: 'noodle-1',
+      option_kind: 'spice',
+      label: 'Mild',
+      price_delta_cents: 0,
+      is_active: true,
+      created_at: '',
+    },
+    {
+      id: 'addon-tofu',
+      menu_item_id: 'noodle-1',
+      option_kind: 'add_on',
+      label: 'Add tofu',
+      price_delta_cents: 250,
+      is_active: true,
+      created_at: '',
+    },
+  ],
+};
+
+beforeEach(() => {
+  readMenu.mockReset().mockResolvedValue([item]);
+  submitOrder.mockReset();
+});
+
+async function openMenu(user: ReturnType<typeof userEvent.setup>) {
+  render(<App />);
+  await user.click(screen.getByRole('button', { name: /^Menu$/ }));
+  await screen.findByRole('heading', { name: 'Test Noodle Bowl' });
+}
+
+describe('pickup cart and checkout', () => {
+  it('builds a configurable cart, updates quantity, and confirms only after persistence', async () => {
+    submitOrder.mockResolvedValue({
+      orderId: 'saved-order',
+      confirmationNumber: 'A1B2C3D4E5F6',
+      duplicate: false,
+    });
+    const user = userEvent.setup();
+    await openMenu(user);
+
+    await user.click(screen.getByRole('radio', { name: 'Mild' }));
+    await user.click(screen.getByRole('checkbox', { name: /Add tofu/ }));
+    await user.click(screen.getByRole('button', { name: 'Add to order' }));
+    await user.click(screen.getByRole('button', { name: 'Increase quantity for Test Noodle Bowl' }));
+    expect(screen.getAllByText('$29.00')).toHaveLength(2);
+
+    await user.type(screen.getByRole('textbox', { name: /Name/ }), 'Test Customer');
+    await user.type(screen.getByRole('textbox', { name: /Phone/ }), '5550100020');
+    await user.click(screen.getByRole('button', { name: 'Submit pickup order' }));
+
+    await waitFor(() => expect(submitOrder).toHaveBeenCalledTimes(1));
+    expect(submitOrder.mock.calls[0][0]).toMatchObject({
+      customer: { name: 'Test Customer', phone: '5550100020' },
+      pickup: { choice: 'asap' },
+      items: [{ menuItemId: 'noodle-1', quantity: 2, optionIds: ['spice-mild', 'addon-tofu'] }],
+    });
+    expect(await screen.findByRole('heading', { name: 'Thank you.' })).toBeInTheDocument();
+    expect(screen.getByText('A1B2C3D4E5F6')).toBeInTheDocument();
+  });
+
+  it('never shows an order confirmation when persistence fails', async () => {
+    submitOrder.mockRejectedValue(new Error('Order submission is temporarily unavailable.'));
+    const user = userEvent.setup();
+    await openMenu(user);
+    await user.click(screen.getByRole('button', { name: 'Add to order' }));
+    await user.type(screen.getByRole('textbox', { name: /Name/ }), 'Test Customer');
+    await user.type(screen.getByRole('textbox', { name: /Phone/ }), '5550100020');
+    await user.click(screen.getByRole('button', { name: 'Submit pickup order' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Order submission is temporarily unavailable.',
+    );
+    expect(screen.queryByRole('heading', { name: 'Thank you.' })).not.toBeInTheDocument();
+  });
+
+  it('allows removing a cart line before checkout', async () => {
+    const user = userEvent.setup();
+    await openMenu(user);
+    await user.click(screen.getByRole('button', { name: 'Add to order' }));
+    expect(screen.getByRole('spinbutton', { name: 'Quantity for Test Noodle Bowl' }))
+      .toHaveValue(1);
+    await user.click(screen.getByRole('button', { name: 'Remove' }));
+    expect(screen.getByText('Your order is empty. Add a dish to get started.')).toBeInTheDocument();
+  });
+});

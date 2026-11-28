@@ -10,9 +10,12 @@
 
 ## Repeatable checks
 
-- `npm test` runs unit tests and Supabase database integration/security tests.
+- `npm test` runs unit tests, Supabase database integration/security tests, and a concurrent scheduled-slot capacity test against the local Data API.
 - `npm run test:unit` runs the unit/component suite without starting the database.
 - `npm run test:db` runs SQL policy tests against the local Supabase database.
+- `npm run test:order-capacity` concurrently submits synthetic scheduled orders and verifies that only eight are accepted.
+- `npm run test:submit-order` verifies the local `submit-order` Edge Function and its idempotent retry; start it with `npx supabase functions serve submit-order` first.
+- `npm run test:order-browser` runs the checkout through Chromium against local Supabase; it starts a temporary Vite server and requires local Supabase plus the served Edge Function.
 - `npm run test:coverage` runs unit/component tests with V8 coverage and writes an HTML report.
 - `npm run lint` runs ESLint.
 - `npm run typecheck` runs TypeScript project checks.
