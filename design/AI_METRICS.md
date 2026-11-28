@@ -43,8 +43,8 @@ Add actual values after each story is complete. Before implementation starts, re
 | Story | Title | Model(s) | Input tokens | Output tokens | Cache create | Cache read | Other tokens | Reported total | est_human_hours | ai_wall_hours | Leverage | Notes |
 |---|---|---|---:|---:|---:|---:|---|---:|---:|---:|---:|---|
 | 1 | Test Infrastructure | — | — | — | — | — | — | — | 5.0 | 0.1 | 50.0 | Independent estimate: moderate setup plus repeatable unit/integration and coverage workflow, backend-operation substitutes, assertion examples, and security-oriented test boundaries; excludes design/review. Provider-reported usage unavailable. |
-| 2 | Application Shell | — | — | — | — | — | — | — | 6.0 | — | — | Independent estimate: shell layout/navigation, responsive behavior and visual-system foundations, interaction/accessibility details, and component/integration tests; excludes design/review. A resumed interval's start timestamp was missed; see `.ai-metrics/story-2.jsonl`; total active time and leverage are unavailable. Provider-reported usage unavailable. |
-| 3 | Supabase Data and Access Foundation | — | — | — | — | — | — | — | — | — | — | — |
+| 2 | Application Shell | — | — | — | — | — | — | — | 6.0 | — | — | Independent estimate: shell layout/navigation, responsive behavior and visual-system foundations, interaction/accessibility details, and component/integration tests; excludes design/review. Follow-up visual review/correction completed; a resumed interval's start timestamp was missed; see `.ai-metrics/story-2.jsonl`; total active time and leverage are unavailable. Provider-reported usage unavailable. |
+| 3 | Supabase Data and Access Foundation | — | — | — | — | — | — | — | 10.0 | 0.8 | 12.5 | Independent estimate: schema and migrations for menu, snapshot order records, staff access, RLS policies, trusted-operation boundary, and local Supabase integration/security tests; excludes design/review. Active work rounds to 0.8 hours across the start/resume intervals; user-review pause excluded. Provider-reported usage unavailable. |
 | 4 | Customer Menu | — | — | — | — | — | — | — | — | — | — | — |
 | 5 | Cart and Pickup Order Submission | — | — | — | — | — | — | — | — | — | — | — |
 | 6 | Staff Order Management | — | — | — | — | — | — | — | — | — | — | — |
@@ -54,15 +54,15 @@ Add actual values after each story is complete. Before implementation starts, re
 
 Update after each completed story using recorded data. Overall leverage is total recorded human-estimate hours divided by total recorded AI active hours for the same completed stories, only when the required values are complete and the denominator is nonzero. Token totals by type and model must identify missing or partial usage; do not treat unavailable values as zero. Compare best/worst leverage only where valid values exist.
 
-- Stories completed: 2 / 7
-- Total `est_human_hours` for completed stories: 11.0
-- Total `ai_wall_hours` for completed stories: 0.1 known; Story 2 interval incomplete
-- Overall leverage: 50.0 (Story 1 only; Story 2 unavailable)
+- Stories completed: 3 / 7
+- Total `est_human_hours` for completed stories with known active time: 15.0
+- Total `ai_wall_hours` for those stories: 0.9
+- Overall leverage: 16.7
 - Token totals by type: not yet available
 - Usage by model: not yet available
-- Best story (highest available leverage): Story 1 (50.0)
-- Worst story (lowest available leverage): Story 1 (50.0)
+- Best story (highest leverage): Story 1 (50.0)
+- Worst story (lowest leverage): Story 3 (12.5)
 
 ## Cross-Check and Gaps
 
-The seven rows match the approved story numbers and titles. Stories 1–2 estimates, completion, and rationales are recorded; Story 2's resumed interval start was not captured, so its full active time and leverage remain unavailable. Provider-reported token usage was unavailable. Raw event logs are `.ai-metrics/story-1.jsonl` and `.ai-metrics/story-2.jsonl`. No usage is inferred.
+The seven rows match the approved story numbers and titles. Stories 1–3 are complete. Story 2's active-time log contains a gap, so its total and leverage remain unavailable and it is excluded from numeric aggregates; totals include Stories 1 and 3 only. Story 3's active elapsed time sums the recorded start/resume intervals, excluding the documented pause. Provider-reported token usage was unavailable. Raw logs are in `.ai-metrics/story-{1,2,3}.jsonl`; no usage is inferred.

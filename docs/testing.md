@@ -4,16 +4,22 @@
 
 - Install a supported Node.js LTS release and npm.
 - Install dependencies with `npm ci` so the committed lockfile is honored.
+- Install Docker Desktop with the WSL 2 backend and make sure it is running.
+- Start local Supabase services with `npm run db:start` before database integration tests.
+- If PowerShell cannot find Docker after a per-user install, restart the terminal. In this session, Docker is at `%LOCALAPPDATA%\\Programs\\DockerDesktop\\resources\\bin`; temporarily prepend that folder to `PATH` before running the Supabase CLI.
 
 ## Repeatable checks
 
-- `npm test` runs unit and integration tests once.
-- `npm run test:coverage` runs the same suite with V8 coverage and writes an HTML report.
+- `npm test` runs unit tests and Supabase database integration/security tests.
+- `npm run test:unit` runs the unit/component suite without starting the database.
+- `npm run test:db` runs SQL policy tests against the local Supabase database.
+- `npm run test:coverage` runs unit/component tests with V8 coverage and writes an HTML report.
 - `npm run lint` runs ESLint.
 - `npm run typecheck` runs TypeScript project checks.
 - `npm run build` performs type checks and creates the production build.
 - `npm run test:e2e` runs Playwright browser tests when present.
 - `npm run dev` starts the local application for manual Chromium verification.
+- `npm run db:reset` reapplies migrations and visibly labeled synthetic, unverified menu fixtures; `npm run db:stop` stops local services.
 
 Tests should substitute conceptual backend operations at their boundaries; this
 foundation does not prescribe endpoint paths, schemas, or a production API.
