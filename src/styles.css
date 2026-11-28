@@ -294,6 +294,121 @@ h1 {
   font-size: clamp(2.75rem, 5vw, 5rem);
 }
 
+.menu-content {
+  margin-block: 2rem 3rem;
+}
+
+.menu-notice {
+  max-width: 44rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--color-copper);
+  color: var(--color-burgundy-deep);
+  background: var(--color-deep-cream);
+  line-height: 1.6;
+}
+
+.menu-state {
+  max-width: 42rem;
+  margin-block: 2rem;
+  color: var(--color-muted);
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.menu-state .text-action {
+  margin-right: 1rem;
+}
+
+.menu-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.menu-categories a {
+  color: var(--color-burgundy);
+  text-underline-offset: 0.25em;
+}
+
+.menu-category {
+  padding-block: 2rem 0.5rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.menu-category h2 {
+  margin: 0 0 1rem;
+  color: var(--color-burgundy);
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-weight: 600;
+}
+
+.menu-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-item {
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.menu-item__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.menu-item__heading h3 {
+  margin: 0;
+  color: var(--color-espresso);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.menu-item__heading > span {
+  color: var(--color-burgundy);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.menu-item > p {
+  max-width: 46rem;
+  margin: 0.5rem 0 0;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+.menu-options {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.85rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.menu-options > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+}
+
+.menu-options dt {
+  color: var(--color-espresso);
+  font-weight: 600;
+}
+
+.menu-options dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.8rem;
+  margin: 0;
+}
+
 .text-action {
   color: var(--color-burgundy);
   font-weight: 600;
@@ -348,6 +463,10 @@ h1 {
 
   .hero-art {
     min-height: min(68vw, 390px);
+  }
+
+  .menu-item__heading {
+    align-items: flex-start;
   }
 }
 

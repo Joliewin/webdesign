@@ -1,7 +1,14 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
+
+const { readMenu } = vi.hoisted(() => ({ readMenu: vi.fn() }));
+vi.mock('./integrations/supabase/menu', () => ({ readActiveMenu: readMenu }));
+
+beforeEach(() => {
+  readMenu.mockResolvedValue([]);
+});
 
 describe('application shell', () => {
   it('renders a usable home view and accessible primary navigation', () => {
@@ -18,16 +25,15 @@ describe('application shell', () => {
     ).toHaveAttribute('href', '#main-content');
   });
 
-  it('changes the primary view through keyboard-operable navigation', async () => {
+  it('shows the empty menu state through keyboard-operable navigation', async () => {
     const user = userEvent.setup();
     render(<App />);
 
     await user.click(screen.getByRole('button', { name: /^Menu$/ }));
 
-    expect(
-      screen.getByRole('heading', { name: 'The menu is on its way.' }),
-    ).toBeInTheDocument();
-    expect(screen.getByText(/Preview samples are not verified menu items/))
+    expect(await screen.findByRole('heading', { name: 'The menu' }))
+      .toBeInTheDocument();
+    expect(await screen.findByText('No menu items are available right now.'))
       .toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Menu' })).toHaveAttribute(
       'aria-current',
@@ -41,9 +47,8 @@ describe('application shell', () => {
 
     await user.click(screen.getByRole('button', { name: 'Explore the menu' }));
 
-    expect(
-      screen.getByRole('heading', { name: 'The menu is on its way.' }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'The menu' }))
+      .toBeInTheDocument();
   });
 
   it('returns home from the secondary view', async () => {

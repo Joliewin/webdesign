@@ -21,9 +21,10 @@ test('renders and navigates the shell without horizontal overflow on mobile', as
   }
 
   await page.getByRole('button', { name: 'Menu', exact: true }).click();
-  await expect(
-    page.getByRole('heading', { name: 'The menu is on its way.' }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'The menu' })).toBeVisible();
+  await expect(page.getByRole('alert')).toContainText(
+    'The menu is temporarily unavailable',
+  );
 });
 
 test('provides keyboard focus and honors reduced motion', async ({ page }) => {

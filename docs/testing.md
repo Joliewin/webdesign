@@ -20,6 +20,8 @@
 - `npm run test:e2e` runs Playwright browser tests when present.
 - `npm run dev` starts the local application for manual Chromium verification.
 - `npm run db:reset` reapplies migrations and visibly labeled synthetic, unverified menu fixtures; `npm run db:stop` stops local services.
+- The customer menu reads active rows from the local Supabase Data API. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in an untracked `.env.local` using the local project's URL and publishable/anon key. These are public client settings; never put a service-role/secret key in a `VITE_` variable. The app shows a generic unavailable state when settings or the service are missing.
+- Menu API requests require HTTPS except for loopback HTTP during local development.
 
 Tests should substitute conceptual backend operations at their boundaries; this
 foundation does not prescribe endpoint paths, schemas, or a production API.
