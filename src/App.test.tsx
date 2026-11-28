@@ -15,7 +15,7 @@ describe('application shell', () => {
     render(<App />);
 
     expect(
-      screen.getByRole('heading', { name: 'A place at our table, coming soon.' }),
+      screen.getByRole('heading', { name: 'A place at our table.' }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole('navigation', { name: 'Main navigation' }),
@@ -59,7 +59,7 @@ describe('application shell', () => {
     await user.click(screen.getByRole('button', { name: 'Back home' }));
 
     expect(
-      screen.getByRole('heading', { name: 'A place at our table, coming soon.' }),
+      screen.getByRole('heading', { name: 'A place at our table.' }),
     ).toBeInTheDocument();
   });
 
@@ -73,7 +73,7 @@ describe('application shell', () => {
     );
 
     expect(
-      screen.getByRole('heading', { name: 'A place at our table, coming soon.' }),
+      screen.getByRole('heading', { name: 'A place at our table.' }),
     ).toBeInTheDocument();
   });
 });

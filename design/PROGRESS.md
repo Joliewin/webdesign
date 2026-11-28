@@ -17,8 +17,8 @@ Story-by-story implementation status. Update this tracker as work progresses; ke
 | 2 | Application Shell | done |
 | 3 | Supabase Data and Access Foundation | done |
 | 4 | Customer Menu | done |
-| 5 | Cart and Pickup Order Submission | todo |
-| 6 | Staff Order Management | todo |
+| 5 | Cart and Pickup Order Submission | done |
+| 6 | Staff Order Management | in_progress |
 | — | **CHECKPOINT** — Walking-Skeleton Checkpoint After Story 6 | — |
 
 ### Admin Menu Management
@@ -31,9 +31,9 @@ The walking-skeleton checkpoint requires developer review before Story 7 begins.
 
 ## Rolling Status
 
-- Stories complete: 4 / 7
-- Current phase: Cart and Pickup Order Submission
-- Next story: Story 5
+- Stories complete: 5 / 7
+- Current phase: Staff Order Management
+- Next story: Story 6
 - Blocked stories: none
 - Last checkpoint approval: none
 
@@ -48,6 +48,10 @@ Story 2 automated checks passed and it was merged to local `dev`. Follow-up desk
 Story 3 implementation and access-model review are complete on `story-3-supabase-data-and-access-foundation`. Local Supabase migration, synthetic seed, and 16 pgTAP access/snapshot tests passed; 11 unit tests, coverage, lint, typecheck, build, client-asset secret scan, 2 Playwright tests, and database lint passed. The developer approved the schema/access model. No cloud project was used and no push was authorized.
 
 Story 4 Customer Menu is complete on `story-4-customer-menu`, created from local `dev`. The active-menu integration and synthetic-data warning are implemented; loading, empty, and generic retryable error states are covered. Unit/coverage, lint, typecheck, build/client-security, 16 pgTAP, 2 Chromium e2e, and DB lint checks passed. Desktop and mobile Chromium visual review showed menu items/options/price display without overflow; synthetic fixture content is prominently marked unverified. No push was authorized.
+
+Story 5 Cart and Pickup Order Submission is complete on `story-5-cart-and-pickup-order-submission`, created from local `dev`; independent human estimate 16.0 hours recorded before implementation. It implements cart/checkout, trusted Edge Function submission, authoritative price/options validation and snapshots, idempotent retries, scheduled pickup validation and atomic eight-order capacity enforcement. Applicable unit, coverage, lint, typecheck, build/client-security, 36 pgTAP, concurrent capacity, Edge Function retry/error mapping, Chromium checkout, existing 2-test Playwright e2e, and DB lint checks passed. Synthetic menu fixtures remain explicitly unverified. No numerical ASAP cap or shared-IP blocking limit was added; abuse thresholds remain unresolved. No push was authorized.
+
+Story 6 Staff Order Management is now in progress. Story 7 remains untouched; stop for the walking-skeleton checkpoint after Story 6.
 
 ## Cross-Check
 

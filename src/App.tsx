@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { MenuEntry } from './integrations/supabase/menu';
 import { readActiveMenu } from './integrations/supabase/menu';
+import CustomerOrder from './CustomerOrder';
 
 const views = ['Home', 'Menu', 'Our Story'] as const;
 type View = (typeof views)[number];
@@ -38,7 +39,6 @@ function App() {
   }, [activeView, menuRequest]);
 
   const activeMenu = menuState.status === 'ready' ? menuState.items : [];
-  const categories = [...new Set(activeMenu.map((item) => item.category_name))];
   const isSyntheticMenu = activeMenu.some(
     (item) => item.name.startsWith('[TEST ONLY]') ||
       item.category_name.startsWith('[SYNTHETIC TEST DATA'),
@@ -86,10 +86,9 @@ function App() {
             <section aria-labelledby="page-title" className="hero">
               <div className="hero__copy">
                 <p className="hero__overline">Yunnan Tasty Garden</p>
-                <h1 id="page-title">A place at our table, coming soon.</h1>
+                <h1 id="page-title">A place at our table.</h1>
                 <p className="hero__summary">
-                  We’re preparing a thoughtful way to browse the menu and order
-                  for pickup.
+                  Browse the menu and build a pickup order from the dishes available today.
                 </p>
                 <button
                   className="primary-action"
@@ -145,54 +144,7 @@ function App() {
                     </p>
                   )}
                   {menuState.status === 'ready' && (
-                    <div className="menu-content">
-                      <nav aria-label="Menu categories" className="menu-categories">
-                        {categories.map((category) => (
-                          <a href={`#${categoryId(category)}`} key={category}>{category}</a>
-                        ))}
-                      </nav>
-                      {categories.map((category) => (
-                        <section
-                          aria-labelledby={`${categoryId(category)}-heading`}
-                          className="menu-category"
-                          id={categoryId(category)}
-                          key={category}
-                        >
-                          <h2 id={`${categoryId(category)}-heading`}>{category}</h2>
-                          <ul className="menu-list">
-                            {activeMenu.filter((item) => item.category_name === category).map((item) => (
-                              <li className="menu-item" key={item.id}>
-                                <div className="menu-item__heading">
-                                  <h3>{item.name}</h3>
-                                  <span>{formatPrice(item.price_cents)}</span>
-                                </div>
-                                {item.description && <p>{item.description}</p>}
-                                {(item.options.some(({ option_kind }) => option_kind === 'spice') ||
-                                  item.options.some(({ option_kind }) => option_kind === 'add_on')) && (
-                                  <dl className="menu-options">
-                                    {(['spice', 'add_on'] as const).map((kind) => {
-                                      const choices = item.options.filter((option) => option.option_kind === kind);
-                                      return choices.length ? (
-                                        <div key={kind}>
-                                          <dt>{kind === 'spice' ? 'Spice choices' : 'Add-ons'}</dt>
-                                          <dd>{choices.map((option) => (
-                                            <span key={option.id}>
-                                              {option.label}
-                                              {option.price_delta_cents > 0 &&
-                                                ` (+${formatPrice(option.price_delta_cents)})`}
-                                            </span>
-                                          ))}</dd>
-                                        </div>
-                                      ) : null;
-                                    })}
-                                  </dl>
-                                )}
-                              </li>
-                            ))}
-                          </ul>
-                        </section>
-                      ))}
-                    </div>
+                    <CustomerOrder items={activeMenu} />
                   )}
                   <button className="text-action" onClick={() => setActiveView('Home')} type="button">
                     Back home
@@ -216,22 +168,11 @@ function App() {
 
         <footer className="site-footer">
           <span>Yunnan Tasty Garden</span>
-          <span>Pickup ordering is being prepared</span>
+          <span>Pickup orders · no online payment</span>
         </footer>
       </div>
     </>
   );
-}
-
-function categoryId(category: string) {
-  return `menu-category-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
-}
-
-function formatPrice(cents: number) {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-  }).format(cents / 100);
 }
 
 export default App;

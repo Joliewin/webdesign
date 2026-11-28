@@ -46,7 +46,7 @@ Add actual values after each story is complete. Before implementation starts, re
 | 2 | Application Shell | — | — | — | — | — | — | — | 6.0 | — | — | Independent estimate: shell layout/navigation, responsive behavior and visual-system foundations, interaction/accessibility details, and component/integration tests; excludes design/review. Follow-up visual review/correction completed; a resumed interval's start timestamp was missed; see `.ai-metrics/story-2.jsonl`; total active time and leverage are unavailable. Provider-reported usage unavailable. |
 | 3 | Supabase Data and Access Foundation | — | — | — | — | — | — | — | 10.0 | 0.8 | 12.5 | Independent estimate: schema and migrations for menu, snapshot order records, staff access, RLS policies, trusted-operation boundary, and local Supabase integration/security tests; excludes design/review. Active work rounds to 0.8 hours across the start/resume intervals; user-review pause excluded. Provider-reported usage unavailable. |
 | 4 | Customer Menu | — | — | — | — | — | — | — | 8.0 | 0.3 | 26.7 | Independent estimate: customer menu presentation, active-data integration boundary, loading/empty/error states, accessible navigation, safe untrusted-content rendering, and focused tests; excludes design/review. Active work rounds to 0.3 hours. Provider-reported usage unavailable. |
-| 5 | Cart and Pickup Order Submission | — | — | — | — | — | — | — | — | — | — | — |
+| 5 | Cart and Pickup Order Submission | — | — | — | — | — | — | — | 16.0 | 0.6 | 26.7 | Independent estimate: cart and checkout UI, trusted Edge Function validation, order persistence/snapshots, duplicate and abuse boundaries, atomic scheduled-slot capacity enforcement, and extensive negative/concurrency tests; excludes design/review. Completed after 0.6 active hours. Idempotency and scheduled-slot capacity are enforced; no shared-IP limit or numerical ASAP cap was introduced. Provider-reported usage unavailable. |
 | 6 | Staff Order Management | — | — | — | — | — | — | — | — | — | — | — |
 | 7 | Admin Menu Management | — | — | — | — | — | — | — | — | — | — | — |
 
@@ -54,15 +54,15 @@ Add actual values after each story is complete. Before implementation starts, re
 
 Update after each completed story using recorded data. Overall leverage is total recorded human-estimate hours divided by total recorded AI active hours for the same completed stories, only when the required values are complete and the denominator is nonzero. Token totals by type and model must identify missing or partial usage; do not treat unavailable values as zero. Compare best/worst leverage only where valid values exist.
 
-- Stories completed: 4 / 7
-- Total `est_human_hours` for completed stories with known active time: 23.0
-- Total `ai_wall_hours` for those stories: 1.2
-- Overall leverage: 19.2
+- Stories completed: 5 / 7
+- Total `est_human_hours` for completed stories with known active time: 39.0
+- Total `ai_wall_hours` for those stories: 1.8
+- Overall leverage: 21.7
 - Token totals by type: not yet available
 - Usage by model: not yet available
 - Best story (highest leverage): Story 1 (50.0)
-- Worst story (lowest leverage): Story 3 (12.5)
+- Worst story (lowest leverage): Story 5 (26.7)
 
 ## Cross-Check and Gaps
 
-The seven rows match the approved story numbers and titles. Stories 1–4 are complete. Story 2's active-time log contains a gap, so its total and leverage remain unavailable and it is excluded from numeric aggregates; totals include Stories 1, 3, and 4 only. Story 3's active elapsed time excludes its documented pause. Provider-reported token usage was unavailable. Raw logs are in `.ai-metrics/story-{1,2,3,4}.jsonl`; no usage is inferred.
+The seven rows match the approved story numbers and titles. Stories 1–5 are complete. Story 2's active-time log contains a gap, so its total and leverage remain unavailable and it is excluded from numeric aggregates; totals include Stories 1, 3, 4, and 5 only. Story 3's active elapsed time excludes its documented pause. Provider-reported token usage was unavailable. Raw logs are in `.ai-metrics/story-{1,2,3,4,5}.jsonl`; no usage is inferred.
