@@ -34,7 +34,7 @@ The walking-skeleton checkpoint requires developer review before Story 7 begins.
 - Stories complete: 2 / 7
 - Current phase: Supabase Data and Access Foundation
 - Next story: Story 3
-- Blocked stories: Story 3 awaits Story 2 merge to `dev`
+- Blocked stories: none
 - Last checkpoint approval: none
 
 ## Notes on Plan Revisions
@@ -43,7 +43,7 @@ No plan revisions are recorded in this tracker. Record future changes with their
 
 Story 1 acceptance criteria and applicable test/lint/type-check/coverage checks passed on `story-1-test-infrastructure` and were merged to local `dev`. No push was authorized. Build and browser checks were not applicable before the application shell existed.
 
-Story 2 acceptance criteria and all applicable checks passed on `story-2-application-shell`. Responsive Chromium browser tests covered desktop/mobile overflow, navigation, keyboard focus, and reduced motion. The developer authorized its merge to local `dev`. Its AI active-time record has a gap noted in `.ai-metrics/story-2.jsonl`.
+Story 2 automated checks passed and it was merged to local `dev`. Follow-up desktop/mobile visual review found small copper overline text at 3.17:1 contrast on cream. With developer authorization, the overline was darkened to `#9b441f` (5.96:1 on cream); visual recheck confirmed improved legibility and intact layout. Lint, typecheck, build, and 11 unit tests passed for the correction. Story 2 is complete. Its AI active-time record has a gap noted in `.ai-metrics/story-2.jsonl`, so total time remains unavailable. No push was authorized.
 
 ## Cross-Check
 
