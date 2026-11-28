@@ -21,10 +21,12 @@
   - [Prompt 6 Original](#prompt-6-original)
   - [Prompt 6 Revision 1](#prompt-6-revision-1)
   - [Prompt 6 Revision 2](#prompt-6-revision-2)
+  - [Prompt 6 Revision 3](#prompt-6-revision-3)
 - [Prompt 7: Critical path and waves](#prompt-7-critical-path-and-waves)
   - [Prompt 7 Original](#prompt-7-original)
   - [Prompt 7 Revision 1](#prompt-7-revision-1)
   - [Prompt 7 Revision 2](#prompt-7-revision-2)
+  - [Prompt 7 Revision 3](#prompt-7-revision-3)
 - [Prompt 8: Project progress tracker](#prompt-8-project-progress-tracker)
   - [Prompt 8 Original](#prompt-8-original)
   - [Prompt 8 Revision 1](#prompt-8-revision-1)
@@ -700,10 +702,55 @@ Start with a table of contents linking every story and checkpoint. Preserve unre
 
 ### Prompt 6 Revision 2
 - Approval: approved
-- Current: yes
+- Current: no
 
 ```text
 Revise `design/STORIES.md` using the approved capabilities, threat model, and revised architecture. Make Story 7 depend on Stories 3 and 4, and update Story 4’s `Enables` accordingly. Add verifiable acceptance coverage for the approved frontend design system to Story 2, preserving unspecified values and asset choices as undecided. Add service-state monitoring readiness to the Story 6 checkpoint without choosing a monitoring owner, method, provider, or configuration. Update the coverage cross-check as needed. Preserve the existing stories, checkpoint timing, scope, and other dependencies. Present the revised document for separate review.
+```
+
+### Prompt 6 Revision 3
+- Approval: approved
+- Current: yes
+
+```text
+Revise `design/STORIES.md` to add **Story 6.1 — Customer UI Design Refinement** after the existing Walking-Skeleton Checkpoint After Story 6 and before Story 7. Use the approved Architecture, Capabilities, Threat Model, current Stories, and `design/preview/preview-yunnan.html` as context. The preview is a visual/interaction reference only: its sample dishes/prices are unverified and its AI/order controls may be placeholders. Preserve all approved product, data, security, and deferred-scope decisions.
+
+Before editing:
+- Review the current approved story plan and the dependency/Enables relationships.
+- Keep Story 1 as test infrastructure, existing Stories 1–6 complete, the checkpoint after Story 6, and Story 7 unimplemented.
+- Do not change existing story scopes or recorded progress facts except for reciprocal dependencies required to place Story 6.1 before Story 7.
+- Do not add a backend capability, Supabase operation, menu field, verified menu content, or production asset decision.
+
+Add a table-of-contents entry and a story using the existing story format:
+- Title
+- Depends on
+- Enables
+- Builds
+- Acceptance Criteria
+- Complexity (S/M/L only)
+
+Story 6.1 must depend on Story 6 and the developer-reviewed walking-skeleton checkpoint (the checkpoint remains a review gate, not a story or graph node). It enables Story 7. Update Story 7’s `Depends on` to include Story 6.1, preserving its existing prerequisites, and set Story 6.1 in Story 7’s `Enables`; verify all dependency relationships are forward-numbered and reciprocal. Preserve the checkpoint’s existing coverage and location.
+
+Scope Story 6.1 to refining the existing customer-facing experience toward the composition and visual language of `design/preview/preview-yunnan.html`, while retaining the functioning ordering system:
+- Shared branded navigation and footer; responsive mobile navigation.
+- Photo-led home hero, favorites/menu-discovery presentation, and visit/location section.
+- Story page composition and imagery.
+- Full-menu introduction, category navigation/search presentation, and responsive menu controls, using actual active menu data and existing supported operations.
+- Integrate these views into the existing application without replacing live menu reads, cart/options, pickup checkout, order submission/confirmation, or private staff access.
+
+Acceptance criteria must be concrete and verifiable. Include:
+- Desktop and mobile visual comparison against the preview for the listed sections and responsive behavior, without horizontal overflow.
+- Working navigation between home, full menu, and story areas; the existing staff area remains privately accessible and is not exposed as a public customer destination.
+- Real active menu data remains authoritative for items/prices/options and orderability. Do not present preview sample dishes/prices or third-party business details as verified. Do not require a new backend field/API solely to reproduce static preview content; if favorites or media cannot be sourced from confirmed data, keep the presentation honest and do not fabricate operational claims.
+- No functional customer-facing AI recommendation control, online payment, delivery, Square integration, or other deferred feature is introduced.
+- Existing cart, option selection, checkout, pickup validation, persistence, confirmation-after-success behavior, and staff permissions continue working after the UI changes.
+- Keyboard-accessible navigation and controls, visible focus, semantic headings/labels, assistive-technology feedback, reduced-motion support, and legible text/contrast.
+- Unit and integration tests are added alongside implementation for relevant navigation, responsive/state behavior, menu-data rendering, and preservation of order/staff flows. Include negative safe-rendering/XSS coverage for untrusted menu/customer text where changed rendering paths could expose it; no privileged secrets/tokens or unnecessary customer data appear in client assets, URLs, logs, or user-facing errors.
+- Existing confirmed quality/security requirements remain in force; do not claim unrun checks or already-implemented behavior.
+
+Use complexity **L** if the scope remains a coherent refinement across the listed customer-facing areas; otherwise identify any scope conflict rather than silently dropping an area. Do not prescribe new libraries, endpoints, or backend changes.
+
+Update the Stories coverage cross-check to include Story 6.1 and preserve the deferred scope. Present the revised `design/STORIES.md` as a draft for separate review; prompt approval does not approve the generated story document. Do not edit the Critical Path, Progress tracker, AI Metrics, Architecture, or other documents during this Stories revision.
 ```
 
 ## Prompt 7: Critical path and waves
@@ -795,10 +842,24 @@ Save the revised draft to `design/CRITICAL_PATH.md` and present it for separate 
 
 ### Prompt 7 Revision 2
 - Approval: approved
-- Current: yes
+- Current: no
 
 ```text
 Revise `design/CRITICAL_PATH.md` using the approved `design/STORIES.md` as the sole source of story dependencies. Recalculate the graph, reciprocal `Enables` relationships, structurally longest path, and waves, including the new Story 4 → Story 7 dependency. Preserve the checkpoint after Story 6 as a review gate, not a graph edge. Do not infer durations from complexity labels or change story scope. Present the revised document for separate review.
+```
+
+### Prompt 7 Revision 3
+- Approval: approved
+- Current: yes
+
+```text
+Revise `design/CRITICAL_PATH.md` using the approved `design/STORIES.md` as the sole source of story scope and dependency edges. The revised Stories plan adds Story 6.1 — Customer UI Design Refinement after Checkpoint 1 After Story 6, makes Story 6.1 depend on Story 6, and makes Story 7 depend on Stories 3, 4, and 6.1. Preserve the checkpoint after Story 6 as a review gate, not a story or graph edge. Do not modify `design/STORIES.md` or change any story scope.
+
+Recalculate the dependency graph, reciprocal `Enables` relationships, structurally longest path, and ordered waves. Include every story exactly once. Honor the post-Story-6 checkpoint before Story 6.1, and keep all checkpoints out of the graph and waves. Use the approved S/M/L labels as ordinal complexity only; do not infer hours or convert complexity to time. Report structural ties or limitations as appropriate.
+
+Review likely shared-write areas and sequencing implications from the story `Builds` descriptions. Surface any graph inconsistency rather than silently repairing the source Stories document.
+
+Save the revised draft to `design/CRITICAL_PATH.md` and present it for separate review; approval of this prompt does not approve the regenerated Critical Path.
 ```
 
 ## Prompt 8: Project progress tracker
