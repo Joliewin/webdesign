@@ -16,6 +16,7 @@
 - `npm run test:order-capacity` concurrently submits synthetic scheduled orders and verifies that only eight are accepted.
 - `npm run test:submit-order` verifies the local `submit-order` Edge Function and its idempotent retry; start it with `npx supabase functions serve submit-order` first.
 - `npm run test:order-browser` runs the checkout through Chromium against local Supabase; it starts a temporary Vite server and requires local Supabase plus the served Edge Function.
+- `npm run test:staff-browser` provisions and removes a synthetic local staff account and order while verifying sign-in, RLS-protected order display, status persistence, and revisit. It requires local Supabase and the served `submit-order` Edge Function.
 - `npm run test:coverage` runs unit/component tests with V8 coverage and writes an HTML report.
 - `npm run lint` runs ESLint.
 - `npm run typecheck` runs TypeScript project checks.

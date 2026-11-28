@@ -18,7 +18,7 @@ Story-by-story implementation status. Update this tracker as work progresses; ke
 | 3 | Supabase Data and Access Foundation | done |
 | 4 | Customer Menu | done |
 | 5 | Cart and Pickup Order Submission | done |
-| 6 | Staff Order Management | in_progress |
+| 6 | Staff Order Management | done |
 | — | **CHECKPOINT** — Walking-Skeleton Checkpoint After Story 6 | — |
 
 ### Admin Menu Management
@@ -51,7 +51,7 @@ Story 4 Customer Menu is complete on `story-4-customer-menu`, created from local
 
 Story 5 Cart and Pickup Order Submission is complete on `story-5-cart-and-pickup-order-submission`, created from local `dev`; independent human estimate 16.0 hours recorded before implementation. It implements cart/checkout, trusted Edge Function submission, authoritative price/options validation and snapshots, idempotent retries, scheduled pickup validation and atomic eight-order capacity enforcement. Applicable unit, coverage, lint, typecheck, build/client-security, 36 pgTAP, concurrent capacity, Edge Function retry/error mapping, Chromium checkout, existing 2-test Playwright e2e, and DB lint checks passed. Synthetic menu fixtures remain explicitly unverified. No numerical ASAP cap or shared-IP blocking limit was added; abuse thresholds remain unresolved. No push was authorized.
 
-Story 6 Staff Order Management is now in progress. Story 7 remains untouched; stop for the walking-skeleton checkpoint after Story 6.
+Story 6 Staff Order Management is complete on `story-6-staff-order-management`, created from local `dev`; the Supabase JS SDK was selected for its standard persisted session and refresh handling. The private staff view authenticates with Supabase Auth, checks the staff allowlist, reads order/customer/item snapshots under RLS, and persists only status changes. Unit tests cover anonymous, non-allowlisted, login failure, empty/error states, inert hostile content, status success/failure, and sanitized diagnostics. All applicable gates passed: 33 unit/component tests, coverage, lint, typecheck, build/client-security, 36 pgTAP authorization/submission tests, concurrent capacity, Edge Function integration, customer and staff Chromium flows, 2 Playwright shell tests, and DB lint. Actual local synthetic staff login, order visibility, status persistence after revisit, and desktop/mobile layouts were verified. No cloud project or push. Story 7 remains untouched. The walking-skeleton checkpoint is reached; stop for developer review before Story 7.
 
 ## Cross-Check
 

@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import type { MenuEntry } from './integrations/supabase/menu';
 import { readActiveMenu } from './integrations/supabase/menu';
 import CustomerOrder from './CustomerOrder';
+import StaffOrders from './StaffOrders';
 
-const views = ['Home', 'Menu', 'Our Story'] as const;
+const views = ['Home', 'Menu', 'Our Story', 'Staff'] as const;
 type View = (typeof views)[number];
 
 function App() {
@@ -110,56 +111,78 @@ function App() {
               </div>
             </section>
           ) : (
-            <section aria-labelledby="page-title" className="content-panel">
-              {activeView === 'Menu' ? (
+            <section
+              aria-labelledby={activeView === 'Staff' ? 'staff-title' : 'page-title'}
+              className="content-panel"
+            >
+              {activeView === 'Staff' ? (
                 <>
-                  <p className="hero__overline">Yunnan Tasty Garden</p>
-                  <h1 id="page-title">The menu</h1>
-                  {isSyntheticMenu && (
-                    <p className="menu-notice" role="status">
-                      Development data only — these sample dishes and prices are not verified.
-                    </p>
-                  )}
-                  {menuState.status === 'loading' && (
-                    <p aria-live="polite" className="menu-state" role="status">Loading menu…</p>
-                  )}
-                  {menuState.status === 'error' && (
-                    <div className="menu-state" role="alert">
-                      <p>The menu is temporarily unavailable. Please try again later.</p>
-                      <button
-                        className="text-action"
-                        onClick={() => {
-                          setMenuState({ status: 'loading' });
-                          setMenuRequest((request) => request + 1);
-                        }}
-                        type="button"
-                      >
-                        Try again
-                      </button>
-                    </div>
-                  )}
-                  {menuState.status === 'empty' && (
-                    <p className="menu-state" role="status">
-                      No menu items are available right now.
-                    </p>
-                  )}
-                  {menuState.status === 'ready' && (
-                    <CustomerOrder items={activeMenu} />
-                  )}
+                  <StaffOrders />
                   <button className="text-action" onClick={() => setActiveView('Home')} type="button">
                     Back home
                   </button>
                 </>
               ) : (
                 <>
-                  <p className="hero__overline">Yunnan Tasty Garden</p>
-                  <h1 id="page-title">Our story</h1>
-                  <p className="hero__summary">
-                    We’re preparing this space for the story of Yunnan Tasty Garden.
-                  </p>
-                  <button className="text-action" onClick={() => setActiveView('Home')} type="button">
-                    Back home
-                  </button>
+                  {activeView === 'Menu' ? (
+                    <>
+                      <p className="hero__overline">Yunnan Tasty Garden</p>
+                      <h1 id="page-title">The menu</h1>
+                      {isSyntheticMenu && (
+                        <p className="menu-notice" role="status">
+                          Development data only — these sample dishes and prices are not verified.
+                        </p>
+                      )}
+                      {menuState.status === 'loading' && (
+                        <p aria-live="polite" className="menu-state" role="status">
+                          Loading menu…
+                        </p>
+                      )}
+                      {menuState.status === 'error' && (
+                        <div className="menu-state" role="alert">
+                          <p>The menu is temporarily unavailable. Please try again later.</p>
+                          <button
+                            className="text-action"
+                            onClick={() => {
+                              setMenuState({ status: 'loading' });
+                              setMenuRequest((request) => request + 1);
+                            }}
+                            type="button"
+                          >
+                            Try again
+                          </button>
+                        </div>
+                      )}
+                      {menuState.status === 'empty' && (
+                        <p className="menu-state" role="status">
+                          No menu items are available right now.
+                        </p>
+                      )}
+                      {menuState.status === 'ready' && <CustomerOrder items={activeMenu} />}
+                      <button
+                        className="text-action"
+                        onClick={() => setActiveView('Home')}
+                        type="button"
+                      >
+                        Back home
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <p className="hero__overline">Yunnan Tasty Garden</p>
+                      <h1 id="page-title">Our story</h1>
+                      <p className="hero__summary">
+                        We’re preparing this space for the story of Yunnan Tasty Garden.
+                      </p>
+                      <button
+                        className="text-action"
+                        onClick={() => setActiveView('Home')}
+                        type="button"
+                      >
+                        Back home
+                      </button>
+                    </>
+                  )}
                 </>
               )}
             </section>
