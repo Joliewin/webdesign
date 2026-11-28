@@ -14,6 +14,7 @@
     "test:order-capacity": "node scripts/test-order-capacity.mjs",
     "test:submit-order": "node scripts/test-submit-order.mjs",
     "test:order-browser": "node scripts/test-order-browser.mjs",
+    "test:staff-browser": "node scripts/test-staff-browser.mjs",
     "test:client-security": "npm run build && node scripts/check-client-assets.mjs",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
@@ -23,6 +24,7 @@
     "db:reset": "supabase db reset"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

@@ -1,0 +1,3 @@
+{"event":"start","ts":"2026-11-28T06:21:21Z","story":6}
+{"event":"estimate","ts":"2026-11-28T06:21:21Z","story":6,"est_human_hours":12.0,"rationale":"Independent estimate for private staff login/session handling, staff-only order reads, status-only updates, accessible loading/empty/error states, integration and database authorization tests; excludes design and review."}
+{"event":"complete","ts":"2026-11-28T06:46:02Z","story":6}
