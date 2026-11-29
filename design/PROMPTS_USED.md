@@ -28,6 +28,7 @@
   - [Prompt 6 Revision 7](#prompt-6-revision-7)
   - [Prompt 6 Revision 8](#prompt-6-revision-8)
   - [Prompt 6 Revision 9](#prompt-6-revision-9)
+  - [Prompt 6 Revision 10](#prompt-6-revision-10)
 - [Prompt 7: Critical path and waves](#prompt-7-critical-path-and-waves)
   - [Prompt 7 Original](#prompt-7-original)
   - [Prompt 7 Revision 1](#prompt-7-revision-1)
@@ -841,7 +842,7 @@ Do not edit any other story or file, update downstream documents, or begin imple
 
 ### Prompt 6 Revision 9
 - Approval: approved
-- Current: yes
+- Current: no
 
 ```text
 Further revise only Story 6.3 — Preview Comparison and Frontend Alignment in `design/STORIES.md`, preserving its title, dependencies, enabling relationship, scope, and all existing criteria.
@@ -851,6 +852,23 @@ Add acceptance criteria that:
 1. Menu category navigation remains visible while scrolling and indicates the category currently in view, such as Rice Noodles; it remains usable on desktop and mobile.
 2. Selecting Add + adds the item to Your Order and provides clear, accessible confirmation of the addition.
 3. Your Order is presented in a modern, sleek popup dialog that retains the current design style, works responsively, supports keyboard accessibility, and respects reduced-motion preferences.
+
+Do not edit any other story or file, update downstream documents, or begin implementation. Preserve all other approved Story 6.3 criteria.
+```
+
+### Prompt 6 Revision 10
+- Approval: approved
+- Current: yes
+
+```text
+Further revise only Story 6.3 — Preview Comparison and Frontend Alignment in `design/STORIES.md`, preserving its title, dependencies, enabling relationship, scope, and all existing criteria.
+
+Add acceptance criteria that:
+
+1. Adding an item animates it from its menu item toward the Order Now button instead of relying only on text feedback at the corner. Respect reduced-motion preferences and retain accessible confirmation.
+2. Order Now opens the order view like View Your Order; remove the separate View Your Order button. Show the current cart item count in a badge at the upper-right of Order Now, updating when items are added or removed.
+3. The Your Order popup header uses the website's existing color palette.
+4. Order items and controls are compact but readable and usable on desktop and mobile. A row may show an item name (for example, Szechuan Shredded Potato / 炝炒土豆丝), live price (for example, $14.99), selected-options summary or “No options selected,” quantity with +/− controls, and Remove action. Do not replace authoritative cart values with sample values.
 
 Do not edit any other story or file, update downstream documents, or begin implementation. Preserve all other approved Story 6.3 criteria.
 ```
