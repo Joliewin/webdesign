@@ -39,25 +39,33 @@ Story-by-story implementation status. Update this tracker as work progresses; ke
 |---|---|---|
 | 6.3 | Preview Comparison and Frontend Alignment | done |
 
+### Mobile Menu and Navigation Refinement
+
+| # | Title | Status |
+|---|---|---|
+| 6.4 | Mobile Menu and Navigation Refinement | todo |
+
 ### Admin Menu Management
 
 | # | Title | Status |
 |---|---|---|
 | 7 | Admin Menu Management | todo |
 
-Checkpoint 1 was approved by the developer on 2026-11-28. Stories 6.2 and 6.3 follow Story 6.1; Story 7 follows Story 6.3.
+Checkpoint 1 was approved by the developer on 2026-11-28. Story 6.4 follows Story 6.3 and is a prerequisite for Story 7.
 
 ## Rolling Status
 
-- Stories complete: 9 / 10
-- Current phase: Story 6.3 complete on `story-6.3-preview-comparison-and-frontend-alignment`
-- Next story in plan: Story 7
+- Stories complete: 9 / 11
+- Current phase: Story 6.3 complete and merged into `dev` at `0460fb9`
+- Next story in plan: Story 6.4, pending implementation readiness confirmation
 - Blocked stories: none
 - Last checkpoint approval: Checkpoint 1 approved by developer on 2026-11-28
 
 ## Notes on Plan Revisions
 
 Added Stories 6.2 — Full Menu from Workbook and 6.3 — Preview Comparison and Frontend Alignment after Story 6.1 and before Story 7. Existing story statuses and implementation notes were preserved.
+
+Added Story 6.4 — Mobile Menu and Navigation Refinement after Story 6.3 and before Story 7 to refine narrow-screen category selection, navigation, and action buttons.
 
 Story 1 acceptance criteria and applicable test/lint/type-check/coverage checks passed on `story-1-test-infrastructure` and were merged to local `dev`. No push was authorized. Build and browser checks were not applicable before the application shell existed.
 
@@ -73,7 +81,7 @@ Story 6 Staff Order Management is complete on `story-6-staff-order-management`, 
 
 ## Cross-Check
 
-All ten approved stories appear once with their current statuses. Checkpoint 1 follows Story 6; Story 7 remains `todo` and follows Stories 6.1–6.3.
+All eleven approved stories appear once with their current statuses. Checkpoint 1 follows Story 6; Stories 6.4 and 7 remain `todo`.
 
 Story 6.1 was implemented and verified on `story-6.1-customer-ui-design-refinement`. Desktop and mobile Chromium screenshots were compared with the preview for home, story, and menu; unavailable reference photography was replaced with other approved stock imagery. Checks passed: 48 unit/component tests, 39 pgTAP tests, scheduled capacity, abuse/shared-IP, Edge submission and retry, 5 Playwright tests, local customer and staff browser flows, coverage, lint, typecheck, build/client-asset scan, and local database lint. The current `dev` history contains merge commit `f202e72` for Story 6.1 and the subsequent story plan.
 

@@ -1,5 +1,11 @@
 # Workflow Checkpoint
 
+## Story 6.4 readiness
+- Developer approved the Story 6.4 revision in `design/STORIES.md` and authorized updating its three downstream files: `design/CRITICAL_PATH.md`, `design/PROGRESS.md`, and `design/AI_METRICS.md`. The dependency manifest already records all three relationships.
+- Story 6.4 execution was explicitly requested. Story 6.3 is recorded `done` and merged into `dev`; Checkpoint 1 is approved. Before the downstream updates, local `dev` and live `origin/dev` matched at `0460fb95ff75e1d337b99c86bdc38f086e750346`.
+- Prompt 7 Revision 4 approved, saved in `design/PROMPTS_USED.md` with its table-of-contents link, and executed. The Critical Path draft places Story 6.4 in Wave 10 and Story 7 in Wave 11. The approved reusable Prompt 8 Revision 1 and Prompt 9 Revision 1 were rerun: Progress records Story 6.4 as `todo` and AI Metrics has an empty 6.4 row. No implementation metrics were recorded.
+- Pending separate document review: `design/CRITICAL_PATH.md`, `design/PROGRESS.md`, and `design/AI_METRICS.md`. Before implementation, obtain that review and fresh commit/push confirmation for the nine gate-scoped design and prompt files on `dev` at `origin` (`https://github.com/Joliewin/webdesign.git`). Relative to `0460fb9`, the gate-scoped working changes are `design/CRITICAL_PATH.md` and `design/PROMPTS_USED.md`; Progress and AI Metrics are excluded from the gate. Story implementation has not started.
+
 ## Proposed story-plan revision — Stories 6.2 and 6.3
 - Developer approved `docs/yunnan/menu-yunnan.xlsx` for use as the active menu, including its prices, and approved the proposed Story 6.2 and Story 6.3 scopes. Story 6.3's requested comparison report location is `design/preview/build/`.
 - Prompt 6 Revision 4 approved and saved; revised `design/STORIES.md` generated and separately approved by the developer. Story 6.3 includes both the comparison report and frontend alignment.

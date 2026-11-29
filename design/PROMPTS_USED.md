@@ -36,6 +36,7 @@
   - [Prompt 7 Revision 1](#prompt-7-revision-1)
   - [Prompt 7 Revision 2](#prompt-7-revision-2)
   - [Prompt 7 Revision 3](#prompt-7-revision-3)
+  - [Prompt 7 Revision 4](#prompt-7-revision-4)
 - [Prompt 8: Project progress tracker](#prompt-8-project-progress-tracker)
   - [Prompt 8 Original](#prompt-8-original)
   - [Prompt 8 Revision 1](#prompt-8-revision-1)
@@ -1005,7 +1006,7 @@ Revise `design/CRITICAL_PATH.md` using the approved `design/STORIES.md` as the s
 
 ### Prompt 7 Revision 3
 - Approval: approved
-- Current: yes
+- Current: no
 
 ```text
 Revise `design/CRITICAL_PATH.md` using the approved `design/STORIES.md` as the sole source of story scope and dependency edges. The revised Stories plan adds Story 6.1 — Customer UI Design Refinement after Checkpoint 1 After Story 6, makes Story 6.1 depend on Story 6, and makes Story 7 depend on Stories 3, 4, and 6.1. Preserve the checkpoint after Story 6 as a review gate, not a story or graph edge. Do not modify `design/STORIES.md` or change any story scope.
@@ -1015,6 +1016,14 @@ Recalculate the dependency graph, reciprocal `Enables` relationships, structural
 Review likely shared-write areas and sequencing implications from the story `Builds` descriptions. Surface any graph inconsistency rather than silently repairing the source Stories document.
 
 Save the revised draft to `design/CRITICAL_PATH.md` and present it for separate review; approval of this prompt does not approve the regenerated Critical Path.
+```
+
+### Prompt 7 Revision 4
+- Approval: approved
+- Current: yes
+
+```text
+Update `design/CRITICAL_PATH.md` using the approved `design/STORIES.md` as the sole source of dependency edges. Place Story 6.4 — Mobile Menu and Navigation Refinement after Story 6.3 and before Story 7. Recompute the dependency graph, longest path, and ordered waves. Verify that `Depends on` and `Enables` agree, preserve Checkpoint 1 as a review gate after Story 6, and treat complexity labels as ordinal. Report any inconsistencies without editing `design/STORIES.md`. Save the revised critical path for separate review.
 ```
 
 ## Prompt 8: Project progress tracker
