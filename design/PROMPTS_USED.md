@@ -30,6 +30,7 @@
   - [Prompt 6 Revision 9](#prompt-6-revision-9)
   - [Prompt 6 Revision 10](#prompt-6-revision-10)
   - [Prompt 6 Revision 11](#prompt-6-revision-11)
+  - [Prompt 6 Revision 12](#prompt-6-revision-12)
 - [Prompt 7: Critical path and waves](#prompt-7-critical-path-and-waves)
   - [Prompt 7 Original](#prompt-7-original)
   - [Prompt 7 Revision 1](#prompt-7-revision-1)
@@ -876,7 +877,7 @@ Do not edit any other story or file, update downstream documents, or begin imple
 
 ### Prompt 6 Revision 11
 - Approval: approved
-- Current: yes
+- Current: no
 
 ```text
 Further revise only Story 6.3 — Preview Comparison and Frontend Alignment in `design/STORIES.md`, preserving its title, dependencies, enabling relationship, scope, and all existing criteria.
@@ -887,6 +888,24 @@ Add acceptance criteria that:
 2. Adding the same item with the same options again increases its quantity in the existing Your Order row rather than creating a duplicate row. Items with different options remain separate.
 
 Do not edit any other story or file, update downstream documents, or begin implementation. Preserve all other approved Story 6.3 criteria.
+```
+
+### Prompt 6 Revision 12
+- Approval: approved
+- Current: yes
+
+```text
+Revise `design/STORIES.md` to add Story 6.4, **Mobile Menu and Navigation Refinement**, after Story 6.3 and before Story 7. Preserve the scope of all existing stories except for reciprocal dependency references needed for this insertion.
+
+Story 6.4 depends on Story 6.3 and enables Story 7. Update Story 6.3's Enables field to Story 6.4 and Story 7's Depends on field to include Story 6.4, preserving Story 7's other prerequisites.
+
+Define Story 6.4 acceptance criteria for:
+- On the menu page, opening the category dropdown on mobile keeps it fully within the viewport without overflowing either screen edge.
+- At the top of a page, opening the three-bar navigation displays Home, Menu, and Our Story as an overlay above existing hero/content, without stacking into the page or pushing the hero down.
+- On mobile, AI Decides and View Full Menu buttons have equal widths and appear next to each other; remove the arrow from View Full Menu.
+- Verify narrow mobile viewports, keyboard operation, accessible menu open/close behavior, and usability of the overlay and dropdown.
+
+Include Story 6.4 in the Stories table of contents and reconcile relevant coverage cross-checks. Assign an appropriate S/M/L complexity. Save the revised Stories document for separate review; do not update downstream files or begin implementation.
 ```
 
 ## Prompt 7: Critical path and waves

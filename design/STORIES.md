@@ -11,6 +11,7 @@
 - [Story 6.1: Customer UI Design Refinement](#story-61-customer-ui-design-refinement)
 - [Story 6.2: Full Menu from Workbook](#story-62-full-menu-from-workbook)
 - [Story 6.3: Preview Comparison and Frontend Alignment](#story-63-preview-comparison-and-frontend-alignment)
+- [Story 6.4: Mobile Menu and Navigation Refinement](#story-64-mobile-menu-and-navigation-refinement)
 - [Story 7: Admin Menu Management](#story-7-admin-menu-management)
 - [Deferred Scope](#deferred-scope)
 
@@ -146,7 +147,7 @@ This checkpoint is a review gate, not a story or dependency-graph node. Stop her
 
 ## Story 6.3: Preview Comparison and Frontend Alignment
 - **Depends on**: Story 6.2
-- **Enables**: Story 7
+- **Enables**: Story 6.4
 - **Builds**: A documented comparison of the current frontend with `design/preview/preview-yunnan.html` and frontend changes based on that comparison.
 - **Acceptance Criteria**:
   - Compare current desktop and mobile views against the reference and save a Markdown report in `design/preview/build/` describing each observed difference, its current and reference states, and concrete steps to align them.
@@ -179,8 +180,19 @@ This checkpoint is a review gate, not a story or dependency-graph node. Stop her
   - Preserve safe rendering and server-side authorization and validation; tests cover relevant untrusted-content and access-boundary regressions. Record checks actually run and unresolved asset or design decisions.
 - **Complexity**: L
 
+## Story 6.4: Mobile Menu and Navigation Refinement
+- **Depends on**: Story 6.3
+- **Enables**: Story 7
+- **Builds**: Mobile refinements to menu category selection and customer navigation.
+- **Acceptance Criteria**:
+  - On the menu page, opening the category dropdown on mobile keeps the dropdown fully within the viewport; it does not overflow either screen edge.
+  - At the top of a page, opening the three-bar navigation displays Home, Menu, and Our Story as an overlay above the existing hero/content. The options do not stack into the page or push down the hero.
+  - On mobile, AI Decides and View Full Menu buttons have equal widths, appear next to each other, and View Full Menu has no arrow.
+  - Verify narrow mobile viewports, keyboard operation, accessible menu open/close behavior, and that the overlay and dropdown remain usable without obscuring required interactions.
+- **Complexity**: M
+
 ## Story 7: Admin Menu Management
-- **Depends on**: Stories 3, 4, 6.1, and 6.3
+- **Depends on**: Stories 3, 4, 6.1, and 6.4
 - **Enables**: none
 - **Builds**: Separate private admin area for menu item/options maintenance.
 - **Acceptance Criteria**:
@@ -199,6 +211,6 @@ No implementation stories are included for online payment, delivery, Square POS,
 
 ## Coverage Cross-Check
 
-- **Capabilities:** menu browsing—Stories 4, 6.1 and 6.2; menu administration—Story 7; cart/checkout/order submission/abuse protection—Story 5; staff order management—Story 6; frontend design system—Stories 2, 6.1 and 6.3; visual/accessibility and feedback expectations—applicable customer and staff stories.
-- **Architecture:** test foundation—Story 1; application shell/shared layout—Stories 2, 6.1 and 6.3; Supabase/data/API/access boundary—Story 3; customer menu and ordering—Stories 4, 5, 6.1, 6.2 and 6.3; trusted order processing—Story 5; staff area/auth—Story 6; admin area/auth/menu mutations—Story 7; security controls, service monitoring readiness, and operational recovery—applicable stories and checkpoint.
+- **Capabilities:** menu browsing—Stories 4, 6.1 and 6.2; menu administration—Story 7; cart/checkout/order submission/abuse protection—Story 5; staff order management—Story 6; frontend design system—Stories 2, 6.1, 6.3 and 6.4; visual/accessibility and feedback expectations—applicable customer and staff stories.
+- **Architecture:** test foundation—Story 1; application shell/shared layout—Stories 2, 6.1, 6.3 and 6.4; Supabase/data/API/access boundary—Story 3; customer menu and ordering—Stories 4, 5, 6.1, 6.2 and 6.3; trusted order processing—Story 5; staff area/auth—Story 6; admin area/auth/menu mutations—Story 7; security controls, service monitoring readiness, and operational recovery—applicable stories and checkpoint.
 - **Known gaps:** workbook item-specific options and ambiguous or missing fields, production Supabase plan and policies, hosting, backup/recovery, and visual asset decisions remain to be resolved as applicable; implementation-specific decisions recorded in the workflow checkpoint are not undone.
