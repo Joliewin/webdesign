@@ -26,6 +26,8 @@
   - [Prompt 6 Revision 5](#prompt-6-revision-5)
   - [Prompt 6 Revision 6](#prompt-6-revision-6)
   - [Prompt 6 Revision 7](#prompt-6-revision-7)
+  - [Prompt 6 Revision 8](#prompt-6-revision-8)
+  - [Prompt 6 Revision 9](#prompt-6-revision-9)
 - [Prompt 7: Critical path and waves](#prompt-7-critical-path-and-waves)
   - [Prompt 7 Original](#prompt-7-original)
   - [Prompt 7 Revision 1](#prompt-7-revision-1)
@@ -807,7 +809,7 @@ Do not edit any other story or file, update downstream documents, or begin imple
 
 ### Prompt 6 Revision 7
 - Approval: approved
-- Current: yes
+- Current: no
 
 ```text
 Further revise only Story 6.3 — Preview Comparison and Frontend Alignment in `design/STORIES.md`, preserving its title, dependencies, enabling relationship, scope, and all existing criteria.
@@ -818,6 +820,37 @@ Add acceptance criteria that:
 2. The broken Beef Fried Rice image in Your Favorites is replaced with a suitable image that loads reliably. Treat the image as illustrative unless verified as a photo of the restaurant's actual dish, and verify it displays correctly.
 3. The disclaimer text “Address, phone, and hours are from third-party listings. Confirm details and holiday hours with the restaurant.” is removed.
 4. The footer's layout and presentation match the footer in `design/preview/preview-yunnan.html`, including responsive behavior.
+
+Do not edit any other story or file, update downstream documents, or begin implementation. Preserve all other approved Story 6.3 criteria.
+```
+
+### Prompt 6 Revision 8
+- Approval: approved
+- Current: no
+
+```text
+Further revise only Story 6.3 — Preview Comparison and Frontend Alignment in `design/STORIES.md`, preserving its title, dependencies, enabling relationship, scope, and all existing criteria.
+
+Add acceptance criteria that:
+
+1. The menu search/navigation panel is widened to better match the proportions in `design/preview/preview-yunnan.html`, while remaining usable and responsive.
+2. Category names in the actual menu use the category-menu styling in `design/preview/preview-yunnan.html`, including relevant typography, spacing, and visual treatment.
+
+Do not edit any other story or file, update downstream documents, or begin implementation. Preserve all other approved Story 6.3 criteria.
+```
+
+### Prompt 6 Revision 9
+- Approval: approved
+- Current: yes
+
+```text
+Further revise only Story 6.3 — Preview Comparison and Frontend Alignment in `design/STORIES.md`, preserving its title, dependencies, enabling relationship, scope, and all existing criteria.
+
+Add acceptance criteria that:
+
+1. Menu category navigation remains visible while scrolling and indicates the category currently in view, such as Rice Noodles; it remains usable on desktop and mobile.
+2. Selecting Add + adds the item to Your Order and provides clear, accessible confirmation of the addition.
+3. Your Order is presented in a modern, sleek popup dialog that retains the current design style, works responsively, supports keyboard accessibility, and respects reduced-motion preferences.
 
 Do not edit any other story or file, update downstream documents, or begin implementation. Preserve all other approved Story 6.3 criteria.
 ```
