@@ -2,6 +2,7 @@ import { execSync, spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium, expect } from '@playwright/test';
+import { watchBrowserDiagnostics } from './browser-diagnostics.mjs';
 
 const status = execSync('npx supabase status -o env', {
   encoding: 'utf8',
@@ -68,6 +69,7 @@ try {
   await waitForServer();
   browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1100 } });
+  const checkDiagnostics = watchBrowserDiagnostics(page, [marker, credentials.SERVICE_ROLE_KEY]);
   await page.goto(`http://${host}:${port}`);
   await page.getByRole('button', { name: 'Menu', exact: true }).click();
   await page.getByRole('button', { name: 'Add to order' }).first().waitFor();
@@ -76,6 +78,19 @@ try {
   await page.getByRole('button', { name: 'Add to order' }).first().click();
   await page.locator('input[autocomplete="name"]').fill(marker);
   await page.locator('input[autocomplete="tel"]').fill('5550100060');
+  const submitUrl = '**/functions/v1/submit-order';
+  await page.route(submitUrl, (route) => route.request().method() === 'POST'
+    ? route.fulfill({
+      status: 503,
+      contentType: 'application/json',
+      headers: { 'Access-Control-Allow-Origin': '*' },
+      body: JSON.stringify({ error: 'Order submission is temporarily unavailable.' }),
+    })
+    : route.continue());
+  await page.getByRole('button', { name: 'Submit pickup order' }).click();
+  await expect(page.getByRole('alert')).toContainText('Order submission is temporarily unavailable.');
+  await expect(page.getByRole('heading', { name: 'Thank you.' })).toHaveCount(0);
+  await page.unroute(submitUrl);
   await page.screenshot({
     path: 'C:/Users/zchao/AppData/Local/Temp/opencode/yunnan-story5-checkout.png',
     fullPage: true,
@@ -83,7 +98,8 @@ try {
   await page.getByRole('button', { name: 'Submit pickup order' }).click();
   await expect(page.getByRole('heading', { name: 'Thank you.' })).toBeVisible();
   await expect(page.getByText(/^[A-F0-9]{12}$/)).toBeVisible();
-  process.stdout.write('Browser cart, checkout, Edge submission, and confirmation passed.\n');
+  await checkDiagnostics();
+  process.stdout.write('Browser simulated submission failure, retry, checkout, and confirmation passed.\n');
 } finally {
   await browser?.close();
   server.kill();

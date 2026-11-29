@@ -87,7 +87,7 @@ async function main() {
   const request = (index) => ({
     p_request: {
       idempotencyKey: randomUUID(),
-      customer: { name: marker, phone: '5550100040' },
+      customer: { name: marker, phone: `555010${String(index).padStart(4, '0')}` },
       pickup: { choice: 'scheduled', scheduledAt },
       items: [{
         menuItemId: 'a1000000-0000-4000-8000-000000000002',

@@ -13,6 +13,7 @@ const publicErrors: Record<string, { status: number; message: string }> = {
   ORDER_SLOT_NOTICE_INVALID: { status: 400, message: 'Choose a valid pickup time at least 30 minutes from now.' },
   ORDER_SLOT_FULL: { status: 409, message: 'That pickup time is full. Choose another time.' },
   ORDER_IDEMPOTENCY_CONFLICT: { status: 409, message: 'This order could not be submitted. Please start again.' },
+  ORDER_PHONE_LIMIT: { status: 429, message: 'Too many orders for this phone number. Please try again later.' },
 };
 
 Deno.serve(async (request: Request) => {

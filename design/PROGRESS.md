@@ -33,15 +33,15 @@ Story-by-story implementation status. Update this tracker as work progresses; ke
 |---|---|---|
 | 7 | Admin Menu Management | todo |
 
-Checkpoint 1 requires developer review before Story 6.1 begins; Story 7 follows Story 6.1.
+Checkpoint 1 was approved by the developer on 2026-11-28; Story 6.1 may begin when separately requested. Story 7 follows Story 6.1.
 
 ## Rolling Status
 
 - Stories complete: 6 / 8
-- Current phase: Walking-Skeleton Checkpoint review
-- Next story: Story 6.1, after checkpoint review
+- Current phase: Customer UI Design Refinement
+- Next story: Story 6.1
 - Blocked stories: none
-- Last checkpoint approval: none
+- Last checkpoint approval: Checkpoint 1 approved by developer on 2026-11-28
 
 ## Notes on Plan Revisions
 

@@ -295,7 +295,7 @@ begin
       'idempotencyKey',
       format('80000000-0000-4000-8000-%s', lpad(to_hex(i), 12, '0')),
       'customer',
-      jsonb_build_object('name', 'Capacity Test', 'phone', '5550100030'),
+      jsonb_build_object('name', 'Capacity Test', 'phone', '555011' || lpad(i::text, 4, '0')),
       'pickup',
       jsonb_build_object('choice', 'scheduled', 'scheduledAt', v_slot::text),
       'items',
@@ -313,7 +313,7 @@ $$;
 select throws_ok(
   $$select public.submit_pickup_order(jsonb_build_object(
     'idempotencyKey', '80000000-0000-4000-8000-000000000009',
-    'customer', jsonb_build_object('name','Capacity Test','phone','5550100030'),
+    'customer', jsonb_build_object('name','Capacity Test','phone','5550110009'),
     'pickup', jsonb_build_object(
       'choice','scheduled',
       'scheduledAt', (select scheduled_at::text from submission_test_values)
