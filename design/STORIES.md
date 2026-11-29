@@ -12,6 +12,7 @@
 - [Story 6.2: Full Menu from Workbook](#story-62-full-menu-from-workbook)
 - [Story 6.3: Preview Comparison and Frontend Alignment](#story-63-preview-comparison-and-frontend-alignment)
 - [Story 6.4: Mobile Menu and Navigation Refinement](#story-64-mobile-menu-and-navigation-refinement)
+- [Story 6.5: Hero Order Now Navigation](#story-65-hero-order-now-navigation)
 - [Story 7: Admin Menu Management](#story-7-admin-menu-management)
 - [Deferred Scope](#deferred-scope)
 
@@ -182,7 +183,7 @@ This checkpoint is a review gate, not a story or dependency-graph node. Stop her
 
 ## Story 6.4: Mobile Menu and Navigation Refinement
 - **Depends on**: Story 6.3
-- **Enables**: Story 7
+- **Enables**: Story 6.5
 - **Builds**: Mobile refinements to menu category selection and customer navigation.
 - **Acceptance Criteria**:
   - On the menu page, opening the category dropdown on mobile keeps the dropdown fully within the viewport; it does not overflow either screen edge.
@@ -191,8 +192,18 @@ This checkpoint is a review gate, not a story or dependency-graph node. Stop her
   - Verify narrow mobile viewports, keyboard operation, accessible menu open/close behavior, and that the overlay and dropdown remain usable without obscuring required interactions.
 - **Complexity**: M
 
+## Story 6.5: Hero Order Now Navigation
+- **Depends on**: Story 6.4
+- **Enables**: Story 7
+- **Builds**: Direct customer navigation from the hero's Order Now action to the menu page.
+- **Acceptance Criteria**:
+  - Selecting Order Now in the hero navigates the customer to the menu page.
+  - The separate floating Order Now control continues to open Your Order.
+  - Tests verify hero navigation and preservation of existing cart/order behavior.
+- **Complexity**: S
+
 ## Story 7: Admin Menu Management
-- **Depends on**: Stories 3, 4, 6.1, and 6.4
+- **Depends on**: Stories 3, 4, 6.1, and 6.5
 - **Enables**: none
 - **Builds**: Separate private admin area for menu item/options maintenance.
 - **Acceptance Criteria**:
@@ -211,6 +222,6 @@ No implementation stories are included for online payment, delivery, Square POS,
 
 ## Coverage Cross-Check
 
-- **Capabilities:** menu browsing—Stories 4, 6.1 and 6.2; menu administration—Story 7; cart/checkout/order submission/abuse protection—Story 5; staff order management—Story 6; frontend design system—Stories 2, 6.1, 6.3 and 6.4; visual/accessibility and feedback expectations—applicable customer and staff stories.
-- **Architecture:** test foundation—Story 1; application shell/shared layout—Stories 2, 6.1, 6.3 and 6.4; Supabase/data/API/access boundary—Story 3; customer menu and ordering—Stories 4, 5, 6.1, 6.2 and 6.3; trusted order processing—Story 5; staff area/auth—Story 6; admin area/auth/menu mutations—Story 7; security controls, service monitoring readiness, and operational recovery—applicable stories and checkpoint.
+- **Capabilities:** menu browsing—Stories 4, 6.1 and 6.2; menu administration—Story 7; cart/checkout/order submission/abuse protection—Story 5; staff order management—Story 6; frontend design system—Stories 2, 6.1, 6.3, 6.4 and 6.5; visual/accessibility and feedback expectations—applicable customer and staff stories.
+- **Architecture:** test foundation—Story 1; application shell/shared layout—Stories 2, 6.1, 6.3, 6.4 and 6.5; Supabase/data/API/access boundary—Story 3; customer menu and ordering—Stories 4, 5, 6.1, 6.2, 6.3 and 6.5; trusted order processing—Story 5; staff area/auth—Story 6; admin area/auth/menu mutations—Story 7; security controls, service monitoring readiness, and operational recovery—applicable stories and checkpoint.
 - **Known gaps:** workbook item-specific options and ambiguous or missing fields, production Supabase plan and policies, hosting, backup/recovery, and visual asset decisions remain to be resolved as applicable; implementation-specific decisions recorded in the workflow checkpoint are not undone.

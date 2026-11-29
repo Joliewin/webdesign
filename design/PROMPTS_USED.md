@@ -31,6 +31,7 @@
   - [Prompt 6 Revision 10](#prompt-6-revision-10)
   - [Prompt 6 Revision 11](#prompt-6-revision-11)
   - [Prompt 6 Revision 12](#prompt-6-revision-12)
+  - [Prompt 6 Revision 13](#prompt-6-revision-13)
 - [Prompt 7: Critical path and waves](#prompt-7-critical-path-and-waves)
   - [Prompt 7 Original](#prompt-7-original)
   - [Prompt 7 Revision 1](#prompt-7-revision-1)
@@ -893,7 +894,7 @@ Do not edit any other story or file, update downstream documents, or begin imple
 
 ### Prompt 6 Revision 12
 - Approval: approved
-- Current: yes
+- Current: no
 
 ```text
 Revise `design/STORIES.md` to add Story 6.4, **Mobile Menu and Navigation Refinement**, after Story 6.3 and before Story 7. Preserve the scope of all existing stories except for reciprocal dependency references needed for this insertion.
@@ -907,6 +908,21 @@ Define Story 6.4 acceptance criteria for:
 - Verify narrow mobile viewports, keyboard operation, accessible menu open/close behavior, and usability of the overlay and dropdown.
 
 Include Story 6.4 in the Stories table of contents and reconcile relevant coverage cross-checks. Assign an appropriate S/M/L complexity. Save the revised Stories document for separate review; do not update downstream files or begin implementation.
+```
+
+### Prompt 6 Revision 13
+- Approval: approved
+- Current: yes
+
+```text
+Add Story 6.5 — Hero Order Now Navigation to `design/STORIES.md` after Story 6.4 and before Story 7.
+
+- Story 6.5 depends on Story 6.4 and enables Story 7. Update Story 6.4's Enables field and Story 7's Depends on field consistently, preserving Story 7's other prerequisites.
+- Acceptance criterion: Selecting Order Now in the hero navigates the customer to the menu page. Preserve the separate floating Order Now control's existing behavior of opening Your Order.
+- Include appropriate verification for the navigation and existing order/cart behavior; assign an appropriate S/M/L complexity.
+- Add Story 6.5 to the table of contents and reconcile the coverage cross-check.
+
+Do not change the scope of other stories, update downstream files, or begin implementation. Save the revised Stories document for separate review.
 ```
 
 ## Prompt 7: Critical path and waves
