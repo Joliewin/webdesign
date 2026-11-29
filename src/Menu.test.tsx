@@ -47,4 +47,25 @@ describe('customer menu', () => {
     expect(screen.getByRole('navigation', { name: 'Menu categories' })).toBeInTheDocument();
   });
 
+  it('searches live names, descriptions, and categories without rendering HTML', async () => {
+    readMenu.mockResolvedValue([syntheticItem, {
+      ...syntheticItem, id: 'item-2', name: 'Another dish', category_name: 'Other category',
+      description: 'Fresh greens', options: [],
+    }]);
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Menu' }));
+    await screen.findByText(/Development data only/);
+    const search = screen.getByRole('searchbox', { name: 'Search the menu' });
+    await user.type(search, '<img');
+    expect(screen.getByText('1 item found')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Another dish' })).not.toBeInTheDocument();
+    expect(document.querySelector('img, script')).toBeNull();
+    await user.clear(search);
+    await user.type(search, 'FRESH');
+    expect(screen.getByRole('heading', { name: 'Another dish' })).toBeInTheDocument();
+    await user.clear(search);
+    expect(screen.getByText('2 menu items')).toBeInTheDocument();
+  }, 15000);
+
 });

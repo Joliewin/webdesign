@@ -70,14 +70,42 @@ try {
   browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1100 } });
   const checkDiagnostics = watchBrowserDiagnostics(page, [marker, credentials.SERVICE_ROLE_KEY]);
-  await page.goto(`http://${host}:${port}`);
+  await page.goto(`http://${host}:${port}`, { waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: 'Menu', exact: true }).click();
   await page.getByRole('button', { name: 'Add to order' }).first().waitFor();
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await expect(page.getByRole('searchbox', { name: 'Search the menu' })).toBeVisible();
+    await page.getByRole('searchbox').fill('no-such-synthetic-dish');
+    await expect(page.getByText('No dishes or categories found. Try another search.')).toBeVisible();
+    await page.getByRole('searchbox').fill('');
+    if (width === 390) {
+      await expect(page.getByLabel('Browse a category')).toBeVisible();
+      await expect(page.getByRole('navigation', { name: 'Menu categories' })).toBeHidden();
+      const categoryValue = await page.getByLabel('Browse a category').locator('option').nth(1).getAttribute('value');
+      await page.getByLabel('Browse a category').selectOption(categoryValue);
+      await expect(page.locator(`[id="${categoryValue}"]`)).toBeInViewport();
+      await page.getByRole('searchbox').focus();
+    }
+    await expect.poll(() => page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    )).toBe(true);
+    await page.screenshot({
+      path: `C:/Users/zchao/AppData/Local/Temp/opencode/story-6.1-menu-${width}.png`,
+      fullPage: true,
+    });
+  }
   await page.getByRole('radio', { name: 'Synthetic mild option' }).check();
   await page.getByRole('checkbox', { name: /Synthetic test add-on/ }).check();
   await page.getByRole('button', { name: 'Add to order' }).first().click();
   await page.locator('input[autocomplete="name"]').fill(marker);
   await page.locator('input[autocomplete="tel"]').fill('5550100060');
+  await page.getByRole('button', { name: 'Open navigation' }).click();
+  await page.getByRole('button', { name: 'Our Story', exact: true }).click();
+  await page.getByRole('button', { name: 'Open navigation' }).click();
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
+  await expect(page.locator('input[autocomplete="name"]')).toHaveValue(marker);
+  await expect(page.getByRole('spinbutton').first()).toHaveValue('1');
   const submitUrl = '**/functions/v1/submit-order';
   await page.route(submitUrl, (route) => route.request().method() === 'POST'
     ? route.fulfill({

@@ -11,11 +11,37 @@ beforeEach(() => {
 });
 
 describe('application shell', () => {
+  it('keeps staff access out of the public navigation and labels stock imagery honestly', () => {
+    render(<App />);
+    const navigation = screen.getByRole('navigation', { name: 'Main navigation' });
+    expect(navigation.textContent).not.toMatch(/Staff/);
+    expect(screen.getByRole('button', { name: 'Staff' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /AI/i })).not.toBeInTheDocument();
+    expect(screen.getByText(/Photography is illustrative stock imagery/)).toBeInTheDocument();
+    expect(screen.getByText(/after restaurant verification/)).toBeInTheDocument();
+  });
+
+  it('opens and closes mobile navigation with selection and Escape', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const toggle = screen.getByRole('button', { name: 'Open navigation' });
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await user.click(screen.getByRole('button', { name: 'Our Story' }));
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await user.click(toggle);
+    screen.getByRole('button', { name: 'Home' }).focus();
+    await user.keyboard('{Escape}');
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(toggle).toHaveFocus();
+    expect(screen.getByRole('heading', { name: /One province/ })).toBeInTheDocument();
+  });
+
   it('renders a usable home view and accessible primary navigation', () => {
     render(<App />);
 
     expect(
-      screen.getByRole('heading', { name: 'A place at our table.' }),
+      screen.getByRole('heading', { name: 'Come hungry.Leave enchanted.' }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole('navigation', { name: 'Main navigation' }),
@@ -45,7 +71,7 @@ describe('application shell', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole('button', { name: 'Explore the menu' }));
+    await user.click(screen.getByRole('button', { name: /Full menu/ }));
 
     expect(await screen.findByRole('heading', { name: 'The menu' }))
       .toBeInTheDocument();
@@ -56,10 +82,10 @@ describe('application shell', () => {
     render(<App />);
 
     await user.click(screen.getByRole('button', { name: 'Our Story' }));
-    await user.click(screen.getByRole('button', { name: 'Back home' }));
+    await user.click(screen.getByRole('button', { name: 'Home' }));
 
     expect(
-      screen.getByRole('heading', { name: 'A place at our table.' }),
+      screen.getByRole('heading', { name: 'Come hungry.Leave enchanted.' }),
     ).toBeInTheDocument();
   });
 
@@ -73,7 +99,7 @@ describe('application shell', () => {
     );
 
     expect(
-      screen.getByRole('heading', { name: 'A place at our table.' }),
+      screen.getByRole('heading', { name: 'Come hungry.Leave enchanted.' }),
     ).toBeInTheDocument();
   });
 });

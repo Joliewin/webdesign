@@ -9,6 +9,8 @@
 - [Story 6: Staff Order Management](#story-6-staff-order-management)
 - [Checkpoint 1 After Story 6](#checkpoint-1-after-story-6)
 - [Story 6.1: Customer UI Design Refinement](#story-61-customer-ui-design-refinement)
+- [Story 6.2: Full Menu from Workbook](#story-62-full-menu-from-workbook)
+- [Story 6.3: Preview Comparison and Frontend Alignment](#story-63-preview-comparison-and-frontend-alignment)
 - [Story 7: Admin Menu Management](#story-7-admin-menu-management)
 - [Deferred Scope](#deferred-scope)
 
@@ -116,7 +118,7 @@ This checkpoint is a review gate, not a story or dependency-graph node. Stop her
 
 ## Story 6.1: Customer UI Design Refinement
 - **Depends on**: Story 6; Checkpoint 1 After Story 6 (review gate, not a story)
-- **Enables**: Story 7
+- **Enables**: Stories 6.2 and 7
 - **Builds**: Customer-facing home, menu, and story presentation; shared branded navigation/footer; responsive layouts and interactions, preserving existing ordering and staff capabilities.
 - **Acceptance Criteria**:
   - The home experience follows the preview’s composition: branded navigation, photo-led hero and calls to action, menu/favorites discovery, and visit/location information. The story area follows its editorial hero, image/content layout, and sign-off composition. The full menu presents its introduction, category navigation/search, and responsive controls.
@@ -130,8 +132,33 @@ This checkpoint is a review gate, not a story or dependency-graph node. Stop her
   - Existing project security and quality requirements remain applicable; only checks actually run are reported.
 - **Complexity**: L
 
+## Story 6.2: Full Menu from Workbook
+- **Depends on**: Story 6.1
+- **Enables**: Story 6.3
+- **Builds**: Import of the owner-approved `docs/yunnan/menu-yunnan.xlsx` menu and prices into the existing Supabase-backed menu boundary.
+- **Acceptance Criteria**:
+  - Customers can browse the workbook's menu categories, items, and prices through the existing active-menu flow. The workbook is the approved source for menu entries and prices; do not substitute preview samples.
+  - Inspect and map workbook data faithfully; preserve supplied names and prices, and surface missing, invalid, duplicate, or ambiguous entries for owner decision rather than inventing values, options, availability, or descriptions.
+  - Only confirmed item-specific options are offered; unavailable items are not orderable. Importing does not expose private credentials or bypass existing menu authorization.
+  - Existing cart, trusted server-side price and option validation, pickup submission, order snapshots, confirmation, and staff workflows remain functional.
+  - Unit and integration tests verify representative imported data and prices, invalid or ambiguous input handling, safe rendering, inactive-item rejection, and ordering regressions.
+- **Complexity**: L
+
+## Story 6.3: Preview Comparison and Frontend Alignment
+- **Depends on**: Story 6.2
+- **Enables**: Story 7
+- **Builds**: A documented comparison of the current frontend with `design/preview/preview-yunnan.html` and frontend changes based on that comparison.
+- **Acceptance Criteria**:
+  - Compare current desktop and mobile views against the reference and save a Markdown report in `design/preview/build/` describing each observed difference, its current and reference states, and concrete steps to align them.
+  - Assess and address the hero size, placement of Full Menu, Your Favorites, Find Our Location and Order Now controls, floating AI and order controls, the Favorites section, and Visit Us; document any remaining discrepancy or blocked decision.
+  - Update the frontend according to the report while preserving live workbook-backed menu data, cart and checkout, pickup submission and confirmation, and private staff access.
+  - Treat AI controls as visual references only; do not introduce functional AI recommendations or other deferred capabilities. Do not present preview sample dishes, prices, imagery, or unverified business details as verified.
+  - Verify desktop and mobile layout, accessible keyboard navigation, visible focus, semantic controls, reduced motion, and meaningful feedback; add unit and integration tests for affected UI and ordering/staff regressions.
+  - Preserve safe rendering and server-side authorization and validation; tests cover relevant untrusted-content and access-boundary regressions. Record checks actually run and unresolved asset or design decisions.
+- **Complexity**: L
+
 ## Story 7: Admin Menu Management
-- **Depends on**: Stories 3, 4, and 6.1
+- **Depends on**: Stories 3, 4, 6.1, and 6.3
 - **Enables**: none
 - **Builds**: Separate private admin area for menu item/options maintenance.
 - **Acceptance Criteria**:
@@ -150,6 +177,6 @@ No implementation stories are included for online payment, delivery, Square POS,
 
 ## Coverage Cross-Check
 
-- **Capabilities:** menu browsing—Stories 4 and 6.1; menu administration—Story 7; cart/checkout/order submission/abuse protection—Story 5; staff order management—Story 6; frontend design system—Stories 2 and 6.1; visual/accessibility and feedback expectations—Stories 2, 4–7.
-- **Architecture:** test foundation—Story 1; application shell/shared layout—Stories 2 and 6.1; Supabase/data/API/access boundary—Story 3; customer area—Stories 4–6.1; trusted order processing—Story 5; staff area/auth—Story 6; admin area/auth/menu mutations—Story 7; security controls, service monitoring readiness, and operational recovery—applicable stories and checkpoint.
-- **Known gaps:** exact endpoint contracts, auth/policies, hosting/runtime, final pickup edge rules, verified menu data, backup plan, and order snapshot behavior remain unresolved rather than silently decided.
+- **Capabilities:** menu browsing—Stories 4, 6.1 and 6.2; menu administration—Story 7; cart/checkout/order submission/abuse protection—Story 5; staff order management—Story 6; frontend design system—Stories 2, 6.1 and 6.3; visual/accessibility and feedback expectations—applicable customer and staff stories.
+- **Architecture:** test foundation—Story 1; application shell/shared layout—Stories 2, 6.1 and 6.3; Supabase/data/API/access boundary—Story 3; customer menu and ordering—Stories 4, 5, 6.1, 6.2 and 6.3; trusted order processing—Story 5; staff area/auth—Story 6; admin area/auth/menu mutations—Story 7; security controls, service monitoring readiness, and operational recovery—applicable stories and checkpoint.
+- **Known gaps:** workbook item-specific options and ambiguous or missing fields, production Supabase plan and policies, hosting, backup/recovery, and visual asset decisions remain to be resolved as applicable; implementation-specific decisions recorded in the workflow checkpoint are not undone.

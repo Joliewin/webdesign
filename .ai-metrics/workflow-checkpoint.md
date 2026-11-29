@@ -1,5 +1,19 @@
 # Workflow Checkpoint
 
+## Proposed story-plan revision — Stories 6.2 and 6.3
+- Developer approved `docs/yunnan/menu-yunnan.xlsx` for use as the active menu, including its prices, and approved the proposed Story 6.2 and Story 6.3 scopes. Story 6.3's requested comparison report location is `design/preview/build/`.
+- Prompt 6 Revision 4 approved and saved; revised `design/STORIES.md` generated and separately approved by the developer. Story 6.3 includes both the comparison report and frontend alignment.
+- Developer approved tailored downstream prompts and individually authorized updates. `design/CRITICAL_PATH.md`, `design/PROGRESS.md`, and `design/AI_METRICS.md` were revised from approved Stories 6.2/6.3. All three outputs are pending separate document review. Existing implementation statuses, estimates, actuals, and gaps were preserved; no 6.2/6.3 estimates or activity were invented.
+- Developer separately approved the revised `design/CRITICAL_PATH.md`, `design/PROGRESS.md`, and `design/AI_METRICS.md`.
+- No new story has been implemented. Story 6.1 work remains uncommitted and unmerged on its story branch; preserve it.
+
+## Story 6.1 execution
+- Separate execution explicitly requested by developer; developer confirmed gate-scoped files pushed. Live `origin/dev`, local `origin/dev`, and local `dev` verified at `6b1f8036c8c0387207a65455106f3a6ff42514eb`. Nine-file gate checklist remains the same as the recorded design-to-implementation inventory; all files present and unchanged from this confirmed baseline. Repository and remote unchanged: `C:/2. Project/WillYouBit/GitHub/webdesign`, `origin`, `https://github.com/Joliewin/webdesign.git`. Developer-performed push confirmed; live remote verified.
+- Stories 1–6 complete; Checkpoint 1 approved; Wave 7 eligible. Created `story-6.1-customer-ui-design-refinement` from `dev`; actual start `2026-11-29T01:10:21Z`. Independent human estimate 16.0 hours recorded before UI authoring; raw log `.ai-metrics/story-6.1.jsonl`. Provider usage unavailable.
+- Developer explicitly approved reusing existing preview Unsplash stock-image URLs as illustrative photography, not verified restaurant/dish media. No remote font or script dependency added. Asset-decision pause and resume recorded in raw log.
+- Story 6.1 completed at `2026-11-29T05:12:34Z`; active time and leverage are unavailable because pause/resume timestamps were not recorded for a later interruption. Desktop/mobile Chromium screenshots compared home, story and menu to the preview. Verified keyboard navigation, responsive menu controls, stock-image fallback, retained cart draft, local order failure/retry/confirmation, and authenticated staff status persistence. Passed 48 unit/component tests, 39 pgTAP tests, 5 Playwright tests, coverage thresholds, lint, typecheck, build/client-asset scan, capacity, abuse/shared-IP, Edge Function, customer/staff Chromium flows, and local DB lint. There is no checkpoint after Story 6.1.
+- Scope: only Story 6.1. No admin/backend scope change. No commit, push, or merge authorization received for this story; work remains on the story branch. Story 7 remains `todo`.
+
 ## Story-plan revision — Story 6.1
 - Developer separately approved the revised `design/CRITICAL_PATH.md`, `design/PROGRESS.md`, and `design/AI_METRICS.md`, and confirmed that all necessary files were pushed. This confirmation does not approve a checkpoint or an abuse-control implementation.
 - Developer requested adding a customer UI refinement story after the walking-skeleton checkpoint and before Story 7, based on `design/preview/preview-yunnan.html`.

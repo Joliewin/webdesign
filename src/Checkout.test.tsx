@@ -60,6 +60,24 @@ async function openMenu(user: ReturnType<typeof userEvent.setup>) {
 }
 
 describe('pickup cart and checkout', () => {
+  it('preserves cart, selected options, and contact draft across customer navigation and search', async () => {
+    const user = userEvent.setup();
+    await openMenu(user);
+    await user.click(screen.getByRole('radio', { name: 'Mild' }));
+    await user.click(screen.getByRole('button', { name: 'Add to order' }));
+    await user.type(screen.getByRole('textbox', { name: /Name/ }), 'Synthetic draft');
+    await user.type(screen.getByRole('searchbox'), 'not-found');
+    expect(screen.getByText('No dishes or categories found. Try another search.')).toBeInTheDocument();
+    expect(screen.getByRole('spinbutton', { name: /Quantity/ })).toHaveValue(1);
+    await user.click(screen.getByRole('button', { name: 'Our Story' }));
+    await user.click(screen.getByRole('button', { name: 'Menu' }));
+    expect(screen.getByRole('textbox', { name: /Name/ })).toHaveValue('Synthetic draft');
+    expect(screen.getByRole('spinbutton', { name: /Quantity/ })).toHaveValue(1);
+    await user.clear(screen.getByRole('searchbox'));
+    expect(screen.getByRole('radio', { name: 'Mild' })).toBeChecked();
+    expect(submitOrder).not.toHaveBeenCalled();
+  }, 15000);
+
   it('builds a configurable cart, updates quantity, and confirms only after persistence', async () => {
     submitOrder.mockResolvedValue({
       orderId: 'saved-order',
