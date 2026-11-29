@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium, expect } from '@playwright/test';
+import { watchBrowserDiagnostics } from './browser-diagnostics.mjs';
 
 const status = execSync('npx supabase status -o env', {
   encoding: 'utf8',
@@ -112,6 +113,7 @@ async function main() {
     await waitForWebServer();
     browser = await chromium.launch({ headless: true });
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+    const checkDiagnostics = watchBrowserDiagnostics(page, [email, password, customerName, config.SERVICE_ROLE_KEY]);
     await page.goto('http://127.0.0.1:5178');
     await page.getByRole('button', { name: 'Staff' }).click();
     await page.getByLabel('Email').fill(email);
@@ -129,15 +131,19 @@ async function main() {
       path: join(screenshotDirectory, 'yunnan-story6-staff-mobile.png'),
       fullPage: true,
     });
-    await page.getByRole('combobox', {
+    const testOrder = page.locator('.staff-order').filter({
+      has: page.getByRole('heading', { name: `Order ${createdOrder.confirmationNumber}` }),
+    });
+    await testOrder.getByRole('combobox', {
       name: `Status for order ${createdOrder.confirmationNumber}`,
     }).selectOption('preparing');
-    await page.getByRole('button', { name: 'Save status' }).click();
+    await testOrder.getByRole('button', { name: 'Save status' }).click();
     await page.reload();
     await page.getByRole('button', { name: 'Staff' }).click();
     await expect(page.getByRole('combobox', {
       name: `Status for order ${createdOrder.confirmationNumber}`,
     })).toHaveValue('preparing');
+    await checkDiagnostics();
     process.stdout.write('Staff sign-in, authorized order read, status update, and persisted revisit passed.\n');
   } finally {
     await browser?.close();

@@ -1,5 +1,16 @@
 # Workflow Checkpoint
 
+## Story-plan revision — Story 6.1
+- Developer separately approved the revised `design/CRITICAL_PATH.md`, `design/PROGRESS.md`, and `design/AI_METRICS.md`, and confirmed that all necessary files were pushed. This confirmation does not approve a checkpoint or an abuse-control implementation.
+- Developer requested adding a customer UI refinement story after the walking-skeleton checkpoint and before Story 7, based on `design/preview/preview-yunnan.html`.
+- Dependency manifest `.ai-metrics/FILE_DEPENDENCIES.md` was consulted. Affected downstream files: `design/CRITICAL_PATH.md`, `design/PROGRESS.md`, and `design/AI_METRICS.md`; developer approved updating each after Stories approval. `design/ARCHITECTURE.md`, Capabilities, Threat Model, and upstream documents were reviewed; no edit was proposed because the story refines existing approved visual and interaction requirements without changing architecture or capability scope.
+- Prompt 6 Revision 3 was presented in full and approved; saved in `design/PROMPTS_USED.md` and executed. Existing Stories 1–6 completion and checkpoint state were preserved. Story 6.1 was drafted with Story 6 and the checkpoint as prerequisites, enables Story 7, and Story 7 depends on 6.1.
+- Developer approved the revised `design/STORIES.md`. Downstream file decisions were approved individually: update `design/CRITICAL_PATH.md`, `design/PROGRESS.md`, and `design/AI_METRICS.md`; the latter two derive directly from Stories and do not depend on Critical Path.
+- Prompt 7 Revision 3 was presented in full and approved, saved in `design/PROMPTS_USED.md`, and executed against the approved Stories. `design/CRITICAL_PATH.md` now includes Story 6.1 and remains pending separate document review.
+- Developer requested updating Progress and AI Metrics. Existing approved Prompt 8 Revision 1 and Prompt 9 Revision 1 were rerun from the approved Stories, preserving actual implementation status and recorded metric data. `design/PROGRESS.md` and `design/AI_METRICS.md` now include Story 6.1 and are pending separate document review.
+- Progress records six of eight stories complete; Story 6.1 is `todo` and cannot begin until Checkpoint 1 review. AI Metrics has an unestimated/unexecuted Story 6.1 row; no time or usage was invented.
+- Next action: separate document review of `design/CRITICAL_PATH.md`, `design/PROGRESS.md`, and `design/AI_METRICS.md`. No implementation is authorized by this story-plan revision.
+
 ## Prompt 10 findings review — resumed
 - Prompt 12 Revision 1 approved and saved in `design/PROMPTS_USED.md`; it explicitly requires story branches named `story-{n}-{slug}` from `dev` and retains the frontend Step 12 guidance without importing unconfirmed tools or commands. Prompt 12 was not executed. Prompt 13 Original remains approved/saved; no Prompt 11–13 execution is authorized.
 - The workflow now permits findings review after Prompt 10; earlier deferral notes are historical. Prompts 11–13 remain unexecuted.
@@ -257,3 +268,10 @@
 - Rationale: The threat model assesses the users, assets, capabilities, data flows, and trust boundaries established by the approved upstream documents.
 - Developer decision: chain confirmed; updated manifest approved
 - Next: approve, revise, or skip tailored Prompt 4.
+
+## Checkpoint 1 approval — 2026-11-28
+- The developer explicitly approved `design/checkpoint/checkpoint-1.md`, clearing the review gate before Story 6.1. Approval does not authorize production release or resolve the production-readiness decisions listed in the report.
+- The developer subsequently reported completing interactive browser-console inspection. Specific findings were not provided for the checkpoint record. The customer browser script's one warning was the expected HTTP 503 from its simulated submission-failure scenario; no uncaught page errors or selected sensitive values were reported.
+- The developer manually confirmed that local synthetic menu data loaded and a normal local customer order displayed a confirmation. The local test database was subsequently reset with explicit developer authorization; this cleared that test order and reseeded synthetic menu fixtures.
+- After reset, `npm test` passed: 44 unit tests, 39 database tests, and scheduled capacity (8 accepted, 4 rejected). `npm run test:order-abuse`, `npm run test:order-browser`, `npm run test:staff-browser`, `npm run lint`, `npm run typecheck`, and `npm run build` also passed. The staff browser test was updated to scope its status-save action to the synthetic test order because other local orders made the prior selector ambiguous.
+- Production monitoring, hosting/environment, production Supabase plan, backup/recovery, secure transport, verified menu data, and browser/accessibility targets remain open. No release tag was created. Story 6.1 is eligible after this checkpoint approval, but no Story 6.1 implementation was requested or started here.

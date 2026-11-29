@@ -87,7 +87,10 @@ describe('pickup cart and checkout', () => {
     });
     expect(await screen.findByRole('heading', { name: 'Thank you.' })).toBeInTheDocument();
     expect(screen.getByText('A1B2C3D4E5F6')).toBeInTheDocument();
-  });
+    await user.click(screen.getByRole('button', { name: 'Start another order' }));
+    expect(screen.getByText('Your order is empty. Add a dish to get started.')).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: /Name/ })).toHaveValue('');
+  }, 15000);
 
   it('never shows an order confirmation when persistence fails', async () => {
     submitOrder.mockRejectedValue(new Error('Order submission is temporarily unavailable.'));
@@ -113,4 +116,29 @@ describe('pickup cart and checkout', () => {
     await user.click(screen.getByRole('button', { name: 'Remove' }));
     expect(screen.getByText('Your order is empty. Add a dish to get started.')).toBeInTheDocument();
   });
+
+  it('submits a scheduled pickup with optional contact details', async () => {
+    submitOrder.mockResolvedValue({ orderId: 'saved', confirmationNumber: 'ABC123', duplicate: false });
+    const user = userEvent.setup();
+    await openMenu(user);
+    await user.click(screen.getByRole('checkbox', { name: /Add tofu/ }));
+    await user.click(screen.getByRole('checkbox', { name: /Add tofu/ }));
+    await user.click(screen.getByRole('button', { name: 'Add to order' }));
+    await user.click(screen.getByRole('button', { name: 'Increase quantity for Test Noodle Bowl' }));
+    await user.click(screen.getByRole('button', { name: 'Decrease quantity for Test Noodle Bowl' }));
+    await user.type(screen.getByRole('textbox', { name: /Name/ }), 'Customer');
+    await user.type(screen.getByRole('textbox', { name: /Phone/ }), '5550100020');
+    await user.type(screen.getByLabelText('Email (optional)'), 'customer@example.test');
+    await user.type(screen.getByLabelText('Order notes (optional)'), 'No onions');
+    await user.click(screen.getByRole('radio', { name: 'Schedule a pickup' }));
+    await user.type(screen.getByLabelText('Pickup date and time (Pacific time)'), '2027-01-01T18:00');
+    await user.click(screen.getByRole('button', { name: 'Submit pickup order' }));
+    await waitFor(() => expect(submitOrder).toHaveBeenCalledWith(
+      expect.objectContaining({
+        customer: expect.objectContaining({ email: 'customer@example.test', notes: 'No onions' }),
+        pickup: { choice: 'scheduled', scheduledAt: '2027-01-02T02:00:00.000Z' },
+      }),
+      expect.anything(),
+    ));
+  }, 15000);
 });

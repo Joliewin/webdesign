@@ -7,7 +7,8 @@
 - [Story 4: Customer Menu](#story-4-customer-menu)
 - [Story 5: Cart and Pickup Order Submission](#story-5-cart-and-pickup-order-submission)
 - [Story 6: Staff Order Management](#story-6-staff-order-management)
-- [Walking-Skeleton Checkpoint After Story 6](#walking-skeleton-checkpoint-after-story-6)
+- [Checkpoint 1 After Story 6](#checkpoint-1-after-story-6)
+- [Story 6.1: Customer UI Design Refinement](#story-61-customer-ui-design-refinement)
 - [Story 7: Admin Menu Management](#story-7-admin-menu-management)
 - [Deferred Scope](#deferred-scope)
 
@@ -79,7 +80,7 @@
 
 ## Story 6: Staff Order Management
 - **Depends on**: Story 5
-- **Enables**: none
+- **Enables**: Story 6.1
 - **Builds**: Private staff login/dashboard, order display, and status update responsibilities.
 - **Acceptance Criteria**:
   - Unauthenticated visitors cannot open the private view or retrieve order/customer details.
@@ -92,7 +93,7 @@
   - Authentication provider, session/token approach, and detailed policy remain undecided until implementation planning.
 - **Complexity**: L
 
-## Walking-Skeleton Checkpoint After Story 6
+## Checkpoint 1 After Story 6
 
 This checkpoint is a review gate, not a story or dependency-graph node. Stop here for developer review before Story 7.
 
@@ -113,8 +114,24 @@ This checkpoint is a review gate, not a story or dependency-graph node. Stop her
 - Review verified menu/options and temporary test-data handling; final cutoff; ASAP capacity; timezone; Supabase plan/auth/policies; hosting/region/environment; backup/recovery; order-time snapshots; and browser/accessibility targets.
 - Run the full test suite and exercise the running application using project-established procedures; no specific command/tool is prescribed here.
 
+## Story 6.1: Customer UI Design Refinement
+- **Depends on**: Story 6; Checkpoint 1 After Story 6 (review gate, not a story)
+- **Enables**: Story 7
+- **Builds**: Customer-facing home, menu, and story presentation; shared branded navigation/footer; responsive layouts and interactions, preserving existing ordering and staff capabilities.
+- **Acceptance Criteria**:
+  - The home experience follows the preview’s composition: branded navigation, photo-led hero and calls to action, menu/favorites discovery, and visit/location information. The story area follows its editorial hero, image/content layout, and sign-off composition. The full menu presents its introduction, category navigation/search, and responsive controls.
+  - Desktop and mobile visual review compares these areas to `design/preview/preview-yunnan.html`; layout adapts without horizontal overflow, including mobile navigation and menu controls.
+  - Customers can navigate between home, full menu, and story areas. Staff functionality remains private and accessible through its existing mechanism, not presented as a public customer destination.
+  - Live active menu data remains authoritative for item names, prices, applicable options, availability, and orderability. Preview sample dishes/prices and third-party business details are not presented as verified. No backend field or operation is added just to reproduce static preview content; where confirmed favorites or media data are unavailable, the interface does not make fabricated operational claims.
+  - No functional AI recommendation control or other deferred feature is introduced.
+  - Existing cart editing, item options, checkout fields, pickup rules, order persistence, confirmation only after successful storage, and staff authorization/status behavior continue to work.
+  - Navigation and controls are keyboard-operable with visible focus; headings and labels are semantic; loading/error/status feedback is accessible; text and contrast are legible; reduced-motion preferences are respected.
+  - Unit and integration tests cover changed navigation, menu-data rendering, responsive/state behavior, and preservation of ordering/staff flows. Changed rendering paths keep untrusted menu and customer text inert and include relevant XSS negative tests. Client assets, URLs, logs, and user-facing errors expose no privileged secrets/tokens or unnecessary customer data.
+  - Existing project security and quality requirements remain applicable; only checks actually run are reported.
+- **Complexity**: L
+
 ## Story 7: Admin Menu Management
-- **Depends on**: Stories 3 and 4
+- **Depends on**: Stories 3, 4, and 6.1
 - **Enables**: none
 - **Builds**: Separate private admin area for menu item/options maintenance.
 - **Acceptance Criteria**:
@@ -133,6 +150,6 @@ No implementation stories are included for online payment, delivery, Square POS,
 
 ## Coverage Cross-Check
 
-- **Capabilities:** menu browsing—Story 4; menu administration—Story 7; cart/checkout/order submission/abuse protection—Story 5; staff order management—Story 6; frontend design system—Story 2; visual/accessibility and feedback expectations—Stories 2, 4–7.
-- **Architecture:** test foundation—Story 1; application shell/shared layout—Story 2; Supabase/data/API/access boundary—Story 3; customer area—Stories 4–5; trusted order processing—Story 5; staff area/auth—Story 6; admin area/auth/menu mutations—Story 7; security controls, service monitoring readiness, and operational recovery—applicable stories and checkpoint.
+- **Capabilities:** menu browsing—Stories 4 and 6.1; menu administration—Story 7; cart/checkout/order submission/abuse protection—Story 5; staff order management—Story 6; frontend design system—Stories 2 and 6.1; visual/accessibility and feedback expectations—Stories 2, 4–7.
+- **Architecture:** test foundation—Story 1; application shell/shared layout—Stories 2 and 6.1; Supabase/data/API/access boundary—Story 3; customer area—Stories 4–6.1; trusted order processing—Story 5; staff area/auth—Story 6; admin area/auth/menu mutations—Story 7; security controls, service monitoring readiness, and operational recovery—applicable stories and checkpoint.
 - **Known gaps:** exact endpoint contracts, auth/policies, hosting/runtime, final pickup edge rules, verified menu data, backup plan, and order snapshot behavior remain unresolved rather than silently decided.

@@ -19,7 +19,13 @@ Story-by-story implementation status. Update this tracker as work progresses; ke
 | 4 | Customer Menu | done |
 | 5 | Cart and Pickup Order Submission | done |
 | 6 | Staff Order Management | done |
-| — | **CHECKPOINT** — Walking-Skeleton Checkpoint After Story 6 | — |
+| — | **CHECKPOINT** — Checkpoint 1 After Story 6 | — |
+
+### Customer UI Design Refinement
+
+| # | Title | Status |
+|---|---|---|
+| 6.1 | Customer UI Design Refinement | todo |
 
 ### Admin Menu Management
 
@@ -27,19 +33,19 @@ Story-by-story implementation status. Update this tracker as work progresses; ke
 |---|---|---|
 | 7 | Admin Menu Management | todo |
 
-The walking-skeleton checkpoint requires developer review before Story 7 begins.
+Checkpoint 1 was approved by the developer on 2026-11-28; Story 6.1 may begin when separately requested. Story 7 follows Story 6.1.
 
 ## Rolling Status
 
-- Stories complete: 5 / 7
-- Current phase: Staff Order Management
-- Next story: Story 6
+- Stories complete: 6 / 8
+- Current phase: Customer UI Design Refinement
+- Next story: Story 6.1
 - Blocked stories: none
-- Last checkpoint approval: none
+- Last checkpoint approval: Checkpoint 1 approved by developer on 2026-11-28
 
 ## Notes on Plan Revisions
 
-No plan revisions are recorded in this tracker. Record future changes with their rationale and actual date when known.
+2026-11-28: Added Story 6.1 — Customer UI Design Refinement after Checkpoint 1 and before Story 7. Existing story statuses and implementation notes were preserved. The prior rolling count was inconsistent with Story 6 being marked done; it is reconciled to six completed stories.
 
 Story 1 acceptance criteria and applicable test/lint/type-check/coverage checks passed on `story-1-test-infrastructure` and were merged to local `dev`. No push was authorized. Build and browser checks were not applicable before the application shell existed.
 
@@ -55,4 +61,4 @@ Story 6 Staff Order Management is complete on `story-6-staff-order-management`, 
 
 ## Cross-Check
 
-All seven approved stories appear once with their current statuses. The checkpoint follows Story 6, and the rolling status reflects the tracker. No tracker-to-story discrepancy is identified.
+All eight approved stories appear once with their current statuses. The checkpoint follows Story 6 and gates Story 6.1; the rolling status reflects the tracker. Story 6.1 and Story 7 remain todo.

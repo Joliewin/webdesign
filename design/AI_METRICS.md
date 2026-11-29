@@ -48,13 +48,14 @@ Add actual values after each story is complete. Before implementation starts, re
 | 4 | Customer Menu | — | — | — | — | — | — | — | 8.0 | 0.3 | 26.7 | Independent estimate: customer menu presentation, active-data integration boundary, loading/empty/error states, accessible navigation, safe untrusted-content rendering, and focused tests; excludes design/review. Active work rounds to 0.3 hours. Provider-reported usage unavailable. |
 | 5 | Cart and Pickup Order Submission | — | — | — | — | — | — | — | 16.0 | 0.6 | 26.7 | Independent estimate: cart and checkout UI, trusted Edge Function validation, order persistence/snapshots, duplicate and abuse boundaries, atomic scheduled-slot capacity enforcement, and extensive negative/concurrency tests; excludes design/review. Completed after 0.6 active hours. Idempotency and scheduled-slot capacity are enforced; no shared-IP limit or numerical ASAP cap was introduced. Provider-reported usage unavailable. |
 | 6 | Staff Order Management | — | — | — | — | — | — | — | 12.0 | 0.4 | 30.0 | Independent estimate: private staff login/session handling, staff-only order reads, status-only updates, accessible loading/empty/error states, integration and database authorization tests; excludes design and review. Supabase JS SDK approved for its standard persisted-session and refresh behavior. Completed after 0.4 active hours. Provider-reported usage unavailable. |
+| 6.1 | Customer UI Design Refinement | — | — | — | — | — | — | — | — | — | — | Not started; estimate must be recorded before implementation. No actual time or usage recorded. |
 | 7 | Admin Menu Management | — | — | — | — | — | — | — | — | — | — | — |
 
 ## Rolling Summary
 
 Update after each completed story using recorded data. Overall leverage is total recorded human-estimate hours divided by total recorded AI active hours for the same completed stories, only when the required values are complete and the denominator is nonzero. Token totals by type and model must identify missing or partial usage; do not treat unavailable values as zero. Compare best/worst leverage only where valid values exist.
 
-- Stories completed: 6 / 7
+- Stories completed: 6 / 8
 - Total `est_human_hours` for completed stories with known active time: 51.0
 - Total `ai_wall_hours` for those stories: 2.2
 - Overall leverage: 23.2
@@ -65,4 +66,4 @@ Update after each completed story using recorded data. Overall leverage is total
 
 ## Cross-Check and Gaps
 
-The seven rows match the approved story numbers and titles. Stories 1–6 are complete. Story 2's active-time log contains a gap, so its total and leverage remain unavailable and it is excluded from numeric aggregates; totals include Stories 1, 3, 4, 5, and 6 only. Story 3's active elapsed time excludes its documented pause. Provider-reported token usage was unavailable. Raw logs are in `.ai-metrics/story-{1,2,3,4,5,6}.jsonl`; no usage is inferred.
+The eight rows match the approved story numbers and titles. Stories 1–6 are complete; Stories 6.1 and 7 have not started. Story 2's active-time log contains a gap, so its total and leverage remain unavailable and it is excluded from numeric aggregates; totals include Stories 1, 3, 4, 5, and 6 only. Story 3's active elapsed time excludes its documented pause. Provider-reported token usage was unavailable. Raw logs are in `.ai-metrics/story-{1,2,3,4,5,6}.jsonl`; no usage is inferred.
