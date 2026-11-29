@@ -23,6 +23,9 @@ function App() {
   const [menuRequest, setMenuRequest] = useState(0);
   const [mobileNavigationOpen, setMobileNavigationOpen] = useState(false);
   const [headerScrolled, setHeaderScrolled] = useState(false);
+  const [orderRequest, setOrderRequest] = useState(0);
+  const [cartCount, setCartCount] = useState(0);
+  const [footerVisible, setFooterVisible] = useState(0);
   const locationNavigationRequested = useRef(false);
   const previousView = useRef(activeView);
   const menuReadComplete = useRef(false);
@@ -33,6 +36,20 @@ function App() {
     window.addEventListener('scroll', updateHeader, { passive: true });
     return () => window.removeEventListener('scroll', updateHeader);
   }, []);
+
+  useEffect(() => {
+    const updateFooter = () => {
+      const footer = document.querySelector('.site-footer');
+      setFooterVisible(footer ? Math.max(0, window.innerHeight - footer.getBoundingClientRect().top) : 0);
+    };
+    updateFooter();
+    window.addEventListener('scroll', updateFooter, { passive: true });
+    window.addEventListener('resize', updateFooter);
+    return () => {
+      window.removeEventListener('scroll', updateFooter);
+      window.removeEventListener('resize', updateFooter);
+    };
+  }, [activeView, menuState]);
 
   useEffect(() => {
     if (activeView === 'Home' && locationNavigationRequested.current) {
@@ -77,18 +94,9 @@ function App() {
   }, [activeView, menuRequest]);
 
   const activeMenu = menuState.status === 'ready' ? menuState.items : [];
-  const isSyntheticMenu = activeMenu.some(
-    (item) => item.name.startsWith('[TEST ONLY]') ||
-      item.category_name.startsWith('[SYNTHETIC TEST DATA'),
-  );
   const openOrder = () => {
-    if (activeView !== 'Menu') {
-      setActiveView('Menu');
-      return;
-    }
-    const target = document.getElementById('cart-heading') ??
-      document.getElementById('order-confirmation-heading');
-    focusSection(target?.id ?? 'menu-page-title');
+    setActiveView('Menu');
+    setOrderRequest((current) => current + 1);
   };
   const navigateToLocation = () => {
     setMobileNavigationOpen(false);
@@ -189,10 +197,8 @@ function App() {
                     <button className="secondary-action" onClick={navigateToLocation} type="button">
                       Find Our Location
                     </button>
-                    <button className="primary-action" onClick={() => {
-                      setActiveView('Menu');
-                    }} type="button">
-                      Order Now
+                    <button aria-label={`Order Now, ${cartCount} items in your order`} className="primary-action order-now-action" onClick={openOrder} type="button">
+                      Order Now <span aria-hidden="true" className="order-count">{cartCount}</span>
                     </button>
                   </div>
                   <p className="hero-note">Pickup ordering · no online payment</p>
@@ -220,7 +226,7 @@ function App() {
                   >
                     Get directions <span aria-hidden="true">↗</span>
                   </a>
-                  <small>Address, phone, and hours are from third-party listings. Confirm details and holiday hours with the restaurant.</small>
+                  <small>Details sourced from third-party listings.</small>
                 </div>
               </section>
             </>
@@ -262,11 +268,6 @@ function App() {
                 <h1 id="menu-page-title" tabIndex={-1}>The menu</h1>
                 <p>Explore current dishes and choose from the options available for each item.</p>
               </header>
-              {isSyntheticMenu && (
-                <p className="menu-notice" role="status">
-                  Development data only — these sample dishes and prices are not verified.
-                </p>
-              )}
               {menuState.status === 'loading' && (
                 <p aria-live="polite" className="menu-state" role="status">Loading menu…</p>
               )}
@@ -282,7 +283,7 @@ function App() {
                 <p className="menu-state" role="status">No menu items are available right now.</p>
               )}
                {menuState.status === 'ready' && (
-                 <CustomerOrder isVisible={activeView === 'Menu'} items={activeMenu} />
+                 <CustomerOrder isVisible={activeView === 'Menu'} items={activeMenu} onCartCountChange={setCartCount} orderRequest={orderRequest} />
                )}
           </section>
           {activeView === 'Staff' && (
@@ -294,23 +295,31 @@ function App() {
         </main>
 
         {activeView !== 'Staff' && (
-          <div className="floating-customer-actions" role="group" aria-label="Customer actions">
+          <div className="floating-customer-actions" role="group" aria-label="Customer actions"
+            style={{ bottom: `calc(var(--floating-gap) + ${footerVisible}px)` }}>
             <button aria-disabled="true" className="primary-action ai-action" type="button">
               AI Decide <span aria-hidden="true">✦</span>
             </button>
-            <button className="primary-action" onClick={openOrder} type="button">
-              Order Now <span aria-hidden="true">↗</span>
+            <button aria-label={`Order Now, ${cartCount} items in your order`} className="primary-action order-now-action" id="floating-order-action" onClick={openOrder} type="button">
+              Order Now {cartCount === 0 && <span aria-hidden="true">↗</span>}<span aria-hidden="true" className="order-count">{cartCount}</span>
             </button>
           </div>
         )}
 
         <footer className="site-footer">
-          <div>
-            <span className="footer-brand">Yunnan Tasty Garden</span>
-            <span>Pickup orders · no online payment</span>
-            <small>Photography is illustrative stock imagery, not verified restaurant or dish photography.</small>
+          <div className="footer-main">
+            <div className="footer-brand">
+              <a href="#home" onClick={() => { setActiveView('Home'); setMobileNavigationOpen(false); }}>Yunnan Tasty Garden</a>
+              <span className="footer-copyright">© {new Date().getFullYear()} Yunnan Tasty Garden</span>
+            </div>
+            <nav aria-label="Footer navigation" className="footer-links">
+              <button onClick={() => setActiveView('Our Story')} type="button">Our Story</button>
+              <button onClick={() => setActiveView('Menu')} type="button">The Menu</button>
+              <button onClick={navigateToLocation} type="button">Visit Us</button>
+              <button className="staff-entry" onClick={() => setActiveView('Staff')} type="button">Staff</button>
+            </nav>
           </div>
-          <button className="staff-entry" onClick={() => setActiveView('Staff')} type="button">Staff</button>
+          <small>Photography is illustrative stock imagery, not verified restaurant or dish photography.</small>
         </footer>
       </div>
     </>

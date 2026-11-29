@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { MenuEntry } from './integrations/supabase/menu';
 import { formatPrice } from './menu-price';
+import friedRicePhoto from './assets/fried-rice-illustrative.jpg';
 
 const groups = [
   {
@@ -87,7 +88,9 @@ export default function MenuHighlights({ items, onViewMenu, status }: MenuHighli
                   key={photo}
                   loading="lazy"
                   onError={(event) => { event.currentTarget.hidden = true; }}
-                  src={`https://images.unsplash.com/${photo}?auto=format&fit=crop&w=900&q=82`}
+                  src={item.name.toLowerCase().includes('beef fried rice')
+                    ? friedRicePhoto
+                    : `https://images.unsplash.com/${photo}?auto=format&fit=crop&w=900&q=82`}
                 />
               </span>
               <div className="favorite-dish__content">

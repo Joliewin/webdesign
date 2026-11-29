@@ -17,7 +17,7 @@ test('keeps preview-aligned home actions usable at desktop and mobile sizes', as
     await expect(page.getByRole('button', { name: 'Full Menu', exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Your Favorites' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Find Our Location' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Order Now', exact: true }).first()).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Order Now/ }).first()).toBeVisible();
     await expect(page.getByText(/Restaurant-confirmed favorites have not been listed yet/))
       .toBeVisible();
     await expect(page.getByRole('heading', { name: 'Visit Us' })).toBeAttached();
@@ -43,7 +43,7 @@ test('keeps preview-aligned home actions usable at desktop and mobile sizes', as
     if (viewport.width < 700) {
       const toggle = page.getByRole('button', { name: 'Open navigation' });
       await toggle.click();
-      await page.getByRole('button', { name: 'Visit Us', exact: true }).click();
+      await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Visit Us', exact: true }).click();
       await expect(toggle).toHaveAttribute('aria-expanded', 'false');
       await expect(page.getByRole('region', { name: 'Visit Us' })).toBeFocused();
       await expect(page.getByRole('heading', { name: 'Visit Us' })).toBeInViewport();
@@ -52,9 +52,9 @@ test('keeps preview-aligned home actions usable at desktop and mobile sizes', as
     if (viewport.width < 700) {
       await page.getByRole('button', { name: 'Open navigation' }).click();
     }
-    await page.getByRole('button', { name: 'Our Story', exact: true }).click();
+    await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Our Story', exact: true }).click();
     await expect(page.getByRole('heading', { name: /One province/ })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Order Now', exact: true }).first())
+    await expect(page.getByRole('button', { name: /^Order Now/ }).first())
       .toBeVisible();
     await page.screenshot({
       path: join(screenshotDirectory, `story-6.3-story-${viewport.width}.png`),
@@ -64,7 +64,7 @@ test('keeps preview-aligned home actions usable at desktop and mobile sizes', as
     if (viewport.width < 700) {
       await page.getByRole('button', { name: 'Open navigation' }).click();
     }
-    await page.getByRole('button', { name: 'Visit Us', exact: true }).click();
+    await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Visit Us', exact: true }).click();
     await expect(page.getByRole('region', { name: 'Visit Us' })).toBeFocused();
     await expect(page.getByRole('heading', { name: 'Visit Us' })).toBeInViewport();
 
@@ -78,7 +78,7 @@ test('keeps preview-aligned home actions usable at desktop and mobile sizes', as
       (header) => getComputedStyle(header).backgroundColor,
     )).toBe('rgba(0, 0, 0, 0)');
     const actions = page.getByRole('group', { name: 'Customer actions' });
-    await expect(actions.getByRole('button', { name: 'Order Now' })).toBeVisible();
+    await expect(actions.getByRole('button', { name: /^Order Now/ })).toBeVisible();
     await expect(actions.getByRole('button', { name: 'AI Decide' })).toBeDisabled();
     await page.screenshot({
       path: join(screenshotDirectory, `story-6.3-menu-${viewport.width}.png`),

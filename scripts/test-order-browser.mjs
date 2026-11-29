@@ -108,11 +108,13 @@ try {
   await page.getByRole('radio', { name: 'Synthetic mild option' }).check();
   await page.getByRole('checkbox', { name: /Synthetic test add-on/ }).check();
   await page.getByRole('button', { name: /^Add \+/ }).first().click();
+  await page.locator('#floating-order-action').click();
   await page.locator('input[autocomplete="name"]').fill(marker);
   await page.locator('input[autocomplete="tel"]').fill('5550100060');
+  await page.getByRole('button', { name: 'Close your order' }).click();
   await page.getByRole('button', { name: 'Open navigation' }).click();
-  await page.getByRole('button', { name: 'Our Story', exact: true }).click();
-  await page.getByRole('button', { name: 'Order Now', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Our Story', exact: true }).click();
+  await page.locator('#floating-order-action').click();
   await expect(page.locator('input[autocomplete="name"]')).toHaveValue(marker);
   await expect(page.getByRole('spinbutton').first()).toHaveValue('1');
   const submitUrl = '**/functions/v1/submit-order';

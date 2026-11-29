@@ -30,15 +30,14 @@ const syntheticItem: MenuEntry = {
 beforeEach(() => readMenu.mockReset());
 
 describe('customer menu', () => {
-  it('renders active menu content safely and identifies synthetic data', async () => {
+  it('renders active menu content safely', async () => {
     readMenu.mockResolvedValue([syntheticItem]);
     const user = userEvent.setup();
     render(<App />);
 
     await user.click(screen.getByRole('button', { name: 'Menu' }));
 
-    expect(await screen.findByText(/Development data only/)).toBeInTheDocument();
-    expect(screen.getByRole('heading', {
+    expect(await screen.findByRole('heading', {
       name: '[TEST ONLY] <img src=x onerror=alert(1)>',
     })).toBeInTheDocument();
     expect(screen.getByText('<script>not executable</script>')).toBeInTheDocument();
@@ -55,7 +54,7 @@ describe('customer menu', () => {
     const user = userEvent.setup();
     render(<App />);
     await user.click(screen.getByRole('button', { name: 'Menu' }));
-    await screen.findByText(/Development data only/);
+    await screen.findByRole('searchbox', { name: 'Search the menu' });
     const search = screen.getByRole('searchbox', { name: 'Search the menu' });
     await user.type(search, '<img');
     expect(screen.getByText('1 item found')).toBeInTheDocument();

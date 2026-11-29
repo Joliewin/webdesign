@@ -28,7 +28,7 @@ describe('application shell', () => {
     const toggle = screen.getByRole('button', { name: 'Open navigation' });
     await user.click(toggle);
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    await user.click(screen.getByRole('button', { name: 'Our Story' }));
+    await user.click(within(screen.getByRole('navigation', { name: 'Main navigation' })).getByRole('button', { name: 'Our Story' }));
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await user.click(toggle);
     screen.getByRole('button', { name: 'Home' }).focus();
@@ -104,17 +104,17 @@ describe('application shell', () => {
     render(<App />);
 
     const actions = within(screen.getByRole('group', { name: 'Customer actions' }));
-    await user.click(actions.getByRole('button', { name: 'Order Now' }));
+    await user.click(actions.getByRole('button', { name: /^Order Now/ }));
 
     expect(await screen.findByRole('heading', { name: 'The menu' })).toBeInTheDocument();
-    expect(actions.getByRole('button', { name: 'Order Now' })).toBeInTheDocument();
+    expect(actions.getByRole('button', { name: /^Order Now/ })).toBeInTheDocument();
   });
 
   it('returns home from the secondary view', async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole('button', { name: 'Our Story' }));
+    await user.click(within(screen.getByRole('navigation', { name: 'Main navigation' })).getByRole('button', { name: 'Our Story' }));
     await user.click(screen.getByRole('button', { name: 'Home' }));
 
     expect(

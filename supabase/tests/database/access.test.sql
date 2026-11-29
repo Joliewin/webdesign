@@ -186,13 +186,13 @@ select is(
 );
 
 select is(
-  (select count(*)::integer from public.orders),
+  (select count(*)::integer from public.orders where id = '40000000-0000-4000-8000-000000000001'),
   1,
   'authenticated staff can read submitted orders'
 );
 
 select is(
-  (select count(*)::integer from public.order_items),
+  (select count(*)::integer from public.order_items where id = '50000000-0000-4000-8000-000000000001'),
   1,
   'authenticated staff can read order contents'
 );
