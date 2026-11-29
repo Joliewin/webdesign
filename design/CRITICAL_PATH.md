@@ -14,14 +14,16 @@ Story 4 → Story 5
 Story 4 → Story 7
 Story 5 → Story 6
 Story 6 → Story 6.1
-Story 6.1 → Story 7
+Story 6.1 → Story 6.2
+Story 6.2 → Story 6.3
+Story 6.3 → Story 7
 ```
 
 Every listed edge is reciprocal. The checkpoint after Story 6 is a review gate, not a graph node.
 
 ## Critical Path
 
-The structurally longest path is Stories 1 → 2 → 3 → 4 → 5 → 6 → 6.1 → 7, covering all stories. Complexity labels are ordinal; no duration or numeric weighting is inferred.
+The structurally longest path is Stories 1 → 2 → 3 → 4 → 5 → 6 → 6.1 → 6.2 → 6.3 → 7, covering all stories. Complexity labels are ordinal; no duration or numeric weighting is inferred.
 
 | Order | Story | Complexity | Cumulative |
 |---|---|---|---|
@@ -32,7 +34,9 @@ The structurally longest path is Stories 1 → 2 → 3 → 4 → 5 → 6 → 6.1
 | 5 | Story 5 — Cart and Pickup Order Submission | L | M + M + L + M + L |
 | 6 | Story 6 — Staff Order Management | L | M + M + L + M + L + L |
 | 7 | Story 6.1 — Customer UI Design Refinement | L | M + M + L + M + L + L + L |
-| 8 | Story 7 — Admin Menu Management | L | M + M + L + M + L + L + L + L |
+| 8 | Story 6.2 — Full Menu from Workbook | L | M + M + L + M + L + L + L + L |
+| 9 | Story 6.3 — Preview Comparison and Frontend Alignment | L | M + M + L + M + L + L + L + L + L |
+| 10 | Story 7 — Admin Menu Management | L | M + M + L + M + L + L + L + L + L + L |
 
 ## Parallel Waves
 
@@ -61,19 +65,25 @@ The prerequisites and explicit review gate result in the following ordered waves
 ### Wave 7 — Customer UI Design Refinement
 - Story 6.1 — Customer UI Design Refinement (L)
 
-### Wave 8 — Admin Menu
+### Wave 8 — Full Menu Import
+- Story 6.2 — Full Menu from Workbook (L)
+
+### Wave 9 — Preview Comparison and Frontend Alignment
+- Story 6.3 — Preview Comparison and Frontend Alignment (L)
+
+### Wave 10 — Admin Menu
 - Story 7 — Admin Menu Management (L)
 
 ## Notes on Shape
 
-- **Shared-write areas:** Story 3 establishes data/access foundations used by Stories 4–7; Story 6.1 refines the customer menu and ordering experience. Exact files and module ownership are unspecified, so shared-write safety cannot be established.
-- **Potentially distinct additions:** Story 7's admin area is distinct, but its dependency on Story 6.1 and the post-Story-6 review gate require sequential placement.
-- **Dependent/refining work:** Story 5 depends on Stories 3 and 4; Story 6 depends on Story 5; Story 6.1 depends on Story 6 and checkpoint review; Story 7 depends on Stories 3, 4, and 6.1.
+- **Shared-write areas:** Story 3 establishes data/access foundations used by Stories 4–7; Stories 6.1–6.3 refine customer presentation and menu data. Exact files and module ownership are unspecified, so shared-write safety cannot be established.
+- **Potentially distinct additions:** Story 7's admin area is distinct, but its dependency on Story 6.3 and the post-Story-6 review gate require sequential placement.
+- **Dependent/refining work:** Story 5 depends on Stories 3 and 4; Story 6 depends on Story 5; Story 6.1 depends on Story 6 and checkpoint review; Story 6.2 depends on Story 6.1; Story 6.3 depends on Story 6.2; Story 7 depends on Stories 3, 4, and 6.3.
 
 ## Cross-Check and Findings
 
 - Every story appears exactly once in the waves; checkpoints are excluded from the graph and waves.
 - All declared prerequisites are in earlier waves, and the Story 6 review gate before Story 6.1 is respected.
-- The structurally longest path covers all eight stories.
+- The structurally longest path covers all ten stories.
 - No `Depends on`/`Enables` mismatch or other malformed graph edge was found.
 - S/M/L labels do not define numeric duration weights; the critical path is reported structurally, without estimating time.

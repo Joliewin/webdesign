@@ -22,6 +22,7 @@
   - [Prompt 6 Revision 1](#prompt-6-revision-1)
   - [Prompt 6 Revision 2](#prompt-6-revision-2)
   - [Prompt 6 Revision 3](#prompt-6-revision-3)
+  - [Prompt 6 Revision 4](#prompt-6-revision-4)
 - [Prompt 7: Critical path and waves](#prompt-7-critical-path-and-waves)
   - [Prompt 7 Original](#prompt-7-original)
   - [Prompt 7 Revision 1](#prompt-7-revision-1)
@@ -710,7 +711,7 @@ Revise `design/STORIES.md` using the approved capabilities, threat model, and re
 
 ### Prompt 6 Revision 3
 - Approval: approved
-- Current: yes
+- Current: no
 
 ```text
 Revise `design/STORIES.md` to add **Story 6.1 — Customer UI Design Refinement** after the existing Walking-Skeleton Checkpoint After Story 6 and before Story 7. Use the approved Architecture, Capabilities, Threat Model, current Stories, and `design/preview/preview-yunnan.html` as context. The preview is a visual/interaction reference only: its sample dishes/prices are unverified and its AI/order controls may be placeholders. Preserve all approved product, data, security, and deferred-scope decisions.
@@ -751,6 +752,20 @@ Acceptance criteria must be concrete and verifiable. Include:
 Use complexity **L** if the scope remains a coherent refinement across the listed customer-facing areas; otherwise identify any scope conflict rather than silently dropping an area. Do not prescribe new libraries, endpoints, or backend changes.
 
 Update the Stories coverage cross-check to include Story 6.1 and preserve the deferred scope. Present the revised `design/STORIES.md` as a draft for separate review; prompt approval does not approve the generated story document. Do not edit the Critical Path, Progress tracker, AI Metrics, Architecture, or other documents during this Stories revision.
+```
+
+### Prompt 6 Revision 4
+- Approval: approved
+- Current: yes
+
+```text
+Revise `design/STORIES.md` to add Story 6.2, **Full Menu from Workbook**, after Story 6.1, and Story 6.3, **Preview Comparison and Frontend Alignment**, after Story 6.2. Preserve existing stories, the walking-skeleton checkpoint, security requirements, deferred features, and the admin story.
+
+**Story 6.2:** Use the owner-approved `docs/yunnan/menu-yunnan.xlsx` as the menu and price source. Define verifiable criteria for importing and displaying its data through the existing menu boundary; preserving cart, trusted pricing, ordering, and staff behavior; handling missing or ambiguous data without invention; and testing security and regressions.
+
+**Story 6.3:** Compare the current frontend with `design/preview/preview-yunnan.html`. Save a Markdown report in `design/preview/build/` that describes each difference and the steps needed to match it. Then update the frontend based on that report. Include the hero size and buttons, floating controls, Favorites, and Visit Us. Verify desktop and mobile behavior, accessibility, ordering and staff regressions, and security. Keep functional AI recommendations deferred and do not present preview sample dishes as verified menu data.
+
+For each story include **Title, Depends on, Enables, Builds, Acceptance Criteria, and S/M/L Complexity**. Reconcile reciprocal dependencies and Story 7’s position. This revision changes the story plan only; it does not implement either story or update downstream documents.
 ```
 
 ## Prompt 7: Critical path and waves

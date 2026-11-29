@@ -25,7 +25,19 @@ Story-by-story implementation status. Update this tracker as work progresses; ke
 
 | # | Title | Status |
 |---|---|---|
-| 6.1 | Customer UI Design Refinement | todo |
+| 6.1 | Customer UI Design Refinement | done |
+
+### Full Menu from Workbook
+
+| # | Title | Status |
+|---|---|---|
+| 6.2 | Full Menu from Workbook | todo |
+
+### Preview Comparison and Frontend Alignment
+
+| # | Title | Status |
+|---|---|---|
+| 6.3 | Preview Comparison and Frontend Alignment | todo |
 
 ### Admin Menu Management
 
@@ -33,19 +45,19 @@ Story-by-story implementation status. Update this tracker as work progresses; ke
 |---|---|---|
 | 7 | Admin Menu Management | todo |
 
-Checkpoint 1 was approved by the developer on 2026-11-28; Story 6.1 may begin when separately requested. Story 7 follows Story 6.1.
+Checkpoint 1 was approved by the developer on 2026-11-28. Stories 6.2 and 6.3 follow Story 6.1; Story 7 follows Story 6.3.
 
 ## Rolling Status
 
-- Stories complete: 6 / 8
-- Current phase: Customer UI Design Refinement
-- Next story: Story 6.1
+- Stories complete: 7 / 10
+- Current phase: Story 6.1 complete on story branch
+- Next story in plan: Story 6.2
 - Blocked stories: none
 - Last checkpoint approval: Checkpoint 1 approved by developer on 2026-11-28
 
 ## Notes on Plan Revisions
 
-2026-11-28: Added Story 6.1 — Customer UI Design Refinement after Checkpoint 1 and before Story 7. Existing story statuses and implementation notes were preserved. The prior rolling count was inconsistent with Story 6 being marked done; it is reconciled to six completed stories.
+Added Stories 6.2 — Full Menu from Workbook and 6.3 — Preview Comparison and Frontend Alignment after Story 6.1 and before Story 7. Existing story statuses and implementation notes were preserved.
 
 Story 1 acceptance criteria and applicable test/lint/type-check/coverage checks passed on `story-1-test-infrastructure` and were merged to local `dev`. No push was authorized. Build and browser checks were not applicable before the application shell existed.
 
@@ -61,4 +73,6 @@ Story 6 Staff Order Management is complete on `story-6-staff-order-management`, 
 
 ## Cross-Check
 
-All eight approved stories appear once with their current statuses. The checkpoint follows Story 6 and gates Story 6.1; the rolling status reflects the tracker. Story 6.1 and Story 7 remain todo.
+All ten approved stories appear once with their current statuses. Checkpoint 1 follows Story 6; Story 7 remains `todo` and follows Stories 6.1–6.3.
+
+Story 6.1 was implemented and verified on `story-6.1-customer-ui-design-refinement`. Desktop and mobile Chromium screenshots were compared with the preview for home, story, and menu; unavailable reference photography was replaced with other approved stock imagery. Checks passed: 48 unit/component tests, 39 pgTAP tests, scheduled capacity, abuse/shared-IP, Edge submission and retry, 5 Playwright tests, local customer and staff browser flows, coverage, lint, typecheck, build/client-asset scan, and local database lint. No merge, commit, or push was authorized for this story.
