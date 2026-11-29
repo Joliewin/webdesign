@@ -116,7 +116,7 @@ async function main() {
     const checkDiagnostics = watchBrowserDiagnostics(page, [email, password, customerName, config.SERVICE_ROLE_KEY]);
     await page.goto('http://127.0.0.1:5178', { waitUntil: 'domcontentloaded' });
     await page.getByRole('button', { name: 'Staff' }).click();
-    await page.getByLabel('Email').fill(email);
+    await page.getByLabel('Email', { exact: true }).fill(email);
     await page.getByLabel('Password').fill(password);
     await page.getByRole('button', { name: 'Sign in' }).click();
     await expect(page.getByRole('heading', { name: `Order ${createdOrder.confirmationNumber}` }))

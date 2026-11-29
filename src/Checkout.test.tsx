@@ -64,7 +64,7 @@ describe('pickup cart and checkout', () => {
     const user = userEvent.setup();
     await openMenu(user);
     await user.click(screen.getByRole('radio', { name: 'Mild' }));
-    await user.click(screen.getByRole('button', { name: 'Add to order' }));
+    await user.click(screen.getByRole('button', { name: /^Add \+/ }));
     await user.type(screen.getByRole('textbox', { name: /Name/ }), 'Synthetic draft');
     await user.type(screen.getByRole('searchbox'), 'not-found');
     expect(screen.getByText('No dishes or categories found. Try another search.')).toBeInTheDocument();
@@ -89,7 +89,7 @@ describe('pickup cart and checkout', () => {
 
     await user.click(screen.getByRole('radio', { name: 'Mild' }));
     await user.click(screen.getByRole('checkbox', { name: /Add tofu/ }));
-    await user.click(screen.getByRole('button', { name: 'Add to order' }));
+    await user.click(screen.getByRole('button', { name: /^Add \+/ }));
     await user.click(screen.getByRole('button', { name: 'Increase quantity for Test Noodle Bowl' }));
     expect(screen.getAllByText('$29.00')).toHaveLength(2);
 
@@ -114,7 +114,7 @@ describe('pickup cart and checkout', () => {
     submitOrder.mockRejectedValue(new Error('Order submission is temporarily unavailable.'));
     const user = userEvent.setup();
     await openMenu(user);
-    await user.click(screen.getByRole('button', { name: 'Add to order' }));
+    await user.click(screen.getByRole('button', { name: /^Add \+/ }));
     await user.type(screen.getByRole('textbox', { name: /Name/ }), 'Test Customer');
     await user.type(screen.getByRole('textbox', { name: /Phone/ }), '5550100020');
     await user.click(screen.getByRole('button', { name: 'Submit pickup order' }));
@@ -128,7 +128,7 @@ describe('pickup cart and checkout', () => {
   it('allows removing a cart line before checkout', async () => {
     const user = userEvent.setup();
     await openMenu(user);
-    await user.click(screen.getByRole('button', { name: 'Add to order' }));
+    await user.click(screen.getByRole('button', { name: /^Add \+/ }));
     expect(screen.getByRole('spinbutton', { name: 'Quantity for Test Noodle Bowl' }))
       .toHaveValue(1);
     await user.click(screen.getByRole('button', { name: 'Remove' }));
@@ -141,7 +141,7 @@ describe('pickup cart and checkout', () => {
     await openMenu(user);
     await user.click(screen.getByRole('checkbox', { name: /Add tofu/ }));
     await user.click(screen.getByRole('checkbox', { name: /Add tofu/ }));
-    await user.click(screen.getByRole('button', { name: 'Add to order' }));
+    await user.click(screen.getByRole('button', { name: /^Add \+/ }));
     await user.click(screen.getByRole('button', { name: 'Increase quantity for Test Noodle Bowl' }));
     await user.click(screen.getByRole('button', { name: 'Decrease quantity for Test Noodle Bowl' }));
     await user.type(screen.getByRole('textbox', { name: /Name/ }), 'Customer');

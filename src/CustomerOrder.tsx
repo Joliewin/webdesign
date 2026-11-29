@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import type { MenuEntry } from './integrations/supabase/menu';
 import {
   lineUnitPrice,
@@ -7,9 +7,11 @@ import {
   type OrderConfirmation,
 } from './integrations/supabase/orders';
 import { localTimeInZone } from './pickup-time';
+import { formatPrice } from './menu-price';
 
 interface CustomerOrderProps {
   items: MenuEntry[];
+  isVisible: boolean;
 }
 
 function createKey() {
@@ -19,19 +21,25 @@ function createKey() {
   return globalThis.crypto.randomUUID();
 }
 
-function formatPrice(cents: number) {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-  }).format(cents / 100);
-}
-
-export default function CustomerOrder({ items }: CustomerOrderProps) {
+export default function CustomerOrder({ items, isVisible }: CustomerOrderProps) {
   const [search, setSearch] = useState('');
-  const categories = useMemo(
-    () => [...new Set(items.map((item) => item.category_name))],
-    [items],
-  );
+  const [selectedCategory, setSelectedCategory] = useState('');
+  const searchInput = useRef<HTMLInputElement>(null);
+  const sidebar = useRef<HTMLElement>(null);
+  const menuGroups = useMemo(() => {
+    const groups = new Map<string, { id: string; name: string; dishes: MenuEntry[] }>();
+    for (const item of items) {
+      const group = groups.get(item.category_name);
+      if (group) {
+        group.dishes.push(item);
+      } else {
+        groups.set(item.category_name, {
+          id: `menu-group-${item.id}`, name: item.category_name, dishes: [item],
+        });
+      }
+    }
+    return [...groups.values()];
+  }, [items]);
   const filteredItems = useMemo(() => {
     const query = search.trim().toLocaleLowerCase();
     if (!query) return items;
@@ -40,9 +48,15 @@ export default function CustomerOrder({ items }: CustomerOrderProps) {
         .toLocaleLowerCase().includes(query),
     );
   }, [items, search]);
-  const visibleCategories = categories.filter((category) =>
-    filteredItems.some((item) => item.category_name === category),
-  );
+  const visibleGroups = useMemo(() => {
+    if (filteredItems === items) return menuGroups;
+    const matchingItems = new Set(filteredItems);
+    return menuGroups.map((group) => ({
+      ...group, dishes: group.dishes.filter((item) => matchingItems.has(item)),
+    })).filter(({ dishes }) => dishes.length);
+  }, [filteredItems, items, menuGroups]);
+  const activeCategory = visibleGroups.find(({ id }) => id === selectedCategory)?.id ??
+    visibleGroups[0]?.id ?? '';
   const [cart, setCart] = useState<CartLine[]>([]);
   const [selectedOptions, setSelectedOptions] = useState<Record<string, string[]>>({});
   const [customer, setCustomer] = useState({ name: '', phone: '', email: '', notes: '' });
@@ -54,6 +68,29 @@ export default function CustomerOrder({ items }: CustomerOrderProps) {
   >('idle');
   const [errorMessage, setErrorMessage] = useState('');
   const [confirmation, setConfirmation] = useState<OrderConfirmation | null>(null);
+  const confirmationHeading = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (!confirmation || !confirmationHeading.current?.getClientRects().length) return;
+    confirmationHeading.current.focus({ preventScroll: true });
+    confirmationHeading.current.scrollIntoView?.({ block: 'nearest' });
+  }, [confirmation]);
+
+  useEffect(() => {
+    if (!isVisible || confirmation || !visibleGroups.length) return;
+    const updateActiveCategory = () => {
+      const mobile = window.matchMedia('(max-width: 700px)').matches;
+      const threshold = mobile ? (sidebar.current?.getBoundingClientRect().bottom ?? 158) + 12 : 100;
+      let activeId = visibleGroups[0].id;
+      for (const { id } of visibleGroups) {
+        const group = document.getElementById(id);
+        if (group && group.getBoundingClientRect().top <= threshold) activeId = id;
+      }
+      setSelectedCategory(activeId);
+    };
+    window.addEventListener('scroll', updateActiveCategory, { passive: true });
+    return () => window.removeEventListener('scroll', updateActiveCategory);
+  }, [confirmation, isVisible, visibleGroups]);
 
   const updateCustomer = (field: keyof typeof customer, value: string) => {
     setCustomer((current) => ({ ...current, [field]: value }));
@@ -170,59 +207,87 @@ export default function CustomerOrder({ items }: CustomerOrderProps) {
 
   if (confirmation) {
     return (
-      <section aria-labelledby="order-confirmation-heading" className="order-confirmation" role="status">
-        <p className="hero__overline">Pickup order received</p>
-        <h2 id="order-confirmation-heading">Thank you.</h2>
-        <p>Your order is recorded. Show this confirmation number when you arrive:</p>
-        <p className="confirmation-number">{confirmation.confirmationNumber}</p>
-        <button className="text-action" onClick={startAnotherOrder} type="button">
-          Start another order
-        </button>
-      </section>
+      <div className="order-builder">
+        <section aria-labelledby="order-confirmation-heading" className="order-confirmation" role="status">
+          <p className="hero__overline">Pickup order received</p>
+          <h2 id="order-confirmation-heading" ref={confirmationHeading} tabIndex={-1}>Thank you.</h2>
+          <p>Your order is recorded. Show this confirmation number when you arrive:</p>
+          <p className="confirmation-number">{confirmation.confirmationNumber}</p>
+          <button className="text-action" onClick={startAnotherOrder} type="button">
+            Start another order
+          </button>
+        </section>
+      </div>
     );
   }
 
   return (
     <div className="order-builder">
       <div className="menu-catalog">
-      <aside className="menu-sidebar" aria-label="Find a dish">
+      <aside className="menu-sidebar" aria-label="Find a dish" ref={sidebar}>
       <div className="menu-tools">
-        <label className="menu-search-label" htmlFor="menu-search">Search the menu</label>
-        <input
-          autoComplete="off"
-          className="menu-search"
-          id="menu-search"
-          onChange={(event) => setSearch(event.currentTarget.value)}
-          placeholder="Search dishes or categories"
-          type="search"
-          value={search}
-        />
-        <label className="menu-mobile-category-label" htmlFor="menu-category-select">Browse a category</label>
-        <select
-          className="menu-mobile-category"
-          defaultValue=""
-          id="menu-category-select"
-          onChange={(event) => {
-            if (event.currentTarget.value) {
-              document.getElementById(event.currentTarget.value)?.scrollIntoView();
-            }
-          }}
-        >
-          <option value="">All categories</option>
-          {visibleCategories.map((category) => (
-            <option key={category} value={`${categoryId(category)}-${filteredItems.find((item) => item.category_name === category)?.id}`}>
-              {category}
-            </option>
-          ))}
-        </select>
+        <div className="menu-search-field">
+          <label className="menu-search-label" htmlFor="menu-search">Search the menu</label>
+          <div className="menu-search-wrap">
+            <input
+              autoComplete="off"
+              className="menu-search"
+              id="menu-search"
+              onChange={(event) => setSearch(event.currentTarget.value)}
+              placeholder="Search dishes or categories"
+              ref={searchInput}
+              type="search"
+              value={search}
+            />
+            {search && (
+              <button
+                aria-label="Clear menu search"
+                className="menu-search-clear"
+                onClick={() => {
+                  setSearch('');
+                  searchInput.current?.focus();
+                }}
+                type="button"
+              >
+                Clear
+              </button>
+            )}
+          </div>
+        </div>
+        <div className="menu-mobile-category-field">
+          <label className="menu-mobile-category-label" htmlFor="menu-category-select">Browse a category</label>
+          <select
+            className="menu-mobile-category"
+            disabled={!visibleGroups.length}
+            id="menu-category-select"
+            onChange={(event) => {
+              const id = event.currentTarget.value;
+              setSelectedCategory(id);
+              document.getElementById(id)?.scrollIntoView?.({ behavior: 'instant' });
+            }}
+            value={activeCategory}
+          >
+            {!visibleGroups.length && <option value="">No matching categories</option>}
+            {visibleGroups.map(({ id, name }) => (
+              <option key={id} value={id}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
       <nav aria-label="Menu categories" className="menu-categories">
-        {visibleCategories.map((category) => (
+        {visibleGroups.map(({ id, name }) => (
           <a
-            href={`#${categoryId(category)}-${filteredItems.find((item) => item.category_name === category)?.id}`}
-            key={category}
+            aria-current={activeCategory === id ? 'location' : undefined}
+            href={`#${id}`}
+            key={id}
+            onClick={() => {
+              setSelectedCategory(id);
+              document.getElementById(id)?.focus({ preventScroll: true });
+            }}
           >
-            {category}
+            {name}
           </a>
         ))}
       </nav>
@@ -234,16 +299,29 @@ export default function CustomerOrder({ items }: CustomerOrderProps) {
       {filteredItems.length === 0 && (
         <p className="menu-state" role="status">No dishes or categories found. Try another search.</p>
       )}
-      {filteredItems.map((item) => (
+       {visibleGroups.map(({ id, name, dishes }) => (
+         <section aria-labelledby={`${id}-heading`} className="menu-group" id={id} key={id} tabIndex={-1}>
+           <h2 className="menu-group__heading" id={`${id}-heading`}>{name}</h2>
+           <div className="menu-group__items">
+       {dishes.map((item) => (
         <section
           aria-labelledby={`${categoryId(item.category_name)}-${item.id}-heading`}
           className="menu-category"
           id={`${categoryId(item.category_name)}-${item.id}`}
           key={item.id}
         >
-          <div className="menu-item__heading">
-            <h2 id={`${categoryId(item.category_name)}-${item.id}-heading`}>{item.name}</h2>
-            <span>{formatPrice(item.price_cents)}</span>
+           <div className="menu-item__heading menu-dish__heading">
+             <h3 id={`${categoryId(item.category_name)}-${item.id}-heading`}>{item.name}</h3>
+             <button
+               aria-label={`Add +: ${item.name}`}
+               className="add-to-order"
+               disabled={isSubmitting}
+               onClick={() => addToCart(item)}
+               type="button"
+             >
+               Add +
+             </button>
+             <span>{formatPrice(item.price_cents)}</span>
           </div>
           {item.description && <p className="menu-item__description">{item.description}</p>}
           <div className="option-picker">
@@ -280,21 +358,16 @@ export default function CustomerOrder({ items }: CustomerOrderProps) {
               );
             })}
           </div>
-          <button
-            className="text-action add-to-order"
-            disabled={isSubmitting}
-            onClick={() => addToCart(item)}
-            type="button"
-          >
-            Add to order
-          </button>
         </section>
-      ))}
+       ))}
+           </div>
+         </section>
+       ))}
       </div>
       </div>
 
       <section aria-labelledby="cart-heading" className="cart-panel">
-        <h2 id="cart-heading">Your order</h2>
+        <h2 id="cart-heading" tabIndex={-1}>Your order</h2>
         {cart.length === 0 ? (
           <p className="menu-state">Your order is empty. Add a dish to get started.</p>
         ) : (

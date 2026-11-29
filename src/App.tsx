@@ -2,10 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 import type { MenuEntry } from './integrations/supabase/menu';
 import { readActiveMenu } from './integrations/supabase/menu';
 import CustomerOrder from './CustomerOrder';
+import MenuHighlights from './MenuHighlights';
 import StaffOrders from './StaffOrders';
 
 const views = ['Home', 'Menu', 'Our Story'] as const;
 type View = (typeof views)[number] | 'Staff';
+
+function focusSection(id: string) {
+  const section = document.getElementById(id);
+  section?.focus({ preventScroll: true });
+  section?.scrollIntoView?.({ block: 'start' });
+}
 
 function App() {
   const [activeView, setActiveView] = useState<View>('Home');
@@ -15,18 +22,34 @@ function App() {
   >({ status: 'loading' });
   const [menuRequest, setMenuRequest] = useState(0);
   const [mobileNavigationOpen, setMobileNavigationOpen] = useState(false);
+  const [headerScrolled, setHeaderScrolled] = useState(false);
+  const locationNavigationRequested = useRef(false);
   const previousView = useRef(activeView);
+  const menuReadComplete = useRef(false);
 
   useEffect(() => {
+    const updateHeader = () => setHeaderScrolled(window.scrollY > 20);
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    return () => window.removeEventListener('scroll', updateHeader);
+  }, []);
+
+  useEffect(() => {
+    if (activeView === 'Home' && locationNavigationRequested.current) {
+      locationNavigationRequested.current = false;
+      previousView.current = activeView;
+      focusSection('locations');
+      return;
+    }
     if (previousView.current === activeView) return;
     previousView.current = activeView;
     const main = document.getElementById('main-content');
     main?.focus({ preventScroll: true });
     main?.scrollIntoView?.({ block: 'start', behavior: 'instant' });
-  }, [activeView]);
+  }, [activeView, mobileNavigationOpen]);
 
   useEffect(() => {
-    if (activeView !== 'Menu') return;
+    if (activeView !== 'Menu' && (activeView !== 'Home' || menuReadComplete.current)) return;
 
     const controller = new AbortController();
     void readActiveMenu(
@@ -38,11 +61,15 @@ function App() {
     ).then(
       (items) => {
         if (!controller.signal.aborted) {
+          menuReadComplete.current = true;
           setMenuState(items.length ? { status: 'ready', items } : { status: 'empty' });
         }
       },
       () => {
-        if (!controller.signal.aborted) setMenuState({ status: 'error' });
+        if (!controller.signal.aborted) {
+          menuReadComplete.current = true;
+          setMenuState({ status: 'error' });
+        }
       },
     );
 
@@ -54,6 +81,24 @@ function App() {
     (item) => item.name.startsWith('[TEST ONLY]') ||
       item.category_name.startsWith('[SYNTHETIC TEST DATA'),
   );
+  const openOrder = () => {
+    if (activeView !== 'Menu') {
+      setActiveView('Menu');
+      return;
+    }
+    const target = document.getElementById('cart-heading') ??
+      document.getElementById('order-confirmation-heading');
+    focusSection(target?.id ?? 'menu-page-title');
+  };
+  const navigateToLocation = () => {
+    setMobileNavigationOpen(false);
+    if (activeView === 'Home' && !mobileNavigationOpen) {
+      focusSection('locations');
+      return;
+    }
+    locationNavigationRequested.current = true;
+    setActiveView('Home');
+  };
 
   return (
     <>
@@ -61,7 +106,7 @@ function App() {
         Skip to content
       </a>
       <div className="site-shell">
-        <header className="site-header">
+        <header className={`site-header${activeView === 'Staff' ? ' site-header--light-page' : ''}${headerScrolled || mobileNavigationOpen ? ' is-solid' : ''}`}>
           <a
             aria-label="Yunnan Tasty Garden home"
             className="wordmark"
@@ -110,6 +155,13 @@ function App() {
                 {view}
               </button>
             ))}
+            <button
+              className="navigation-link"
+              onClick={navigateToLocation}
+              type="button"
+            >
+              Visit Us
+            </button>
             <button className="primary-action navigation-cta" onClick={() => {
               setActiveView('Menu');
               setMobileNavigationOpen(false);
@@ -130,33 +182,45 @@ function App() {
                   <div className="hero-actions">
                     <button className="primary-action" onClick={() => {
                       setActiveView('Menu');
-                    }} type="button">Full menu <span aria-hidden="true">↗</span></button>
-                    <button className="secondary-action" onClick={() => setActiveView('Our Story')} type="button">
-                      Our story
+                    }} type="button">Full Menu <span aria-hidden="true">↗</span></button>
+                    <button className="secondary-action" onClick={() => focusSection('favorites')} type="button">
+                      Your Favorites
+                    </button>
+                    <button className="secondary-action" onClick={navigateToLocation} type="button">
+                      Find Our Location
+                    </button>
+                    <button className="primary-action" onClick={() => {
+                      setActiveView('Menu');
+                    }} type="button">
+                      Order Now
                     </button>
                   </div>
                   <p className="hero-note">Pickup ordering · no online payment</p>
                 </div>
                 <div aria-label="Illustrative stock food photography; not a verified restaurant dish" className="photo-panel home-hero__photo" role="img" />
               </section>
-              <section aria-labelledby="discovery-title" className="discovery-section">
-                <div className="discovery-copy">
-                  <p className="hero__overline">Around the table</p>
-                  <h2 id="discovery-title">Find something to look forward to.</h2>
-                  <p>Browse current menu items and their available options. Menu information is supplied by the restaurant.</p>
-                  <button className="text-action" onClick={() => {
-                    setActiveView('Menu');
-                  }} type="button">Explore the full menu <span aria-hidden="true">↗</span></button>
+              <MenuHighlights items={activeMenu} onViewMenu={() => setActiveView('Menu')} status={menuState.status} />
+              <section aria-labelledby="visit-title" className="visit-section" id="locations" tabIndex={-1}>
+                <div className="photo-panel visit-photo">
+                  <h2 id="visit-title">Visit Us</h2>
                 </div>
-                <div aria-hidden="true" className="discovery-art"><span>雲</span></div>
-              </section>
-              <section aria-labelledby="visit-title" className="visit-section">
-                <div aria-label="Illustrative stock dining-room photography; not a verified restaurant location" className="photo-panel visit-photo" role="img" />
                 <div className="visit-copy">
-                  <p className="hero__overline">Plan a visit</p>
-                  <h2 id="visit-title">A place at our table.</h2>
-                  <p>Location and business details will be shared here after restaurant verification.</p>
-                  <button className="text-action" onClick={() => setActiveView('Our Story')} type="button">Get to know us</button>
+                  <h3 className="hero__overline">Location</h3>
+                  <address>5115 Spring Mountain Road, Ste 103–105<br />Las Vegas, NV 89146</address>
+                  <h3 className="hero__overline">Opening hours</h3>
+                  <p>Daily · 11:00 a.m.–9:30 p.m. local time<br />
+                    <a href="tel:+17028264888">(702) 826-4888</a>
+                  </p>
+                  <a
+                    aria-label="Get directions (opens in a new tab)"
+                    className="primary-action"
+                    href="https://www.google.com/maps/dir/?api=1&destination=5115+Spring+Mountain+Road+Ste+103-105%2C+Las+Vegas%2C+NV+89146"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    Get directions <span aria-hidden="true">↗</span>
+                  </a>
+                  <small>Address, phone, and hours are from third-party listings. Confirm details and holiday hours with the restaurant.</small>
                 </div>
               </section>
             </>
@@ -195,7 +259,7 @@ function App() {
           <section aria-labelledby="menu-page-title" className="menu-page" hidden={activeView !== 'Menu'}>
               <header className="menu-intro">
                 <p className="hero__overline">Made for sharing and savoring</p>
-                <h1 id="menu-page-title">The menu</h1>
+                <h1 id="menu-page-title" tabIndex={-1}>The menu</h1>
                 <p>Explore current dishes and choose from the options available for each item.</p>
               </header>
               {isSyntheticMenu && (
@@ -217,7 +281,9 @@ function App() {
               {menuState.status === 'empty' && (
                 <p className="menu-state" role="status">No menu items are available right now.</p>
               )}
-              {menuState.status === 'ready' && <CustomerOrder items={activeMenu} />}
+               {menuState.status === 'ready' && (
+                 <CustomerOrder isVisible={activeView === 'Menu'} items={activeMenu} />
+               )}
           </section>
           {activeView === 'Staff' && (
             <section aria-label="Private staff area" className="staff-page">
@@ -226,6 +292,17 @@ function App() {
             </section>
           )}
         </main>
+
+        {activeView !== 'Staff' && (
+          <div className="floating-customer-actions" role="group" aria-label="Customer actions">
+            <button aria-disabled="true" className="primary-action ai-action" type="button">
+              AI Decide <span aria-hidden="true">✦</span>
+            </button>
+            <button className="primary-action" onClick={openOrder} type="button">
+              Order Now <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        )}
 
         <footer className="site-footer">
           <div>
