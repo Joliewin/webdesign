@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useMemo, useState, type FormEvent } from 'react';
 import type { MenuEntry } from './integrations/supabase/menu';
 import {
   lineUnitPrice,
@@ -27,6 +27,22 @@ function formatPrice(cents: number) {
 }
 
 export default function CustomerOrder({ items }: CustomerOrderProps) {
+  const [search, setSearch] = useState('');
+  const categories = useMemo(
+    () => [...new Set(items.map((item) => item.category_name))],
+    [items],
+  );
+  const filteredItems = useMemo(() => {
+    const query = search.trim().toLocaleLowerCase();
+    if (!query) return items;
+    return items.filter((item) =>
+      `${item.name} ${item.description ?? ''} ${item.category_name}`
+        .toLocaleLowerCase().includes(query),
+    );
+  }, [items, search]);
+  const visibleCategories = categories.filter((category) =>
+    filteredItems.some((item) => item.category_name === category),
+  );
   const [cart, setCart] = useState<CartLine[]>([]);
   const [selectedOptions, setSelectedOptions] = useState<Record<string, string[]>>({});
   const [customer, setCustomer] = useState({ name: '', phone: '', email: '', notes: '' });
@@ -168,17 +184,57 @@ export default function CustomerOrder({ items }: CustomerOrderProps) {
 
   return (
     <div className="order-builder">
+      <div className="menu-catalog">
+      <aside className="menu-sidebar" aria-label="Find a dish">
+      <div className="menu-tools">
+        <label className="menu-search-label" htmlFor="menu-search">Search the menu</label>
+        <input
+          autoComplete="off"
+          className="menu-search"
+          id="menu-search"
+          onChange={(event) => setSearch(event.currentTarget.value)}
+          placeholder="Search dishes or categories"
+          type="search"
+          value={search}
+        />
+        <label className="menu-mobile-category-label" htmlFor="menu-category-select">Browse a category</label>
+        <select
+          className="menu-mobile-category"
+          defaultValue=""
+          id="menu-category-select"
+          onChange={(event) => {
+            if (event.currentTarget.value) {
+              document.getElementById(event.currentTarget.value)?.scrollIntoView();
+            }
+          }}
+        >
+          <option value="">All categories</option>
+          {visibleCategories.map((category) => (
+            <option key={category} value={`${categoryId(category)}-${filteredItems.find((item) => item.category_name === category)?.id}`}>
+              {category}
+            </option>
+          ))}
+        </select>
+      </div>
       <nav aria-label="Menu categories" className="menu-categories">
-        {[...new Set(items.map((item) => item.category_name))].map((category) => (
+        {visibleCategories.map((category) => (
           <a
-            href={`#${categoryId(category)}-${items.find((item) => item.category_name === category)?.id}`}
+            href={`#${categoryId(category)}-${filteredItems.find((item) => item.category_name === category)?.id}`}
             key={category}
           >
             {category}
           </a>
         ))}
       </nav>
-      {items.map((item) => (
+      </aside>
+      <div className="menu-dishes">
+      <p aria-live="polite" className="menu-results-status" role="status">
+        {search ? `${filteredItems.length} ${filteredItems.length === 1 ? 'item' : 'items'} found` : `${items.length} menu items`}
+      </p>
+      {filteredItems.length === 0 && (
+        <p className="menu-state" role="status">No dishes or categories found. Try another search.</p>
+      )}
+      {filteredItems.map((item) => (
         <section
           aria-labelledby={`${categoryId(item.category_name)}-${item.id}-heading`}
           className="menu-category"
@@ -234,6 +290,8 @@ export default function CustomerOrder({ items }: CustomerOrderProps) {
           </button>
         </section>
       ))}
+      </div>
+      </div>
 
       <section aria-labelledby="cart-heading" className="cart-panel">
         <h2 id="cart-heading">Your order</h2>
@@ -302,7 +360,7 @@ export default function CustomerOrder({ items }: CustomerOrderProps) {
         <form className="checkout-form" onSubmit={submit}>
           <h3>Pickup details</h3>
           <label>
-            Name <span aria-hidden="true">*</span>
+            <span>Name <span aria-hidden="true">*</span></span>
             <input
               autoComplete="name"
               maxLength={100}
@@ -313,7 +371,7 @@ export default function CustomerOrder({ items }: CustomerOrderProps) {
             />
           </label>
           <label>
-            Phone <span aria-hidden="true">*</span>
+            <span>Phone <span aria-hidden="true">*</span></span>
             <input
               autoComplete="tel"
               maxLength={32}

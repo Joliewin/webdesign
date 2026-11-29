@@ -114,7 +114,7 @@ async function main() {
     browser = await chromium.launch({ headless: true });
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
     const checkDiagnostics = watchBrowserDiagnostics(page, [email, password, customerName, config.SERVICE_ROLE_KEY]);
-    await page.goto('http://127.0.0.1:5178');
+    await page.goto('http://127.0.0.1:5178', { waitUntil: 'domcontentloaded' });
     await page.getByRole('button', { name: 'Staff' }).click();
     await page.getByLabel('Email').fill(email);
     await page.getByLabel('Password').fill(password);
@@ -138,7 +138,7 @@ async function main() {
       name: `Status for order ${createdOrder.confirmationNumber}`,
     }).selectOption('preparing');
     await testOrder.getByRole('button', { name: 'Save status' }).click();
-    await page.reload();
+    await page.reload({ waitUntil: 'domcontentloaded' });
     await page.getByRole('button', { name: 'Staff' }).click();
     await expect(page.getByRole('combobox', {
       name: `Status for order ${createdOrder.confirmationNumber}`,

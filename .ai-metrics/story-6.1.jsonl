@@ -1,0 +1,5 @@
+{"event":"start","ts":"2026-11-29T01:10:21Z","story":"6.1","est_human_hours":16.0,"estimate_rationale":"Independent estimate recorded in design/AI_METRICS.md before UI authoring: substantial home/story/menu composition, shared navigation/footer, responsive/accessibility refinement and component/integration/browser regressions; excludes design/review."}
+{"event":"pause","ts":"2026-11-29T01:11:05Z","story":"6.1","reason":"Waiting for owner decision on whether preview Unsplash imagery may be used for the photo-led customer UI"}
+{"event":"resume","ts":"2026-11-29T01:11:27Z","story":"6.1"}
+{"event":"gap","ts":null,"story":"6.1","reason":"A later tool interruption and continuation did not have recorded pause/resume timestamps; total active time cannot be reconstructed."}
+{"event":"complete","ts":"2026-11-29T05:12:34Z","story":"6.1"}
