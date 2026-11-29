@@ -51,17 +51,17 @@ Add actual values after each story is complete. Before implementation starts, re
 | 6.1 | Customer UI Design Refinement | — | — | — | — | — | — | — | 16.0 | — | — | Independent estimate: substantial customer-facing home, story, menu presentation, shared navigation/footer, responsive interactions, and visual/accessibility refinement while preserving existing menu, checkout, and staff behavior; includes focused component/integration and browser verification, excludes design/review. A later interruption left an active-time gap; provider-reported usage unavailable. |
 | 6.2 | Full Menu from Workbook | — | — | — | — | — | — | — | 14.0 | 0.12 | 116.7 | Independent estimate: faithful import of 189 bilingual menu rows, categories, prices, and listed option labels into Supabase; mapping validation and representative plus ordering/database/browser regression coverage; excludes design/review. Option selection is optional with no hard cardinality rules per owner. Completed after 0.12 active hours. Provider-reported usage unavailable. |
 | 6.3 | Preview Comparison and Frontend Alignment | — | — | — | — | — | — | — | 18.0 | 0.4 | 45.0 | Independent estimate: desktop/mobile comparison and report, responsive home, favorites and location sections, floating ordering access, and regression checks; excludes design/review. Existing frontend and verification infrastructure reduced implementation effort. Provider-reported usage unavailable. |
-| 6.4 | Mobile Menu and Navigation Refinement | — | — | — | — | — | — | — | — | — | — | — |
+| 6.4 | Mobile Menu and Navigation Refinement | — | — | — | — | — | — | — | 6.0 | 0.3 | 20.0 | Independent estimate: mobile category layout and scrolling, accessible header disclosure, paired mobile actions, and component/browser tests and narrow-screen keyboard verification; excludes design and review. Reused existing category links, styles, and local test infrastructure. Provider-reported usage unavailable. |
 | 7 | Admin Menu Management | — | — | — | — | — | — | — | — | — | — | — |
 
 ## Rolling Summary
 
 Update after each completed story using recorded data. Overall leverage is total recorded human-estimate hours divided by total recorded AI active hours for the same completed stories, only when the required values are complete and the denominator is nonzero. Token totals by type and model must identify missing or partial usage; do not treat unavailable values as zero. Compare best/worst leverage only where valid values exist.
 
-- Stories completed: 9 / 11
-- Total `est_human_hours` for completed stories with known active time: 83.0
-- Total `ai_wall_hours` for those stories: 2.7
-- Overall leverage: 30.7
+- Stories completed: 10 / 11
+- Total `est_human_hours` for completed stories with known active time: 89.0
+- Total `ai_wall_hours` for those stories: 3.0
+- Overall leverage: 29.7
 - Token totals by type: not yet available
 - Usage by model: not yet available
 - Best story (highest leverage): Story 6.2 (116.7)
@@ -69,4 +69,4 @@ Update after each completed story using recorded data. Overall leverage is total
 
 ## Cross-Check and Gaps
 
-The eleven rows match the approved story numbers and titles. Stories 1–6 and 6.1–6.3 are complete; Stories 6.4 and 7 have not started. Stories 2 and 6.1 have active-time gaps, so their totals and leverage remain unavailable and they are excluded from numeric aggregates; totals include Stories 1, 3, 4, 5, 6, 6.2, and 6.3. Story 3's active elapsed time excludes its documented pause. Provider-reported token usage was unavailable. Raw logs are in `.ai-metrics/story-{1,2,3,4,5,6,6.1,6.2,6.3}.jsonl`; no usage is inferred.
+The eleven rows match the approved story numbers and titles. Stories 1–6 and 6.1–6.4 are complete; Story 7 has not started. Stories 2 and 6.1 have active-time gaps, so their totals and leverage remain unavailable and they are excluded from numeric aggregates; totals include Stories 1, 3, 4, 5, 6, 6.2, 6.3, and 6.4. Story 3's active elapsed time excludes its documented pause. Provider-reported token usage was unavailable. Raw logs are in `.ai-metrics/story-{1,2,3,4,5,6,6.1,6.2,6.3,6.4}.jsonl`; no usage is inferred.

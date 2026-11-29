@@ -26,8 +26,10 @@ function createKey() {
 export default function CustomerOrder({ items, isVisible, orderRequest = 0, onCartCountChange }: CustomerOrderProps) {
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
+  const [categoryNavigationOpen, setCategoryNavigationOpen] = useState(false);
   const searchInput = useRef<HTMLInputElement>(null);
   const sidebar = useRef<HTMLElement>(null);
+  const categoryToggle = useRef<HTMLButtonElement>(null);
   const categoryNavigation = useRef<HTMLElement>(null);
   const menuGroups = useMemo(() => {
     const groups = new Map<string, { id: string; name: string; dishes: MenuEntry[] }>();
@@ -127,6 +129,12 @@ export default function CustomerOrder({ items, isVisible, orderRequest = 0, onCa
     const navigation = categoryNavigation.current;
     const active = navigation?.querySelector<HTMLElement>('[aria-current="location"]');
     if (!isVisible || !navigation || !active || !navigation.getClientRects().length) return;
+    if (categoryNavigationOpen && navigation.getBoundingClientRect().bottom > window.innerHeight) {
+      window.scrollBy({
+        top: navigation.getBoundingClientRect().bottom - window.innerHeight,
+        behavior: 'instant',
+      });
+    }
     const containerBounds = navigation.getBoundingClientRect();
     const itemBounds = active.getBoundingClientRect();
     if (itemBounds.top < containerBounds.top) {
@@ -134,7 +142,7 @@ export default function CustomerOrder({ items, isVisible, orderRequest = 0, onCa
     } else if (itemBounds.bottom > containerBounds.bottom) {
       navigation.scrollTop += itemBounds.bottom - containerBounds.bottom;
     }
-  }, [activeCategory, isVisible, visibleGroups]);
+  }, [activeCategory, categoryNavigationOpen, isVisible, visibleGroups]);
 
   const updateCustomer = (field: keyof typeof customer, value: string) => {
     setCustomer((current) => ({ ...current, [field]: value }));
@@ -298,7 +306,20 @@ export default function CustomerOrder({ items, isVisible, orderRequest = 0, onCa
   return (
     <div className="order-builder">
       <div className="menu-catalog">
-      <aside className="menu-sidebar" aria-label="Find a dish" ref={sidebar}>
+      <aside
+        aria-label="Find a dish"
+        className={`menu-sidebar${categoryNavigationOpen ? ' menu-sidebar--categories-open' : ''}`}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setCategoryNavigationOpen(false);
+        }}
+        onKeyDown={(event) => {
+          if (categoryNavigationOpen && event.key === 'Escape') {
+            setCategoryNavigationOpen(false);
+            categoryToggle.current?.focus();
+          }
+        }}
+        ref={sidebar}
+      >
       <div className="menu-tools">
         <div className="menu-search-field">
           <label className="menu-search-label" htmlFor="menu-search">Search the menu</label>
@@ -308,6 +329,7 @@ export default function CustomerOrder({ items, isVisible, orderRequest = 0, onCa
               className="menu-search"
               id="menu-search"
               onChange={(event) => setSearch(event.currentTarget.value)}
+              onFocus={() => setCategoryNavigationOpen(false)}
               placeholder="Search dishes or categories"
               ref={searchInput}
               type="search"
@@ -329,37 +351,46 @@ export default function CustomerOrder({ items, isVisible, orderRequest = 0, onCa
           </div>
         </div>
         <div className="menu-mobile-category-field">
-          <label className="menu-mobile-category-label" htmlFor="menu-category-select">Browse a category</label>
-          <select
+          <span className="menu-mobile-category-label" id="menu-category-label">Browse a category</span>
+          <button
+            aria-controls="menu-category-navigation"
+            aria-expanded={categoryNavigationOpen}
+            aria-labelledby="menu-category-label menu-category-value"
             className="menu-mobile-category"
             disabled={!visibleGroups.length}
-            id="menu-category-select"
-            onChange={(event) => {
-              const id = event.currentTarget.value;
-              setSelectedCategory(id);
-              document.getElementById(id)?.scrollIntoView?.({ behavior: 'instant' });
+            onClick={(event) => {
+              event.currentTarget.focus({ preventScroll: true });
+              setCategoryNavigationOpen((open) => !open);
             }}
-            value={activeCategory}
+            ref={categoryToggle}
+            type="button"
           >
-            {!visibleGroups.length && <option value="">No matching categories</option>}
-            {visibleGroups.map(({ id, name }) => (
-              <option key={id} value={id}>
-                {name}
-              </option>
-            ))}
-          </select>
+            <span id="menu-category-value">
+              {visibleGroups.find(({ id }) => id === activeCategory)?.name ?? 'No matching categories'}
+            </span>
+          </button>
         </div>
       </div>
-      <nav aria-label="Menu categories" className="menu-categories" ref={categoryNavigation}>
+      <nav aria-label="Menu categories" className="menu-categories" id="menu-category-navigation" ref={categoryNavigation}>
         {visibleGroups.map(({ id, name }) => (
           <a
             aria-current={activeCategory === id ? 'location' : undefined}
             href={`#${id}`}
             key={id}
-            onClick={() => {
-              setSelectedCategory(id);
-              document.getElementById(id)?.focus({ preventScroll: true });
-            }}
+             onClick={(event) => {
+               const group = document.getElementById(id);
+               setSelectedCategory(id);
+               setCategoryNavigationOpen(false);
+               group?.focus({ preventScroll: true });
+               if (categoryNavigationOpen && group && sidebar.current && categoryToggle.current?.getClientRects().length) {
+                 event.preventDefault();
+                 const stickyTop = Number.parseFloat(getComputedStyle(sidebar.current).top);
+                 window.scrollBy({
+                   top: group.getBoundingClientRect().top - stickyTop - sidebar.current.offsetHeight,
+                   behavior: 'instant',
+                 });
+               }
+             }}
           >
             {name}
           </a>

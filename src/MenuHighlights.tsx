@@ -53,7 +53,7 @@ export default function MenuHighlights({ items, onViewMenu, status }: MenuHighli
               AI Decides <span aria-hidden="true">✦</span>
             </button>
             <button className="secondary-action favorites-menu-action" onClick={onViewMenu} type="button">
-              View Full Menu <span aria-hidden="true">↗</span>
+              View Full Menu <span aria-hidden="true" className="favorites-menu-action__arrow">↗</span>
             </button>
           </div>
         </div>
