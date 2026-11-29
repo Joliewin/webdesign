@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { MenuEntry } from './integrations/supabase/menu';
@@ -66,5 +66,41 @@ describe('customer menu', () => {
     await user.clear(search);
     expect(screen.getByText('2 menu items')).toBeInTheDocument();
   }, 15000);
+
+  it('discloses live category links, keeps category names inert, and restores focus on Escape', async () => {
+    const category = '<img src=x onerror=alert(1)>';
+    readMenu.mockResolvedValue([syntheticItem, {
+      ...syntheticItem, id: 'item-2', name: 'Another dish', category_name: category, options: [],
+    }]);
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Menu' }));
+
+    const toggle = await screen.findByRole('button', { name: /^Browse a category/ });
+    const categories = screen.getByRole('navigation', { name: 'Menu categories' });
+    expect(toggle).toHaveAttribute('aria-controls', categories.id);
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await user.tab();
+    expect(within(categories).getByRole('link', { name: syntheticItem.category_name })).toHaveFocus();
+    await user.keyboard('{Escape}');
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(toggle).toHaveFocus();
+
+    await user.keyboard('{Enter}');
+    await user.click(within(categories).getByRole('link', { name: category }));
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(toggle).toHaveAccessibleName(`Browse a category ${category}`);
+    expect(screen.getByRole('region', { name: category })).toHaveFocus();
+    expect(document.querySelector('img')).toBeNull();
+
+    await user.click(toggle);
+    const search = screen.getByRole('searchbox');
+    await user.click(search);
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await user.type(search, 'not-a-matching-category');
+    expect(toggle).toBeDisabled();
+    expect(toggle).toHaveAccessibleName('Browse a category No matching categories');
+  });
 
 });

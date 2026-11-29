@@ -26,6 +26,7 @@ function App() {
   const [orderRequest, setOrderRequest] = useState(0);
   const [cartCount, setCartCount] = useState(0);
   const [footerVisible, setFooterVisible] = useState(0);
+  const navigationToggle = useRef<HTMLButtonElement>(null);
   const locationNavigationRequested = useRef(false);
   const previousView = useRef(activeView);
   const menuReadComplete = useRef(false);
@@ -95,6 +96,7 @@ function App() {
 
   const activeMenu = menuState.status === 'ready' ? menuState.items : [];
   const openOrder = () => {
+    setMobileNavigationOpen(false);
     setActiveView('Menu');
     setOrderRequest((current) => current + 1);
   };
@@ -114,7 +116,18 @@ function App() {
         Skip to content
       </a>
       <div className="site-shell">
-        <header className={`site-header${activeView === 'Staff' ? ' site-header--light-page' : ''}${headerScrolled || mobileNavigationOpen ? ' is-solid' : ''}`}>
+        <header
+          className={`site-header${activeView === 'Staff' ? ' site-header--light-page' : ''}${headerScrolled || mobileNavigationOpen ? ' is-solid' : ''}`}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setMobileNavigationOpen(false);
+          }}
+          onKeyDown={(event) => {
+            if (mobileNavigationOpen && event.key === 'Escape') {
+              setMobileNavigationOpen(false);
+              navigationToggle.current?.focus();
+            }
+          }}
+        >
           <a
             aria-label="Yunnan Tasty Garden home"
             className="wordmark"
@@ -132,8 +145,11 @@ function App() {
             aria-expanded={mobileNavigationOpen}
             aria-label={mobileNavigationOpen ? 'Close navigation' : 'Open navigation'}
             className="navigation-toggle"
-            id="navigation-toggle"
-            onClick={() => setMobileNavigationOpen((open) => !open)}
+            onClick={(event) => {
+              event.currentTarget.focus({ preventScroll: true });
+              setMobileNavigationOpen((open) => !open);
+            }}
+            ref={navigationToggle}
             type="button"
           >
             <span /><span /><span />
@@ -142,12 +158,6 @@ function App() {
             aria-label="Main navigation"
             className={`main-navigation${mobileNavigationOpen ? ' is-open' : ''}`}
             id="main-navigation"
-            onKeyDown={(event) => {
-              if (event.key === 'Escape') {
-                setMobileNavigationOpen(false);
-                document.getElementById('navigation-toggle')?.focus();
-              }
-            }}
           >
             {views.map((view) => (
               <button
@@ -155,6 +165,7 @@ function App() {
                 className="navigation-link"
                 key={view}
                 onClick={() => {
+                  if (mobileNavigationOpen && view === activeView) navigationToggle.current?.focus();
                   setActiveView(view);
                   setMobileNavigationOpen(false);
                 }}

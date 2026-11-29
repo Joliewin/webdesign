@@ -90,11 +90,15 @@ try {
     expect(addButton.x + addButton.width).toBeLessThanOrEqual(price.x);
     await page.getByRole('searchbox').fill('');
     if (width === 390) {
-      await expect(page.getByLabel('Browse a category')).toBeVisible();
-      await expect(page.getByRole('navigation', { name: 'Menu categories' })).toBeHidden();
-      const categoryValue = await page.getByLabel('Browse a category').locator('option').nth(1).getAttribute('value');
-      await page.getByLabel('Browse a category').selectOption(categoryValue);
-      await expect(page.locator(`[id="${categoryValue}"]`)).toBeInViewport();
+      const toggle = page.getByRole('button', { name: /^Browse a category/ });
+      const categories = page.getByRole('navigation', { name: 'Menu categories' });
+      await expect(categories).toBeHidden();
+      await toggle.click();
+      const category = categories.getByRole('link').nth(1);
+      const categoryName = (await category.innerText()).trim();
+      await category.click();
+      await expect(categories).toBeHidden();
+      await expect(page.getByRole('region', { name: categoryName, exact: true })).toBeInViewport();
       await page.getByRole('searchbox').focus();
     }
     await expect.poll(() => page.evaluate(
