@@ -21,7 +21,7 @@ test('renders and navigates the shell without horizontal overflow on mobile', as
     await page.waitForLoadState('networkidle');
     await page.screenshot({ path: join(screenshotDirectory, `story-6.1-home-${viewport.width}.png`), fullPage: true });
     if (viewport.width < 700) await page.getByRole('button', { name: 'Open navigation' }).click();
-    await page.getByRole('button', { name: 'Our Story', exact: true }).click();
+    await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Our Story', exact: true }).click();
     await expect(page.getByRole('heading', { name: /One province/ })).toBeVisible();
     await page.waitForLoadState('networkidle');
     await page.screenshot({ path: join(screenshotDirectory, `story-6.1-story-${viewport.width}.png`), fullPage: true });
@@ -86,8 +86,8 @@ test('remains usable when illustrative photography is unavailable', async ({ pag
   await page.route('https://images.unsplash.com/**', (route) => route.abort());
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('heading', { name: /Come hungry/ })).toBeVisible();
-  await page.getByRole('button', { name: /Full menu/ }).click();
+  await page.getByRole('button', { name: 'Full Menu', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'The menu' })).toBeVisible();
-  await page.getByRole('button', { name: 'Our Story', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Our Story', exact: true }).click();
   await expect(page.getByRole('heading', { name: /One province/ })).toBeVisible();
 });

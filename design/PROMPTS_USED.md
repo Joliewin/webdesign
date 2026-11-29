@@ -23,6 +23,14 @@
   - [Prompt 6 Revision 2](#prompt-6-revision-2)
   - [Prompt 6 Revision 3](#prompt-6-revision-3)
   - [Prompt 6 Revision 4](#prompt-6-revision-4)
+  - [Prompt 6 Revision 5](#prompt-6-revision-5)
+  - [Prompt 6 Revision 6](#prompt-6-revision-6)
+  - [Prompt 6 Revision 7](#prompt-6-revision-7)
+  - [Prompt 6 Revision 8](#prompt-6-revision-8)
+  - [Prompt 6 Revision 9](#prompt-6-revision-9)
+  - [Prompt 6 Revision 10](#prompt-6-revision-10)
+  - [Prompt 6 Revision 11](#prompt-6-revision-11)
+  - [Prompt 6 Revision 12](#prompt-6-revision-12)
 - [Prompt 7: Critical path and waves](#prompt-7-critical-path-and-waves)
   - [Prompt 7 Original](#prompt-7-original)
   - [Prompt 7 Revision 1](#prompt-7-revision-1)
@@ -756,7 +764,7 @@ Update the Stories coverage cross-check to include Story 6.1 and preserve the de
 
 ### Prompt 6 Revision 4
 - Approval: approved
-- Current: yes
+- Current: no
 
 ```text
 Revise `design/STORIES.md` to add Story 6.2, **Full Menu from Workbook**, after Story 6.1, and Story 6.3, **Preview Comparison and Frontend Alignment**, after Story 6.2. Preserve existing stories, the walking-skeleton checkpoint, security requirements, deferred features, and the admin story.
@@ -766,6 +774,138 @@ Revise `design/STORIES.md` to add Story 6.2, **Full Menu from Workbook**, after 
 **Story 6.3:** Compare the current frontend with `design/preview/preview-yunnan.html`. Save a Markdown report in `design/preview/build/` that describes each difference and the steps needed to match it. Then update the frontend based on that report. Include the hero size and buttons, floating controls, Favorites, and Visit Us. Verify desktop and mobile behavior, accessibility, ordering and staff regressions, and security. Keep functional AI recommendations deferred and do not present preview sample dishes as verified menu data.
 
 For each story include **Title, Depends on, Enables, Builds, Acceptance Criteria, and S/M/L Complexity**. Reconcile reciprocal dependencies and Story 7’s position. This revision changes the story plan only; it does not implement either story or update downstream documents.
+```
+
+### Prompt 6 Revision 5
+- Approval: approved
+- Current: no
+
+```text
+Revise only Story 6.3 — Preview Comparison and Frontend Alignment in `design/STORIES.md`. Preserve its existing title, dependencies, enabling relationship, scope, and acceptance criteria; do not edit any other story or file.
+
+Add acceptance criteria for:
+
+1. Order confirmation alignment: After a successful order submission, the confirmation content is properly aligned in its intended layout, with no unintended leftward shift. Verify desktop and mobile.
+2. Menu navigation and menu styling: Refine the menu search/category navigation panel and the menu items themselves to match the corresponding layout and selection/active effects in `design/preview/preview-yunnan.html`. Keep navigation and selection usable and accessible across desktop and mobile, and preserve live workbook-backed menu data and ordering behavior.
+3. Persistent customer-page actions: Show the AI and Order Now buttons on every customer-facing page, regardless of which customer page is open. Keep them usable and accessible across desktop and mobile. Do not expose them as public navigation into private staff/admin areas. AI controls remain visual-only; do not add AI recommendations or other deferred functionality.
+4. Visit Us details: Read `docs/yunnan/yunnan_info.md` and add its opening hours, location, and phone number to the Visit Us section. Use the Visit Us section in `design/preview/preview-yunnan.html` as the layout reference. Use the information document as the source for these details; do not invent or substitute unverified values. If a requested detail is absent or ambiguous, leave it unresolved for owner clarification rather than guessing.
+5. Your Favorites section: Add a customer-facing Your Favorites section following the layout in `design/preview/preview-yunnan.html`. Include Let AI Decide and View Full Menu buttons. The latter navigates to the full menu; Let AI Decide remains visual-only and does not provide AI recommendations or introduce another deferred capability. Do not present preview sample dishes or other unverified details as live favorites.
+6. Header over the hero: Inspect `design/preview/preview-yunnan.html` and align the customer-page header behavior with its reference: at the top of the page, the header blends with the hero background as shown in the preview. Match the reference's appearance and any scroll-state transition, while keeping header text, controls, contrast, and keyboard focus accessible.
+
+Treat the supplied screenshots as evidence of the reported issues. Do not copy unverified preview content or introduce deferred features. Save the revised Story 6.3 for separate review; do not update downstream files or begin implementation.
+```
+
+### Prompt 6 Revision 6
+- Approval: approved
+- Current: no
+
+```text
+Further revise only Story 6.3 — Preview Comparison and Frontend Alignment in `design/STORIES.md`, preserving its title, dependencies, enabling relationship, scope, and all existing criteria except where the following clarifications change their wording:
+
+- Add a criterion that the Visit Us section's Get Directions link opens the map in a new browser tab.
+- Change all AI Decide button labels to AI Decides, including the button in Your Favorites. Keep AI controls visual-only; do not add AI recommendations or deferred functionality.
+- On the menu page, replace Add to order buttons with compact Add + buttons placed directly beside each item's text, between the item text and price. Preserve add-to-cart behavior and verify desktop and mobile.
+- Generalize the header criterion: at the top of every page with a header, blend the header into that page's hero or background as appropriate. Match the preview's appearance and scroll behavior while maintaining readable contrast and visible keyboard focus.
+
+Do not edit any other story or file, update downstream documents, or begin implementation. Preserve all other approved Story 6.3 criteria.
+```
+
+### Prompt 6 Revision 7
+- Approval: approved
+- Current: no
+
+```text
+Further revise only Story 6.3 — Preview Comparison and Frontend Alignment in `design/STORIES.md`, preserving its title, dependencies, enabling relationship, scope, and all existing criteria.
+
+Add acceptance criteria that:
+
+1. The four hero buttons remain a normal, usable size when the viewport narrows and are consistently sized relative to one another; verify responsive layouts.
+2. The broken Beef Fried Rice image in Your Favorites is replaced with a suitable image that loads reliably. Treat the image as illustrative unless verified as a photo of the restaurant's actual dish, and verify it displays correctly.
+3. The disclaimer text “Address, phone, and hours are from third-party listings. Confirm details and holiday hours with the restaurant.” is removed.
+4. The footer's layout and presentation match the footer in `design/preview/preview-yunnan.html`, including responsive behavior.
+
+Do not edit any other story or file, update downstream documents, or begin implementation. Preserve all other approved Story 6.3 criteria.
+```
+
+### Prompt 6 Revision 8
+- Approval: approved
+- Current: no
+
+```text
+Further revise only Story 6.3 — Preview Comparison and Frontend Alignment in `design/STORIES.md`, preserving its title, dependencies, enabling relationship, scope, and all existing criteria.
+
+Add acceptance criteria that:
+
+1. The menu search/navigation panel is widened to better match the proportions in `design/preview/preview-yunnan.html`, while remaining usable and responsive.
+2. Category names in the actual menu use the category-menu styling in `design/preview/preview-yunnan.html`, including relevant typography, spacing, and visual treatment.
+
+Do not edit any other story or file, update downstream documents, or begin implementation. Preserve all other approved Story 6.3 criteria.
+```
+
+### Prompt 6 Revision 9
+- Approval: approved
+- Current: no
+
+```text
+Further revise only Story 6.3 — Preview Comparison and Frontend Alignment in `design/STORIES.md`, preserving its title, dependencies, enabling relationship, scope, and all existing criteria.
+
+Add acceptance criteria that:
+
+1. Menu category navigation remains visible while scrolling and indicates the category currently in view, such as Rice Noodles; it remains usable on desktop and mobile.
+2. Selecting Add + adds the item to Your Order and provides clear, accessible confirmation of the addition.
+3. Your Order is presented in a modern, sleek popup dialog that retains the current design style, works responsively, supports keyboard accessibility, and respects reduced-motion preferences.
+
+Do not edit any other story or file, update downstream documents, or begin implementation. Preserve all other approved Story 6.3 criteria.
+```
+
+### Prompt 6 Revision 10
+- Approval: approved
+- Current: no
+
+```text
+Further revise only Story 6.3 — Preview Comparison and Frontend Alignment in `design/STORIES.md`, preserving its title, dependencies, enabling relationship, scope, and all existing criteria.
+
+Add acceptance criteria that:
+
+1. Adding an item animates it from its menu item toward the Order Now button instead of relying only on text feedback at the corner. Respect reduced-motion preferences and retain accessible confirmation.
+2. Order Now opens the order view like View Your Order; remove the separate View Your Order button. Show the current cart item count in a badge at the upper-right of Order Now, updating when items are added or removed.
+3. The Your Order popup header uses the website's existing color palette.
+4. Order items and controls are compact but readable and usable on desktop and mobile. A row may show an item name (for example, Szechuan Shredded Potato / 炝炒土豆丝), live price (for example, $14.99), selected-options summary or “No options selected,” quantity with +/− controls, and Remove action. Do not replace authoritative cart values with sample values.
+
+Do not edit any other story or file, update downstream documents, or begin implementation. Preserve all other approved Story 6.3 criteria.
+```
+
+### Prompt 6 Revision 11
+- Approval: approved
+- Current: no
+
+```text
+Further revise only Story 6.3 — Preview Comparison and Frontend Alignment in `design/STORIES.md`, preserving its title, dependencies, enabling relationship, scope, and all existing criteria.
+
+Add acceptance criteria that:
+
+1. The menu's Add + button styling and hover effect match `design/preview/options/preview_02_buttons.html`, while retaining accessible focus and responsive behavior.
+2. Adding the same item with the same options again increases its quantity in the existing Your Order row rather than creating a duplicate row. Items with different options remain separate.
+
+Do not edit any other story or file, update downstream documents, or begin implementation. Preserve all other approved Story 6.3 criteria.
+```
+
+### Prompt 6 Revision 12
+- Approval: approved
+- Current: yes
+
+```text
+Revise `design/STORIES.md` to add Story 6.4, **Mobile Menu and Navigation Refinement**, after Story 6.3 and before Story 7. Preserve the scope of all existing stories except for reciprocal dependency references needed for this insertion.
+
+Story 6.4 depends on Story 6.3 and enables Story 7. Update Story 6.3's Enables field to Story 6.4 and Story 7's Depends on field to include Story 6.4, preserving Story 7's other prerequisites.
+
+Define Story 6.4 acceptance criteria for:
+- On the menu page, opening the category dropdown on mobile keeps it fully within the viewport without overflowing either screen edge.
+- At the top of a page, opening the three-bar navigation displays Home, Menu, and Our Story as an overlay above existing hero/content, without stacking into the page or pushing the hero down.
+- On mobile, AI Decides and View Full Menu buttons have equal widths and appear next to each other; remove the arrow from View Full Menu.
+- Verify narrow mobile viewports, keyboard operation, accessible menu open/close behavior, and usability of the overlay and dropdown.
+
+Include Story 6.4 in the Stories table of contents and reconcile relevant coverage cross-checks. Assign an appropriate S/M/L complexity. Save the revised Stories document for separate review; do not update downstream files or begin implementation.
 ```
 
 ## Prompt 7: Critical path and waves

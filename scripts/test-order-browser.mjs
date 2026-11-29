@@ -72,12 +72,22 @@ try {
   const checkDiagnostics = watchBrowserDiagnostics(page, [marker, credentials.SERVICE_ROLE_KEY]);
   await page.goto(`http://${host}:${port}`, { waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: 'Menu', exact: true }).click();
-  await page.getByRole('button', { name: 'Add to order' }).first().waitFor();
+  await page.getByRole('button', { name: /^Add \+/ }).first().waitFor();
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 1000 });
     await expect(page.getByRole('searchbox', { name: 'Search the menu' })).toBeVisible();
     await page.getByRole('searchbox').fill('no-such-synthetic-dish');
     await expect(page.getByText('No dishes or categories found. Try another search.')).toBeVisible();
+    await page.getByRole('searchbox').fill('Rice / 米饭');
+    const workbookRice = page.getByRole('region', { name: 'Rice / 米饭', exact: true });
+    await expect(workbookRice).toContainText('$1.50');
+    const [name, addButton, price] = await Promise.all([
+      workbookRice.getByRole('heading').boundingBox(),
+      workbookRice.getByRole('button', { name: /^Add \+/ }).boundingBox(),
+      workbookRice.getByText('$1.50', { exact: true }).boundingBox(),
+    ]);
+    expect(name.x + name.width).toBeLessThanOrEqual(addButton.x);
+    expect(addButton.x + addButton.width).toBeLessThanOrEqual(price.x);
     await page.getByRole('searchbox').fill('');
     if (width === 390) {
       await expect(page.getByLabel('Browse a category')).toBeVisible();
@@ -97,13 +107,14 @@ try {
   }
   await page.getByRole('radio', { name: 'Synthetic mild option' }).check();
   await page.getByRole('checkbox', { name: /Synthetic test add-on/ }).check();
-  await page.getByRole('button', { name: 'Add to order' }).first().click();
+  await page.getByRole('button', { name: /^Add \+/ }).first().click();
+  await page.locator('#floating-order-action').click();
   await page.locator('input[autocomplete="name"]').fill(marker);
   await page.locator('input[autocomplete="tel"]').fill('5550100060');
+  await page.getByRole('button', { name: 'Close your order' }).click();
   await page.getByRole('button', { name: 'Open navigation' }).click();
-  await page.getByRole('button', { name: 'Our Story', exact: true }).click();
-  await page.getByRole('button', { name: 'Open navigation' }).click();
-  await page.getByRole('button', { name: 'Menu', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Our Story', exact: true }).click();
+  await page.locator('#floating-order-action').click();
   await expect(page.locator('input[autocomplete="name"]')).toHaveValue(marker);
   await expect(page.getByRole('spinbutton').first()).toHaveValue('1');
   const submitUrl = '**/functions/v1/submit-order';
@@ -126,6 +137,12 @@ try {
   await page.getByRole('button', { name: 'Submit pickup order' }).click();
   await expect(page.getByRole('heading', { name: 'Thank you.' })).toBeVisible();
   await expect(page.getByText(/^[A-F0-9]{12}$/)).toBeVisible();
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const confirmation = await page.getByRole('status', { name: 'Thank you.' }).boundingBox();
+    expect(confirmation.x).toBeGreaterThan(0);
+    expect(Math.abs(confirmation.x + confirmation.width / 2 - width / 2)).toBeLessThan(10);
+  }
   await checkDiagnostics();
   process.stdout.write('Browser simulated submission failure, retry, checkout, and confirmation passed.\n');
 } finally {

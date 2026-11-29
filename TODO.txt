@@ -1,4 +1,7 @@
 1. pdf menu
-2. add the menu to database
+2. add the menu to database 
 3. mobile view
 4. order rules
+5. add ID to menu database
+6. tax
+7. no spicy option available on Order now pop up window
