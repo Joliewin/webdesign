@@ -31,7 +31,7 @@ Story-by-story implementation status. Update this tracker as work progresses; ke
 
 | # | Title | Status |
 |---|---|---|
-| 6.2 | Full Menu from Workbook | todo |
+| 6.2 | Full Menu from Workbook | done |
 
 ### Preview Comparison and Frontend Alignment
 
