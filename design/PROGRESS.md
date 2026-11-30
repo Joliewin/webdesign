@@ -45,19 +45,33 @@ Story-by-story implementation status. Update this tracker as work progresses; ke
 |---|---|---|
 | 6.4 | Mobile Menu and Navigation Refinement | done |
 
+| — | **CHECKPOINT** — Checkpoint 2 After Story 6.4 | — |
+
+### Hero Order Now Navigation
+
+| # | Title | Status |
+|---|---|---|
+| 6.5 | Hero Order Now Navigation | todo |
+
+### Rules-Based AI Decides FAQ and Menu Helper
+
+| # | Title | Status |
+|---|---|---|
+| 6.6 | Rules-Based AI Decides FAQ and Menu Helper | todo |
+
 ### Admin Menu Management
 
 | # | Title | Status |
 |---|---|---|
 | 7 | Admin Menu Management | todo |
 
-Checkpoint 1 was approved by the developer on 2026-11-28. Story 6.4 follows Story 6.3 and is a prerequisite for Story 7.
+Checkpoint 1 was approved by the developer on 2026-11-28. Checkpoint 2 follows Story 6.4 and requires developer review before Story 6.5.
 
 ## Rolling Status
 
-- Stories complete: 10 / 11
-- Current phase: Story 6.4 complete on `story-6.4-mobile-menu-and-navigation-refinement`
-- Next story in plan: Story 7, after Story 6.4 is available on `dev`
+- Stories complete: 10 / 13
+- Current phase: Checkpoint 2 review after Story 6.4; Story 6.4 is merged to `dev`
+- Next story in plan: Story 6.5, after Checkpoint 2 review
 - Blocked stories: none
 - Last checkpoint approval: Checkpoint 1 approved by developer on 2026-11-28
 
@@ -65,7 +79,7 @@ Checkpoint 1 was approved by the developer on 2026-11-28. Story 6.4 follows Stor
 
 Added Stories 6.2 — Full Menu from Workbook and 6.3 — Preview Comparison and Frontend Alignment after Story 6.1 and before Story 7. Existing story statuses and implementation notes were preserved.
 
-Added Story 6.4 — Mobile Menu and Navigation Refinement after Story 6.3 and before Story 7 to refine narrow-screen category selection, navigation, and action buttons.
+Added Story 6.4 — Mobile Menu and Navigation Refinement after Story 6.3, followed by Checkpoint 2, then Stories 6.5 — Hero Order Now Navigation and 6.6 — Rules-Based AI Decides FAQ and Menu Helper before Story 7.
 
 Story 1 acceptance criteria and applicable test/lint/type-check/coverage checks passed on `story-1-test-infrastructure` and were merged to local `dev`. No push was authorized. Build and browser checks were not applicable before the application shell existed.
 
@@ -81,10 +95,10 @@ Story 6 Staff Order Management is complete on `story-6-staff-order-management`, 
 
 ## Cross-Check
 
-All eleven approved stories appear once with their current statuses. Checkpoint 1 follows Story 6; Story 7 remains `todo`.
+All thirteen planned stories appear once with their current statuses. Checkpoint 1 follows Story 6; Checkpoint 2 follows Story 6.4 and precedes Story 6.5. Stories 6.5, 6.6, and 7 remain `todo`.
 
 Story 6.1 was implemented and verified on `story-6.1-customer-ui-design-refinement`. Desktop and mobile Chromium screenshots were compared with the preview for home, story, and menu; unavailable reference photography was replaced with other approved stock imagery. Checks passed: 48 unit/component tests, 39 pgTAP tests, scheduled capacity, abuse/shared-IP, Edge submission and retry, 5 Playwright tests, local customer and staff browser flows, coverage, lint, typecheck, build/client-asset scan, and local database lint. The current `dev` history contains merge commit `f202e72` for Story 6.1 and the subsequent story plan.
 
 Story 6.3 aligned the home hero, navigation, Favorites, Visit Us, and floating ordering action. The [comparison report](preview/build/story-6.3-comparison.md) records the desktop/mobile observations, remaining differences, and verified customer and staff flows.
 
-Story 6.4 keeps the mobile category dropdown within the viewport, overlays the hamburger navigation without shifting the hero, and places equal-width AI Decides and View Full Menu buttons side by side without the mobile arrow. Mobile touch, keyboard, and visual checks passed, along with 52 unit/component tests, 48 database assertions, the concurrency check, 13 Playwright tests, local checkout/staff flows, coverage, lint, typecheck, build, and the client-asset scan. No checkpoint follows Story 6.4.
+Story 6.4 keeps the mobile category dropdown within the viewport, overlays the hamburger navigation without shifting the hero, and places equal-width AI Decides and View Full Menu buttons side by side without the mobile arrow. Mobile touch, keyboard, and visual checks passed, along with 52 unit/component tests, 48 database assertions, the concurrency check, 13 Playwright tests, local checkout/staff flows, coverage, lint, typecheck, build, and the client-asset scan. Checkpoint 2 follows Story 6.4 and is pending developer review before Story 6.5.

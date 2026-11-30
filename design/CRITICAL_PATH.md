@@ -18,14 +18,21 @@ Story 6.1 → Story 6.2
 Story 6.1 → Story 7
 Story 6.2 → Story 6.3
 Story 6.3 → Story 6.4
-Story 6.4 → Story 7
+Story 6.4 → Story 6.5
+Story 6.5 → Story 7
+Story 6.5 → Story 6.6
 ```
 
-Every listed edge is reciprocal. The checkpoint after Story 6 is a review gate, not a graph node.
+Every listed edge is reciprocal. Checkpoints 1 and 2 are review gates, not graph nodes.
 
 ## Critical Path
 
-The structurally longest path is Stories 1 → 2 → 3 → 4 → 5 → 6 → 6.1 → 6.2 → 6.3 → 6.4 → 7, covering all stories. Complexity labels are ordinal; no duration or numeric weighting is inferred.
+There are two tied structurally longest paths, each containing twelve stories:
+
+- Stories 1 → 2 → 3 → 4 → 5 → 6 → 6.1 → 6.2 → 6.3 → 6.4 → 6.5 → 7
+- Stories 1 → 2 → 3 → 4 → 5 → 6 → 6.1 → 6.2 → 6.3 → 6.4 → 6.5 → 6.6
+
+These paths cover all stories except that each ends at a different terminal story. Complexity labels are ordinal; no duration or numeric weighting is inferred.
 
 | Order | Story | Complexity | Cumulative |
 |---|---|---|---|
@@ -39,7 +46,9 @@ The structurally longest path is Stories 1 → 2 → 3 → 4 → 5 → 6 → 6.1
 | 8 | Story 6.2 — Full Menu from Workbook | L | M + M + L + M + L + L + L + L |
 | 9 | Story 6.3 — Preview Comparison and Frontend Alignment | L | M + M + L + M + L + L + L + L + L |
 | 10 | Story 6.4 — Mobile Menu and Navigation Refinement | M | M + M + L + M + L + L + L + L + L + M |
-| 11 | Story 7 — Admin Menu Management | L | M + M + L + M + L + L + L + L + L + M + L |
+| 11 | Story 6.5 — Hero Order Now Navigation | S | M + M + L + M + L + L + L + L + L + M + S |
+| 12 | Story 7 — Admin Menu Management | L | M + M + L + M + L + L + L + L + L + M + S + L |
+| 12 (tied path) | Story 6.6 — Rules-Based AI Decides FAQ and Menu Helper | M | M + M + L + M + L + L + L + L + L + M + S + M |
 
 ## Parallel Waves
 
@@ -77,19 +86,27 @@ The prerequisites and explicit review gate result in the following ordered waves
 ### Wave 10 — Mobile Menu and Navigation Refinement
 - Story 6.4 — Mobile Menu and Navigation Refinement (M)
 
-### Wave 11 — Admin Menu
+**Checkpoint gate:** complete Checkpoint 2 After Story 6.4 and receive developer review before starting Story 6.5.
+
+### Wave 11 — Hero Order Now Navigation
+- Story 6.5 — Hero Order Now Navigation (S)
+
+### Wave 12 — Admin Menu and Rules-Based FAQ/Menu Helper
 - Story 7 — Admin Menu Management (L)
+- Story 6.6 — Rules-Based AI Decides FAQ and Menu Helper (M)
+
+Both stories depend on Story 6.5 and may be eligible in the same wave. Their exact file ownership/shared-write safety is unspecified; coordinate before parallel implementation.
 
 ## Notes on Shape
 
-- **Shared-write areas:** Story 3 establishes data/access foundations used by Stories 4–7; Stories 6.1–6.4 refine customer presentation and menu data. Exact files and module ownership are unspecified, so shared-write safety cannot be established.
-- **Potentially distinct additions:** Story 7's admin area is distinct, but its dependency on Story 6.4 requires sequential placement.
-- **Dependent/refining work:** Story 5 depends on Stories 3 and 4; Story 6 depends on Story 5; Story 6.1 depends on Story 6 and checkpoint review; Story 6.2 depends on Story 6.1; Story 6.3 depends on Story 6.2; Story 6.4 depends on Story 6.3; Story 7 depends on Stories 3, 4, 6.1, and 6.4.
+- **Shared-write areas:** Story 3 establishes data/access foundations used by Stories 4–7; Stories 6.1–6.6 refine customer presentation, menu data, ordering navigation, and the customer helper. Exact files and module ownership are unspecified, so shared-write safety cannot be established.
+- **Potentially distinct additions:** Story 7's admin area and Story 6.6's customer helper both depend on Story 6.5; their same-wave placement does not establish that parallel edits are safe.
+- **Dependent/refining work:** Story 5 depends on Stories 3 and 4; Story 6 depends on Story 5; Story 6.1 depends on Story 6 and Checkpoint 1; Story 6.2 depends on Story 6.1; Story 6.3 depends on Story 6.2; Story 6.4 depends on Story 6.3; Story 6.5 depends on Story 6.4 and follows Checkpoint 2; Stories 6.6 and 7 depend on Story 6.5, with Story 7 also depending on Stories 3, 4, and 6.1.
 
 ## Cross-Check and Findings
 
-- Every story appears exactly once in the waves; checkpoints are excluded from the graph and waves.
-- All declared prerequisites are in earlier waves, and the Story 6 review gate before Story 6.1 is respected.
-- The structurally longest path covers all eleven stories.
+- Every one of the thirteen stories appears exactly once in the waves; checkpoints are excluded from the graph and waves.
+- All declared prerequisites are in earlier waves, and Checkpoint 1 before Story 6.1 and Checkpoint 2 before Story 6.5 are respected.
+- The two tied structurally longest paths each contain twelve of the thirteen stories and differ only at the terminal branch (Story 7 or Story 6.6).
 - No `Depends on`/`Enables` mismatch or other malformed graph edge was found.
 - S/M/L labels do not define numeric duration weights; the critical path is reported structurally, without estimating time.

@@ -32,18 +32,25 @@
   - [Prompt 6 Revision 11](#prompt-6-revision-11)
   - [Prompt 6 Revision 12](#prompt-6-revision-12)
   - [Prompt 6 Revision 13](#prompt-6-revision-13)
+  - [Prompt 6 Revision 14](#prompt-6-revision-14)
 - [Prompt 7: Critical path and waves](#prompt-7-critical-path-and-waves)
   - [Prompt 7 Original](#prompt-7-original)
   - [Prompt 7 Revision 1](#prompt-7-revision-1)
   - [Prompt 7 Revision 2](#prompt-7-revision-2)
   - [Prompt 7 Revision 3](#prompt-7-revision-3)
   - [Prompt 7 Revision 4](#prompt-7-revision-4)
+  - [Prompt 7 Revision 5](#prompt-7-revision-5)
+  - [Prompt 7 Revision 6](#prompt-7-revision-6)
 - [Prompt 8: Project progress tracker](#prompt-8-project-progress-tracker)
   - [Prompt 8 Original](#prompt-8-original)
   - [Prompt 8 Revision 1](#prompt-8-revision-1)
+  - [Prompt 8 Revision 2](#prompt-8-revision-2)
+  - [Prompt 8 Revision 3](#prompt-8-revision-3)
 - [Prompt 9: AI productivity metrics](#prompt-9-ai-productivity-metrics)
   - [Prompt 9 Original](#prompt-9-original)
   - [Prompt 9 Revision 1](#prompt-9-revision-1)
+  - [Prompt 9 Revision 2](#prompt-9-revision-2)
+  - [Prompt 9 Revision 3](#prompt-9-revision-3)
 - [Prompt 10: Consistency audit](#prompt-10-consistency-audit)
   - [Prompt 10 Original](#prompt-10-original)
   - [Prompt 10 Revision 1](#prompt-10-revision-1)
@@ -912,7 +919,7 @@ Include Story 6.4 in the Stories table of contents and reconcile relevant covera
 
 ### Prompt 6 Revision 13
 - Approval: approved
-- Current: yes
+- Current: no
 
 ```text
 Add Story 6.5 — Hero Order Now Navigation to `design/STORIES.md` after Story 6.4 and before Story 7.
@@ -923,6 +930,24 @@ Add Story 6.5 — Hero Order Now Navigation to `design/STORIES.md` after Story 6
 - Add Story 6.5 to the table of contents and reconcile the coverage cross-check.
 
 Do not change the scope of other stories, update downstream files, or begin implementation. Save the revised Stories document for separate review.
+```
+
+### Prompt 6 Revision 14
+- Approval: approved
+- Current: yes
+
+```text
+Revise `design/STORIES.md` to add Checkpoint 2 After Story 6.4 immediately after Story 6.4 and before Story 6.5. This is a developer review gate covering Stories 6.1–6.4, not a story or dependency-graph node. Stop at this checkpoint for review before Story 6.5.
+
+Include:
+
+- Manual verification scenarios derived from Stories 6.1–6.4 with observable expected results. Cover customer navigation and mobile behavior, menu browsing/search/category selection, cart/order interactions and successful/failed pickup submission, and private staff access/status behavior as applicable. Do not imply a scenario was run or passed.
+- Architecture/security review questions grounded in the approved Architecture and Threat Model, covering relevant data-flow and trust boundaries, trusted price/option/order validation, authorization and privacy, safe rendering, secrets/logs/errors, abuse/capacity protections, and conditional controls.
+- Unresolved decisions to review, drawn from approved project documents and checkpoint state. Keep unknowns visible; do not invent answers.
+- A coverage check mapping every initial-scope capability in `design/CAPABILITIES.md` and every application component/responsibility in `design/ARCHITECTURE.md` to at least one story. Identify any unmapped items rather than asserting complete coverage without evidence.
+- A graph consistency check: every Depends on relationship must have a matching Enables relationship. Keep Checkpoint 2 out of the graph and do not model it as a story dependency.
+
+Preserve existing scope and other checkpoint content. Do not modify downstream files or begin implementation. Save the revised Stories plan for separate review.
 ```
 
 ## Prompt 7: Critical path and waves
@@ -1036,10 +1061,40 @@ Save the revised draft to `design/CRITICAL_PATH.md` and present it for separate 
 
 ### Prompt 7 Revision 4
 - Approval: approved
-- Current: yes
+- Current: no
 
 ```text
 Update `design/CRITICAL_PATH.md` using the approved `design/STORIES.md` as the sole source of dependency edges. Place Story 6.4 — Mobile Menu and Navigation Refinement after Story 6.3 and before Story 7. Recompute the dependency graph, longest path, and ordered waves. Verify that `Depends on` and `Enables` agree, preserve Checkpoint 1 as a review gate after Story 6, and treat complexity labels as ordinal. Report any inconsistencies without editing `design/STORIES.md`. Save the revised critical path for separate review.
+```
+
+### Prompt 7 Revision 5
+- Approval: approved
+- Current: no
+
+```text
+Revise `design/CRITICAL_PATH.md` using the separately approved `design/STORIES.md` as the sole source for story scope and dependency edges.
+
+- Recompute the dependency graph and verify that every `Depends on` relationship has a matching `Enables` relationship. Report mismatches rather than silently repairing them.
+- Include Story 6.5 and Story 7; calculate the structurally longest path, symbolic cumulative complexity, and ordered waves from all approved stories. Do not convert S/M/L labels into durations.
+- Treat Checkpoint 1 and Checkpoint 2 as review gates, not stories or graph nodes. Show Checkpoint 1 before Story 6.1 and Checkpoint 2 after Story 6.4, before Story 6.5.
+- Reconcile the story counts, wave listings, cross-checks, and notes with the approved plan; preserve shared-write caveats and report inconsistencies.
+
+Do not edit `design/STORIES.md` or other files. Save the revised Critical Path for separate review.
+```
+
+### Prompt 7 Revision 6
+- Approval: approved
+- Current: yes
+
+```text
+Revise `design/CRITICAL_PATH.md` using the current, developer-directed `design/STORIES.md` as the sole source for story scope and dependency edges.
+
+- Include Story 6.6 — Rules-Based AI Decides FAQ and Menu Helper and Story 7, and derive all graph edges from the current story Depends on/Enables declarations. Check reciprocity and report any mismatch rather than silently repairing it.
+- Recompute the longest structurally valid path or paths, symbolic cumulative complexity, and ordered waves from all approved/planned stories. Account for any ties; S/M/L labels are ordinal and must not be converted to durations.
+- Keep Checkpoints 1 and 2 as review gates, not stories or dependency nodes. Place Checkpoint 2 after Story 6.4 and before Story 6.5; observe its developer-review gate before later stories.
+- Reconcile graph edges, story counts, waves, cross-checks, and sequencing notes with `design/STORIES.md`. Preserve shared-write caveats and flag any inconsistency.
+
+Do not edit `design/STORIES.md` or other files. Save the revised Critical Path for separate review.
 ```
 
 ## Prompt 8: Project progress tracker
@@ -1062,7 +1117,7 @@ Save the tracker to `design/PROGRESS.md`. Report the created file and present it
 
 ### Prompt 8 Revision 1
 - Approval: approved
-- Current: yes
+- Current: no
 
 ```
 Based on approved `design/STORIES.md`, revise `design/PROGRESS.md` for Yunnan Tasty Garden. The tracker is separate from the authoritative story plan; do not modify Stories.
@@ -1084,6 +1139,38 @@ Derive completed count, current phase, next eligible story, blocked stories, and
 Include a section for future story-plan changes with a concise rationale and actual date when known; preserve existing notes and never invent a date or revision.
 
 Cross-check exact story coverage, valid status tokens, checkpoint placement, and rolling-status consistency. Report any unresolved discrepancies. Save the revised tracker to `design/PROGRESS.md` and present it for separate review; approving this prompt does not approve the generated tracker.
+```
+
+### Prompt 8 Revision 2
+- Approval: approved
+- Current: no
+
+```text
+Revise `design/PROGRESS.md` from the separately approved `design/STORIES.md`, preserving recorded actual statuses, implementation notes, branch/merge facts, checkpoint decisions, and historical facts. Do not modify Stories or metrics.
+
+- Include each of the twelve approved stories exactly once with its exact number and title and one canonical status token (`todo`, `in_progress`, `in_review`, `done`, or `blocked`).
+- Preserve completed status for Stories 1–6 and 6.1–6.4. Add Story 6.5 as `todo` if supported by the recorded state; preserve Story 7 as `todo`.
+- Include Checkpoint 1 after Story 6 and Checkpoint 2 after Story 6.4/before Story 6.5 as clearly labeled non-story rows with `—` for number and status. Record Checkpoint 1 as approved and Checkpoint 2 as pending developer review; do not treat either as a story.
+- Reconcile rolling status to the documented facts: 10 of 12 stories complete; Story 6.4 is complete and merged to `dev`; Checkpoint 2 review is pending; Story 6.5 is the next planned story but is gated on that review; preserve Story 7's `todo` status and identify blocked status only when supported by the tracker.
+- Preserve existing notes, add the approved Story 6.5/Checkpoint 2 plan revision without inventing dates, and update cross-checks to cover all twelve stories and both checkpoint rows.
+
+Save the revised tracker to `design/PROGRESS.md` for separate review. Do not edit other files or invent status, dates, or merge facts.
+```
+
+### Prompt 8 Revision 3
+- Approval: approved
+- Current: yes
+
+```text
+Revise `design/PROGRESS.md` from the current, developer-directed `design/STORIES.md`, preserving recorded actual statuses, implementation notes, branch/merge facts, checkpoint decisions, and historical facts. Do not modify Stories or metrics.
+
+- Include each of the thirteen planned stories exactly once with its exact number and title and one canonical status token (`todo`, `in_progress`, `in_review`, `done`, or `blocked`).
+- Preserve completed status for Stories 1–6 and 6.1–6.4. Keep Stories 6.5, 6.6, and 7 as `todo`; do not imply any of them has started.
+- Include Checkpoint 1 after Story 6 and Checkpoint 2 after Story 6.4/before Story 6.5 as clearly labeled non-story rows with `—` for number and status. Preserve Checkpoint 1's approved state and Checkpoint 2's pending developer review.
+- Reconcile rolling status to documented facts: 10 of 13 stories complete; Story 6.4 is complete and merged to `dev`; Checkpoint 2 review remains pending; Story 6.5 is next after that gate. Preserve Story 7's todo state and identify blocked status only when supported by the tracker.
+- Preserve existing notes, add the Story 6.6 plan revision without inventing dates, and update cross-checks to cover all thirteen stories and both checkpoint rows.
+
+Save the revised tracker to `design/PROGRESS.md` for separate review. Do not edit other files or invent status, dates, or merge facts.
 ```
 
 ## Prompt 9: AI productivity metrics
@@ -1110,7 +1197,7 @@ Save the metrics record to `design/AI_METRICS.md`. Report the created file and p
 
 ### Prompt 9 Revision 1
 - Approval: approved
-- Current: yes
+- Current: no
 
 ```
 Based on approved `design/STORIES.md`, revise `design/AI_METRICS.md` for Yunnan Tasty Garden. Keep the metrics record separate from the authoritative story plan; do not modify Stories, the progress tracker, raw logs, `.gitignore`, or other project files.
@@ -1131,6 +1218,42 @@ Before writing, reread this approved saved prompt first, then read the existing 
 - Describe updating the rolling summary after completed stories: count, total human estimates, total AI active hours, overall leverage, token totals by type and usage by model, and highest/lowest leverage where valid data exists. Preserve recorded data and distinguish unavailable/partial data from zero.
 
 Cross-check the existing story rows and logs against approved Stories and the confirmed contract. Report gaps and inconsistencies without modifying other files. Save the revised `design/AI_METRICS.md` and present it for separate review; approving this prompt does not approve the regenerated document.
+```
+
+### Prompt 9 Revision 2
+- Approval: approved
+- Current: no
+
+```text
+Revise `design/AI_METRICS.md` from the separately approved `design/STORIES.md`. Do not modify Stories, Progress, raw logs, or other project files.
+
+Preserve every existing estimate, actual, leverage value, usage value, timekeeping rule, note, and historical summary; do not retroactively revise or infer metrics. Add a row for each approved story so the table covers all twelve stories exactly once, with exact numbers and titles.
+
+- Add Story 6.5 — Hero Order Now Navigation as not started, with no invented estimate, actual time, leverage, model, tokens, timestamps, or raw-log activity. Its estimate must be recorded independently before implementation under the existing methodology.
+- Preserve Story 7 as not started and all existing story data.
+- Update the completion count and cross-check to 10 of 12 complete; Stories 6.5 and 7 have not started.
+- Preserve existing numeric aggregates and best/worst calculations because Story 6.5 has no recorded work. Distinguish unavailable values from zero and do not count Checkpoint 2 as a story or metrics row.
+- Reconcile raw-log inventory to recorded facts; do not create or infer logs for unstarted work.
+
+Save the revised `design/AI_METRICS.md` for separate review. Do not modify other files or invent metrics.
+```
+
+### Prompt 9 Revision 3
+- Approval: approved
+- Current: yes
+
+```text
+Revise `design/AI_METRICS.md` from the current, developer-directed `design/STORIES.md`. Do not modify Stories, Progress, raw logs, or other project files.
+
+Preserve all existing estimates, actuals, leverage values, usage values, timekeeping rules, notes, and historical summaries; do not retroactively revise or infer metrics. Include all thirteen planned stories exactly once, with exact numbers and titles.
+
+- Add Story 6.6 — Rules-Based AI Decides FAQ and Menu Helper as not started, with no invented estimate, actual time, leverage, model, tokens, timestamps, or raw-log activity. The story explicitly does not deploy or call an AI model.
+- Preserve Story 6.5 as not started and add Story 6.6 as not started; preserve Story 7 as not started and all recorded completed-story data.
+- Update the completion count and cross-check to 10 of 13 complete; Stories 6.5, 6.6, and 7 have not started.
+- Preserve existing numeric aggregates and best/worst calculations because Story 6.6 has no recorded work. Distinguish unavailable values from zero and do not count checkpoints as stories or metrics rows.
+- Reconcile raw-log inventory to recorded facts; do not create or infer logs for unstarted work.
+
+Save the revised `design/AI_METRICS.md` for separate review. Do not modify other files or invent metrics.
 ```
 
 ## Prompt 10: Consistency audit

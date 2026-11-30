@@ -12,7 +12,9 @@
 - [Story 6.2: Full Menu from Workbook](#story-62-full-menu-from-workbook)
 - [Story 6.3: Preview Comparison and Frontend Alignment](#story-63-preview-comparison-and-frontend-alignment)
 - [Story 6.4: Mobile Menu and Navigation Refinement](#story-64-mobile-menu-and-navigation-refinement)
+- [Checkpoint 2 After Story 6.4](#checkpoint-2-after-story-64)
 - [Story 6.5: Hero Order Now Navigation](#story-65-hero-order-now-navigation)
+- [Story 6.6: Rules-Based AI Decides FAQ and Menu Helper](#story-66-rules-based-ai-decides-faq-and-menu-helper)
 - [Story 7: Admin Menu Management](#story-7-admin-menu-management)
 - [Deferred Scope](#deferred-scope)
 
@@ -192,15 +194,100 @@ This checkpoint is a review gate, not a story or dependency-graph node. Stop her
   - Verify narrow mobile viewports, keyboard operation, accessible menu open/close behavior, and that the overlay and dropdown remain usable without obscuring required interactions.
 - **Complexity**: M
 
+## Checkpoint 2 After Story 6.4
+
+This review gate covers Stories 6.1–6.4. It is not a story or dependency-graph node. Stop for developer review here before Story 6.5; do not treat the checkpoint as passed until its review is explicitly approved.
+
+**Manual verification scenarios**
+- On desktop and narrow mobile viewports, navigate among Home, Menu, Our Story, and Visit Us; check responsive headers, the top-of-page navigation overlay, hero actions, and absence of horizontal overflow.
+- On mobile, open the menu category dropdown at the viewport edges and confirm it remains fully visible; scroll through categories and confirm the visible navigation tracks the current category.
+- Browse the workbook-backed active menu, search and select categories, and confirm category/item styling and prices remain accurate; do not treat preview sample items or imagery as verified restaurant data.
+- Add an item, observe the Add + feedback and optional motion, reopen Your Order, change quantity/options, remove an item, and confirm repeated additions with the same options update one row while different option sets remain distinct.
+- Verify the Order Now item-count badge and order dialog content update after cart changes; confirm the hero Order Now navigates to the menu while the floating Order Now opens Your Order.
+- Submit a valid pickup order and verify persistence and confirmation only after success; simulate or inspect a failed submission and confirm it never appears successful.
+- Sign in through the existing staff mechanism, verify staff can view and update the order, and verify unauthenticated visitors cannot access private order/customer details or admin operations.
+- Verify keyboard/focus behavior, accessible announcements, reduced-motion behavior, and the mobile AI Decides/View Full Menu controls at the supported viewports; record actual results and evidence without assuming checks passed.
+
+**Architecture/security review questions**
+- Do customer pages and UI controls use the approved data boundary and trusted operations, with the server remaining authoritative for active items, options, prices, and order persistence?
+- Are public menu access, private staff/order data, and admin-only mutations separated and enforced at trusted boundaries?
+- Do cart/order interactions preserve the approved duplicate, shared-IP, pickup timing, and atomic-capacity protections?
+- Is customer/menu text safely rendered, and are privileged secrets, tokens, customer details, logs, URLs, and errors handled within the approved security boundaries?
+- If cookie sessions or third-party scripts/assets are used, are the corresponding CSRF or source-boundary decisions and negative checks addressed?
+- Are secure transport, service-state monitoring, and backup/recovery responsibilities addressed or explicitly left unresolved rather than claimed as implemented?
+
+**Capability and architecture-to-story coverage**
+
+| Initial-scope capability (`design/CAPABILITIES.md`) | Covering stories |
+|---|---|
+| Pickup-order walking skeleton | Stories 1, 3, 4, 5, and 6 |
+| Browse the active full menu | Stories 4, 6.1, 6.2, 6.3, and 6.4 |
+| Maintain menu and item options | Story 7 |
+| Build and review a pickup cart | Stories 5 and 6.3 |
+| Submit ASAP or scheduled pickup | Story 5 |
+| Protect order submission from duplicates and abuse | Story 5 |
+| Manage incoming orders | Story 6 |
+
+| Architecture component/responsibility (`design/ARCHITECTURE.md`) | Covering stories |
+|---|---|
+| Customer menu, cart, checkout, and FAQ/menu helper | Stories 4, 5, 6.1, 6.2, 6.3, 6.4, 6.5, and 6.6 |
+| Staff dashboard and order-status updates | Story 6 |
+| Private admin menu management | Story 7 |
+| Shared components, layout, and frontend design system | Stories 2, 6.1, 6.3, 6.4, 6.5, and 6.6 |
+| API/data-access boundary and data fetching/state | Stories 3, 4, 5, 6, 6.6, and 7 |
+| Trusted operations and Supabase persistence | Stories 3, 5, 6, and 7 |
+| Forms, validation, loading/error/success feedback | Stories 4, 5, 6, and 7 |
+| Conceptual domain types and shared utilities/configuration | Stories 1, 3, 4, 5, 6, and 7 |
+| Menu/order filtering and sorting responsibilities | Stories 4, 6, and 6.6; backend ownership remains undecided |
+| Dialog behavior | Stories 6.3 and 6.6; URL-based versus state-based behavior remains undecided |
+| Least privilege and staff/admin authorization | Stories 3, 6, and 7 |
+| Trusted price/option validation and scheduled capacity | Stories 3 and 5 |
+| Duplicate and abuse controls | Story 5 |
+| Safe rendering and XSS defenses | Stories 1, 4, 5, 6, 6.6, and 7 |
+| Secret, token, and diagnostic-data protection | Stories 1, 3, 6, and 7 |
+| Conditional CSRF protection | Stories 6 and 7, if cookie sessions are selected |
+| Conditional third-party script controls | Stories 1, 2, 6.1, 6.3, 6.4, and 7, if scripts are introduced |
+| Secure transport | Story 3 |
+| Backup/recovery and service-state monitoring operations | No explicit implementing story identified; resolve this coverage gap before claiming every architecture responsibility is mapped. |
+| Hosting, deployment, and remote-asset boundaries | No explicit implementing story identified; resolve this coverage gap before claiming every architecture responsibility is mapped. |
+
+The tables are a coverage review, not evidence of implementation. Reconcile them against every initial-scope capability and every application component/control in the approved source documents. If any row is missing, unmapped, or contradicted by story scope, identify it for developer decision; do not invent completed behavior or silently expand another story.
+
+**Dependency graph verification**
+- Check every story's Depends on entries against the corresponding upstream story's Enables entries and report any mismatch.
+- Checkpoint 2 is a review gate only: it does not appear as a dependency node or edge. Story 6.5 remains after this gate and is not part of the checkpoint's 6.1–6.4 review scope.
+
+**Unresolved decisions to review**
+- Confirm which menu options and business details (including holiday hours, location, phone, and directions target) are verified by the owner and suitable for production.
+- Resolve remaining pickup final-cutoff, ASAP-capacity, timezone, and order-time snapshot decisions.
+- Review Supabase plan/products/policies, authentication/session design, trusted execution details, hosting/region/environment, and supported browser/accessibility targets.
+- Assign owners and decisions for service monitoring and backup/recovery; review whether these require explicit story coverage.
+- Review production asset/font choices, image verification/licensing, third-party request/privacy implications, and any remaining visual or interaction decisions.
+
 ## Story 6.5: Hero Order Now Navigation
 - **Depends on**: Story 6.4
-- **Enables**: Story 7
+- **Enables**: Stories 6.6 and 7
 - **Builds**: Direct customer navigation from the hero's Order Now action to the menu page.
 - **Acceptance Criteria**:
   - Selecting Order Now in the hero navigates the customer to the menu page.
   - The separate floating Order Now control continues to open Your Order.
   - Tests verify hero navigation and preservation of existing cart/order behavior.
 - **Complexity**: S
+
+## Story 6.6: Rules-Based AI Decides FAQ and Menu Helper
+- **Depends on**: Story 6.5
+- **Enables**: none
+- **Builds**: A same-page chat window opened by the existing AI Decides control, using deterministic FAQ matching and active-menu filtering without deploying or calling an AI model.
+- **Acceptance Criteria**:
+  - Selecting AI Decides opens an accessible chat window on the current customer page; customers can type questions, receive answers, continue the conversation, and close the window using keyboard and pointer controls.
+  - The helper answers supported restaurant questions from `docs/yunnan/yunnan_info.md`. Business details that are not owner-verified are identified as unverified or withheld until confirmed; it does not invent policies or facts.
+  - Customers can ask for menu items matching simple stated needs, including dietary preferences and spice level. Results come only from active menu data and explicitly available item attributes; the helper does not claim unsupported ingredients, dietary suitability, customizations, availability, or preparation details.
+  - Allergen responses may show best-guess potential allergens, such as soy or milk, only when clearly labeled as estimates that are not restaurant-verified. The helper never promises a dish is allergen-safe or that an allergen is absent, and directs customers to verify with staff using the restaurant phone number.
+  - When no exact FAQ match is found, the helper explains that it could not find an exact match, provides the closest relevant answer when one exists, and includes the restaurant contact number. It does not present a weak or unrelated match as certain.
+  - The assistant is explicitly rules-based for this version: no model is deployed, no customer prompt is sent to an AI provider, and no customer-facing AI-generated dish recommendations are introduced. A future model remains outside this story.
+  - Customer input and menu/FAQ content are treated as untrusted; rendered text remains inert. The chat exposes no private order/customer data, staff/admin functions, privileged credentials, or unnecessary diagnostic data.
+  - Unit and integration tests cover supported and unmatched questions, closest-answer fallback and contact details, active/inactive menu filtering, allergen-estimate caveats, keyboard/accessibility behavior, hostile input rendering, privacy boundaries, and absence of external AI requests or secret leakage.
+- **Complexity**: M
 
 ## Story 7: Admin Menu Management
 - **Depends on**: Stories 3, 4, 6.1, and 6.5
@@ -218,10 +305,10 @@ This checkpoint is a review gate, not a story or dependency-graph node. Stop her
 
 ## Deferred Scope
 
-No implementation stories are included for online payment, delivery, Square POS, customer email/text notifications, customer status lookup, multiple staff roles, or customer-facing AI recommendations. Reassess their security and integration needs before enabling them.
+No implementation stories are included for online payment, delivery, Square POS, customer email/text notifications, customer status lookup, multiple staff roles, or customer-facing AI-generated recommendations. Story 6.6 is a deterministic FAQ/menu helper only; reassess security and integration needs before enabling any deferred feature or model.
 
 ## Coverage Cross-Check
 
-- **Capabilities:** menu browsing—Stories 4, 6.1 and 6.2; menu administration—Story 7; cart/checkout/order submission/abuse protection—Story 5; staff order management—Story 6; frontend design system—Stories 2, 6.1, 6.3, 6.4 and 6.5; visual/accessibility and feedback expectations—applicable customer and staff stories.
-- **Architecture:** test foundation—Story 1; application shell/shared layout—Stories 2, 6.1, 6.3, 6.4 and 6.5; Supabase/data/API/access boundary—Story 3; customer menu and ordering—Stories 4, 5, 6.1, 6.2, 6.3 and 6.5; trusted order processing—Story 5; staff area/auth—Story 6; admin area/auth/menu mutations—Story 7; security controls, service monitoring readiness, and operational recovery—applicable stories and checkpoint.
+- **Capabilities:** menu browsing—Stories 4, 6.1, 6.2, and 6.6; menu administration—Story 7; cart/checkout/order submission/abuse protection—Story 5; staff order management—Story 6; frontend design system—Stories 2, 6.1, 6.3, 6.4, 6.5, and 6.6; visual/accessibility and feedback expectations—applicable customer and staff stories.
+- **Architecture:** test foundation—Story 1; application shell/shared layout—Stories 2, 6.1, 6.3, 6.4, 6.5, and 6.6; Supabase/data/API/access boundary—Story 3; customer menu and ordering—Stories 4, 5, 6.1, 6.2, 6.3, 6.5, and 6.6; trusted order processing—Story 5; staff area/auth—Story 6; admin area/auth/menu mutations—Story 7; security controls, service monitoring readiness, and operational recovery—applicable stories and checkpoint.
 - **Known gaps:** workbook item-specific options and ambiguous or missing fields, production Supabase plan and policies, hosting, backup/recovery, and visual asset decisions remain to be resolved as applicable; implementation-specific decisions recorded in the workflow checkpoint are not undone.
